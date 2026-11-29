@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initial} from '../seed.js';
-import {today,addDays,days,status,lastContact,clearDemo,validate,routeURL,routeKm,calendar,safeURL} from '../model.js';
+import {today,addDays,days,status,lastContact,clearDemo,validate,routeURL,routeKm,calendar,safeURL,conferenceIsPast as modelConferencePast} from '../model.js';
 const NOW='2026-11-26';
 test('expanded directory round-trips without inventing a verified edition',()=>{const s=initial(NOW);assert.deepEqual(validate(JSON.parse(JSON.stringify(s))),s);assert.equal(s.accounts.length,185);assert.equal(s.accounts.find(a=>a.id==='surrey').google,'To confirm');});
 test('Edmonton date and day arithmetic survive UTC midnight and leap boundaries',()=>{assert.equal(today(new Date('2026-11-26T05:00:00Z')),'2026-11-25');assert.equal(addDays('2028-02-28',1),'2028-02-29');assert.equal(days('2026-03-07','2026-03-09'),2);});
@@ -20,4 +20,15 @@ test('older backups gain an empty leads list without losing people, conversation
 test('lead backups reject broken relationships and cross-district follow-ups',()=>{
  const fresh=()=>{const s=initial(NOW);s.leads.push({id:'lead',accountId:'surrey',title:'Explore a need',status:'New',contactName:'Contact',source:'Referral',notes:'For discovery.'});s.actions.push({id:'lead-task',accountId:'surrey',leadId:'lead',title:'Follow up',due:'2026-12-01',channel:'Call',done:false});return s;};
  assert.doesNotThrow(()=>validate(fresh()));for(const mutate of [s=>s.leads[0].accountId='missing',s=>s.leads.push({...s.leads[0]}),s=>s.leads[0].status='Made up',s=>s.actions.at(-1).leadId='missing',s=>s.actions.at(-1).accountId='greater-victoria']){const s=fresh();mutate(s);assert.throws(()=>validate(s));}
+});
+
+test('older workspaces gain planning collections without inventing licence or conference dates',()=>{
+ const s=initial(NOW);delete s.licences;delete s.conferences;s.accounts[0].renewal='2027-06-30';const out=validate(s);assert.deepEqual(out.licences,[]);assert.deepEqual(out.conferences,[]);assert.equal(out.accounts[0].renewal,'2027-06-30');assert.equal(out.accounts[0].studentRefreshCycle,undefined);assert.equal(s.licences,undefined);assert.deepEqual(validate(JSON.parse(JSON.stringify(out))),out);
+});
+test('planning backups reject invalid dates, missing owners, reversed event dates and ambiguous task targets',()=>{
+ const fresh=()=>{const s=initial(NOW);s.licences.push({id:'lic',accountId:'surrey',vendor:'Google',product:'Education Plus',expiryDate:'2027-08-31'});s.conferences.push({id:'conf',name:'Test conference',month:'2027-04',region:'ON',status:'Considering',sponsorshipStatus:'To explore',currency:'CAD',cost:'1000'});s.actions.push({id:'event-task',conferenceId:'conf',title:'Follow up',due:'2027-03-01',channel:'Email',done:false});return s;};
+ assert.doesNotThrow(()=>validate(fresh()));for(const mutate of [s=>s.licences[0].expiryDate='2027-02-30',s=>s.licences[0].accountId='missing',s=>s.conferences[0].month='2027-13',s=>Object.assign(s.conferences[0],{startDate:'2027-04-20',endDate:'2027-04-10'}),s=>s.conferences[0].cost='-10',s=>s.conferences[0].website='javascript:alert(1)',s=>s.actions.at(-1).conferenceId='missing',s=>s.actions.at(-1).accountId='surrey',s=>s.accounts[0].nextStudentRefresh='2027-00']){const s=fresh();mutate(s);assert.throws(()=>validate(s));}
+});
+test('month-only conference planning remains upcoming through the end of its month',()=>{
+ assert.equal(modelConferencePast({month:'2027-01'},'2027-01-31'),false);assert.equal(modelConferencePast({month:'2027-01'},'2027-02-01'),true);assert.equal(modelConferencePast({},'2027-02-01'),false);assert.equal(modelConferencePast({startDate:'2027-01-15',endDate:'2027-01-17'},'2027-01-16'),false);
 });
