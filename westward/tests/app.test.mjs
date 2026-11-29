@@ -95,3 +95,17 @@ test('event results and district leads stay linked and survive removing the even
  let saved=JSON.parse(env.storage.get(model.KEY));assert.equal(saved.conferences[0].leadsGenerated,'3');assert.equal(saved.leads[0].sourceConferenceId,id);const reloaded=environment(env.storage);reloaded.run(`u.conferenceBrief=${JSON.stringify(id)};renderConference()`);assert.match(reloaded.nodes['#brief'].innerHTML,/Accessibility workshop/);assert.match(reloaded.nodes['#brief'].innerHTML,/Two useful follow-up meetings/);
  env.handlers.click[0]({target:{closest:()=>({dataset:{do:'delete-conference',id}})}});submit('confirm',{});saved=JSON.parse(env.storage.get(model.KEY));assert.equal(saved.leads.length,1);assert.equal(saved.leads[0].sourceConferenceId,undefined);assert.equal(saved.leads[0].source,'Example conference');assert.doesNotThrow(()=>model.validate(saved));
 });
+
+test('building a live account book preserves the directory and search still finds districts outside the book',()=>{
+ const old=model.clearDemo(initial('2026-11-29')),env=environment(new Map([[model.KEY,JSON.stringify(old)]]));
+ env.handlers.click[0]({target:{closest:()=>({dataset:{do:'book',id:'surrey'}})}});
+ const saved=JSON.parse(env.storage.get(model.KEY));
+ assert.equal(saved.accounts.find(a=>a.id==='surrey').assigned,true);
+ assert.equal(saved.accounts.length,185);
+ const reloaded=environment(env.storage);
+ reloaded.run("u.view='accounts'");
+ assert.equal(reloaded.run('u.scope'),'assigned');
+ assert.deepEqual(Array.from(reloaded.run('filtered().map(a=>a.id)')),['surrey']);
+ reloaded.run("u.query='Greater Victoria'");
+ assert.equal(reloaded.run('filtered()[0].id'),'greater-victoria');
+});
