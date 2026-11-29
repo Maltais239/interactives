@@ -12,6 +12,7 @@ A first working version of Darren’s Western Canada K–12 territory workspace.
 - Itineraries with ordered stops, approximate straight-line distance, Google Maps driving directions to sourced office addresses and tentative all-day ICS export.
 - Opportunities with customer outcome, baseline, progress evidence and review date.
 - Editable resource collection, full JSON backup/restore and a safe demo-to-personal-workspace transition.
+- Phone layout with bottom navigation, district search, district and next-step cards, touch-sized controls and full-width briefs. Follow-ups come first on the phone dashboard; the Map tab opens the territory directly. The existing desktop and tablet views remain available automatically on wider screens.
 
 ## Visibility and data
 
@@ -39,7 +40,9 @@ Existing 27-account workspaces automatically receive the 158 missing directory r
 
 Run `npm test` (Node built-in test runner; no install required). Tests cover directory coverage, cross-border identity, repeat-safe workspace upgrades, preservation of existing records, backup validation, reference integrity, demo cleanup, dates, contact/visit distinction, relationship states, route order, calendar export, screen-template rendering, contact-to-follow-up saving, reload persistence, HTML escaping and stale-tab protection. These are automated model/template checks, not a substitute for a visual browser review.
 
-The map observes container resizing without replacing stored records or resetting the current map position. Primary touch targets are at least 44 CSS pixels high. Layouts include short-screen and narrow-phone adaptations. Use `check-layout.html` for the repository’s required rendered checks at 1024×540, 1366×650, 768×900, 390×667, 320×568 and 640×360. Changing the screen selector resizes the same app without reloading it, so in-progress edits and map position can be checked. The initial release had no completed visual browser review; check results should accompany each subsequent handoff.
+The map observes container resizing without replacing stored records or resetting the current map position. Primary touch targets are at least 44 CSS pixels high. Layouts include short-screen and narrow-phone adaptations. Use `check-layout.html` for rendered checks at 1024×540, 1366×650, 768×900, 390×667, 320×568 and 640×360. Changing the screen selector resizes the same app without reloading it, so in-progress edits and map position can be checked.
+
+Phone update reviewed in Chromium at all six sizes on November 29, 2026: no page-wide horizontal overflow in the dashboard. District cards, action cards, trip planning, opportunities, resources, navigation and entry forms were also exercised at phone widths. An unsaved form survived live resizing between 320 and 1366 pixels. Native iOS/Android safe-area and software-keyboard behavior still need device testing.
 
 ## Public research references
 
