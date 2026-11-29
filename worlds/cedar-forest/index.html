@@ -16,7 +16,7 @@ header{top:max(19px,env(safe-area-inset-top))}footer{bottom:max(24px,env(safe-ar
 main{position:fixed;left:clamp(23px,8vw,130px);top:50%;transform:translateY(-43%);max-width:min(88vw,660px);text-shadow:0 3px 21px #102111}.kicker{display:flex;align-items:center;gap:12px;color:#e2e8be}.kicker:before{content:"";width:28px;height:1px;background:currentColor}
 h1{font:400 clamp(68px,11vw,155px)/.8 Georgia,serif;letter-spacing:-.078em;margin:22px 0 24px}h1 em{font-weight:400;color:#e4e9b9}p{margin:0;line-height:1.45;font-size:14px;color:#e1e7d0}.primary{margin-top:25px;border:0;border-radius:999px;background:#e9eccd;color:#1d2e1d;font-weight:750;padding:13px 21px;display:flex;gap:24px;align-items:center}.primary:hover{background:#fcf8e0}
 #place{display:block;margin-top:4px;font:400 clamp(21px,3vw,30px) Georgia,serif}#hint{max-width:240px;text-align:right;font-size:11px;color:var(--soft)}body:not(.walk) .explore{display:none}.walk #intro{display:none}.walk .veil{background:radial-gradient(ellipse at 57% 42%,transparent 42%,#09180f50 100%)}
-#help{position:fixed;right:clamp(19px,4.4vw,72px);top:max(68px,calc(env(safe-area-inset-top) + 52px));width:min(310px,calc(100vw - 38px));border:1px solid var(--line);border-radius:16px;background:#16281eef;padding:17px;box-shadow:0 6px 28px #06100875}#help{max-height:calc(100dvh - 82px);overflow:auto}#help p{font-size:14px;margin:0 0 12px}.destinations{display:grid;gap:6px}.destinations button{text-align:left}
+#help{position:fixed;right:clamp(19px,4.4vw,72px);top:max(68px,calc(env(safe-area-inset-top) + 52px));width:min(310px,calc(100vw - 38px));border:1px solid var(--line);border-radius:16px;background:#16281eef;padding:17px;box-shadow:0 6px 28px #06100875}#help{max-height:calc(100dvh - 82px);overflow:auto}#help p{font-size:14px;margin:0 0 12px}.destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.destinations button{text-align:left}
 #dive{position:fixed;bottom:max(74px,calc(env(safe-area-inset-bottom) + 57px));right:clamp(12px,4.4vw,72px);z-index:1}
 .swimming footer{color:#e0f3ed}
 .touch{display:none}#stick{display:none;position:fixed;bottom:max(80px,calc(env(safe-area-inset-bottom) + 64px));left:22px;width:100px;height:100px;border:1px solid var(--line);border-radius:50%;background:#20352482;place-items:center;touch-action:none}#stick i{width:35px;height:35px;border-radius:50%;background:#e8eccd78;pointer-events:none}
@@ -33,7 +33,7 @@ h1{font:400 clamp(68px,11vw,155px)/.8 Georgia,serif;letter-spacing:-.078em;margi
 <canvas id="view" aria-label="First-person rainforest view"></canvas><div class="veil"></div>
 <header><div class="wordmark"><span class="icon" aria-hidden="true">♧</span><span class="small">Under the Cedars</span></div><div class="actions"><button class="pill explore" id="follow" hidden aria-pressed="false">Follow trail</button><button class="pill" id="quality" aria-pressed="true">High detail</button><button class="pill" id="menu" aria-expanded="false" aria-controls="help">Explore</button></div></header>
 <main id="intro"><div class="kicker small">Pacific Northwest rainforest</div><h1>Under<br><em>the Cedars</em></h1><p>Explore old-growth forest, Hidden Falls and a Pacific cove.</p><button class="primary" id="enter">Enter the forest</button></main>
-<aside id="help" hidden><p class="desktop">Use WASD to walk and drag or use the arrow keys to look around.</p><p class="touch">Use the left pad to walk. Drag the forest to look around.</p><div class="destinations" aria-label="Jump to a landmark"><button class="pill" data-stop="0">Cedar trailhead</button><button class="pill" data-stop="1">Creek crossing</button><button class="pill" data-stop="2">Old-growth grove</button><button class="pill" data-stop="3">Hidden falls</button><button class="pill" data-stop="4">Mountain pond</button><button class="pill" data-stop="5">Pacific beach</button><button class="pill" data-stop="6">Kelp reef dive</button></div></aside>
+<aside id="help" hidden><p class="desktop">Use WASD to walk and drag or use the arrow keys to look around.</p><p class="touch">Use the left pad to walk. Drag the forest to look around.</p><div class="destinations" aria-label="Jump to a landmark"><button class="pill" data-stop="0">Cedar trailhead</button><button class="pill" data-stop="1">Creek crossing</button><button class="pill" data-stop="2">Old-growth grove</button><button class="pill" data-stop="3">Hidden falls</button><button class="pill" data-stop="4">Mountain pond</button><button class="pill" data-stop="5">Pacific beach</button><button class="pill" data-stop="6">Kelp reef dive</button><button class="pill" data-stop="7">Eagle lookout</button><button class="pill" data-stop="8">Banana slug</button></div></aside>
 <button id="dive" class="pill" hidden>Dive into pond</button>
 <div id="stick" aria-hidden="true"><i></i></div>
 <footer><div><span class="small">Pacific Northwest</span><output id="place">Creek crossing</output></div><span id="hint" class="small">A walk through old growth</span></footer>
@@ -139,6 +139,235 @@ function height(x,z){
   }
   const radius=pondRadius(x,z);
   return radius<1.21?lerp(land,pondBottom(x,z,radius),1-smooth(.95,1.21,radius)):land;
+}
+
+// Original procedural meshes. Flight reference: Majid Manzarpour and the
+// procedural-animals contributors (MIT), and Wu & Popović, SIGGRAPH 2003.
+// Slug locomotion reference: Lai et al., J Exp Biol (2010), doi:10.1242/jeb.046706.
+const eagleStop={x:-48.8,z:6.5,yaw:-1.31,pitch:.24,name:'Eagle lookout'};
+const logX=bridgeX-8.40,logZ=-23.83,logY=height(logX,logZ)+.14;
+const logAngle=.47,logDX=Math.cos(logAngle),logDZ=Math.sin(logAngle),logRadius=.206;
+const slugStop={
+  x:logX-logDZ*.66,z:logZ+logDX*.66,yaw:logAngle+.10,pitch:-.27,eyeHeight:.56,name:'Banana slug'
+};
+function logPoint(s,a,r=logRadius){
+  return [logX+logDX*s-logDZ*r*Math.sin(a),logY-.069*s+r*Math.cos(a),logZ+logDZ*s+logDX*r*Math.sin(a)];
+}
+function nearStop(v,stop,d){
+  const dx=v.eye[0]-stop.x,dz=v.eye[2]-stop.z;
+  return dx*dx+dz*dz<d*d;
+}
+function eaglePose(time,out){
+  // The flight path closes smoothly. Its lateral acceleration sets the bank.
+  // At constant speed on a circle, omega = g tan(bank) / speed.
+  const rate=.294,a=rate*time-.18,sa=Math.sin(a),ca=Math.cos(a);
+  const speed=rate*Math.hypot(29*sa,35*ca);
+  const curvature=29*35/Math.hypot(29*sa,35*ca)**3;
+  const pass=(1-ca)*.5,y=5.05+pass*9.2+.35*Math.sin(a*2+.27);
+  const vz=35*ca,vx=-29*sa;
+  const cycle=time%7.2,burst=(1-smooth(.96,1.59,cycle))*smooth(.02,.34,cycle);
+  const beat=TAU*1.91*cycle;
+  const flap=.035+.025*Math.sin(time*2.5)+burst*(.57*Math.sin(beat)-.081*Math.sin(beat*2+.4));
+  const wrist=.040+.018*Math.sin(time*3.2)+burst*.29*Math.sin(beat-.82);
+  out[0]=-88.3+29*ca;out[1]=y;out[2]=5.1+35*sa;
+  out[3]=Math.atan2(vx,vz);
+  out[4]=flap;out[5]=wrist;out[6]=Math.atan(speed*speed*curvature/9.81);
+  out[7]=Math.atan2(4.6*sa+.70*Math.cos(a*2+.27),speed/rate)+.024*Math.sin(beat)*burst;
+  out[8]=.17+out[6]*.63+burst*.22;
+}
+function slugPose(time,out){
+  // The oval is defined on the unrolled log. A complete loop takes several minutes.
+  const angle=time*.008+.28,s=.195*Math.sin(angle)-.035;
+  const a=.365-.19*Math.cos(angle);
+  const along=.195*Math.cos(angle),across=logRadius*.19*Math.sin(angle);
+  const rise=-.069*along-logRadius*.19*Math.sin(a)*Math.sin(angle);
+  const point=logPoint(s,a);
+  out[0]=point[0];out[1]=point[1]+.001;out[2]=point[2];
+  out[3]=Math.atan2(logDX*along-logDZ*across*Math.cos(a),logDZ*along+logDX*across*Math.cos(a));
+  out[4]=0;out[5]=0;
+  out[6]=a*along/Math.hypot(along,across);
+  out[7]=Math.atan2(rise,Math.hypot(along,across));
+  out[8]=0;
+}
+function wildlifeBasis(pose,basis){
+  const sy=Math.sin(pose[3]),cy=Math.cos(pose[3]),sp=Math.sin(pose[7]),cp=Math.cos(pose[7]);
+  const r=Math.sin(pose[6]),c=Math.cos(pose[6]);
+  basis[0]=cy*c-sy*sp*r;basis[1]=cp*r;basis[2]=-sy*c-cy*sp*r;
+  basis[3]=-sy*sp*c-cy*r;basis[4]=cp*c;basis[5]=-cy*sp*c+sy*r;
+  basis[6]=sy*cp;basis[7]=sp;basis[8]=cy*cp;
+}
+
+function wildlifeMesh(low,material,buildMesh){
+  const rows=low?[]:packedMesh();
+  function triangle(a,b,c,color,normal,uv){
+    const n=normal??unit(cross(sub(b,a),sub(c,a)));
+    const points=[a,b,c];
+    for(let i=0;i<3;i++){
+      const facing=Array.isArray(n[0])?n[i]:n;
+      const coords=uv?uv[i]:[0,0];
+      if(low)rows.push(...points[i],...facing,...color,material,0,...coords);
+      else rows.vertex(points[i],facing,color,material,0,coords);
+    }
+  }
+  function quad(a,b,c,d,color,normals,uv){
+    triangle(a,b,c,color,normals&&[normals[0],normals[1],normals[2]],uv&&[uv[0],uv[1],uv[2]]);
+    triangle(a,c,d,color,normals&&[normals[0],normals[2],normals[3]],uv&&[uv[0],uv[2],uv[3]]);
+  }
+  function ellipsoid(center,radii,color,count=low?6:13,rings=low?4:9,uv){
+    const level=(u,a)=>{
+      const n=[Math.cos(a)*Math.sin(u),Math.cos(u),Math.sin(a)*Math.sin(u)];
+      return center.map((v,k)=>v+n[k]*radii[k]);
+    };
+    const normal=p=>unit(p.map((v,k)=>(v-center[k])/(radii[k]*radii[k])));
+    for(let i=0;i<rings;i++)for(let j=0;j<count;j++){
+      const s=i*Math.PI/rings,t=(i+1)*Math.PI/rings,a=j*TAU/count,b=(j+1)*TAU/count;
+      const p=level(s,a),q=level(t,a),r=level(t,b),v=level(s,b);
+      quad(p,q,r,v,color,[normal(p),normal(q),normal(r),normal(v)],uv&&[uv,uv,uv,uv]);
+    }
+  }
+  buildMesh({triangle,quad,ellipsoid});
+  return low?new Float32Array(rows):rows;
+}
+function eagleMesh(low){
+  return wildlifeMesh(low,31,({triangle,quad,ellipsoid})=>{
+    const umber=[.195,.116,.065],mantle=[.242,.151,.087],flightFeather=[.155,.100,.064];
+    const white=[.86,.865,.794],cream=[.92,.907,.819],gold=[.795,.498,.096];
+    ellipsoid([0,-.023,-.073],[.123,.123,.366],umber);
+    ellipsoid([0,.027,.026],[.119,.120,.257],mantle);
+    ellipsoid([0,.039,.184],[.086,.100,.134],white);
+    ellipsoid([0,.092,.272],[.084,.084,.135],cream);
+    ellipsoid([0,.061,.384],[.047,.042,.078],gold,low?7:13);
+    const beak=[
+      [-.039,.079,.407],[.039,.079,.407],[.024,.065,.456],[-.024,.065,.456],[0,.018,.477]
+    ];
+    quad(beak[0],beak[1],beak[2],beak[3],tint(gold,1.11));
+    triangle(beak[0],beak[3],beak[4],gold);
+    triangle(beak[1],beak[4],beak[2],gold);
+    triangle(beak[3],beak[2],beak[4],tint(gold,.8));
+    for(const side of [-1,1]){
+      ellipsoid([side*.075,.111,.312],[.017,.014,.021],[.40,.302,.113],low?6:11,low?3:6);
+      ellipsoid([side*.087,.113,.315],[.0045,.0085,.0095],[.033,.026,.016],low?6:9,low?3:5);
+      ellipsoid([side*.072,.128,.316],[.017,.015,.030],white,low?5:10,low?3:5);
+      ellipsoid([side*.031,.077,.408],[.003,.005,.008],[.224,.141,.045],6,3);
+      ellipsoid([side*.056,-.114,-.283],[.023,.029,.063],tint(umber,.89),7,4);
+      ellipsoid([side*.054,-.131,-.336],[.018,.015,.047],tint(gold,.89),7,4);
+      for(let k=-1;k<=1;k++){
+        ellipsoid([side*.054+k*.012,-.129,-.364],[.006,.007,.023],gold,6,3);
+      }
+    }
+    // Cambered vanes share the wing's deformation by their actual span.
+    const wings=p=>[smooth(.105,.40,Math.abs(p[0]))*Math.min(1,Math.abs(p[0])/1.14),0];
+    function feather(start,end,width,shade,tail=false){
+      const tangent=unit([end[0]-start[0],0,end[2]-start[2]]);
+      const sections=low?4:9,points=[];
+      const map=p=>tail?[0,1]:wings(p);
+      for(let j=0;j<=sections;j++){
+        const s=j/sections,p=start.map((v,k)=>lerp(v,end[k],s));
+        p[1]+=.017*Math.sin(s*Math.PI)-.025*s*s;
+        const taper=width*(.035+.965*Math.sin(Math.PI*(.08+.92*s))**.63)*(1-.22*s);
+        points.push([p.map((v,k)=>v+(k===0?tangent[2]:k===2?-tangent[0]:-.11)*taper),p,
+          p.map((v,k)=>v-(k===0?tangent[2]:k===2?-tangent[0]:.10)*taper*.81)]);
+      }
+      for(let j=1;j<points.length;j++){
+        const [a,b,c]=points[j-1],[d,e,f]=points[j];
+        quad(a,d,e,b,shade,undefined,[map(a),map(d),map(e),map(b)]);
+        quad(b,e,f,c,tint(shade,.83),undefined,[map(b),map(e),map(f),map(c)]);
+      }
+    }
+    const featherTips=[
+      [.17,-.373],[.225,-.376],[.287,-.366],[.346,-.350],[.407,-.330],
+      [.467,-.310],[.523,-.287],[.592,-.264],[.658,-.252],[.733,-.252],
+      [.838,-.246],[.945,-.199],[1.039,-.131],[1.108,-.054],[1.153,.024],[1.137,.099],[1.082,.155]
+    ];
+    for(const side of [-1,1]){
+      // A volumetric leading edge runs from the shoulder to the wrist.
+      const span=[[.084,.161,-.238,.050],[.219,.187,-.245,.060],[.398,.202,-.190,.046],
+        [.56,.201,-.114,.035],[.722,.198,-.059,.023],[.866,.185,.035,.015],[.946,.162,.125,.003]];
+      const section=(ring,a)=>{
+        const [x,lead,trail,h]=ring;
+        return [side*x,.038+Math.sin(a)*h-.029*x,lerp(trail,lead,.5+.5*Math.cos(a))];
+      };
+      for(let i=1;i<span.length;i++)for(let j=0;j<10;j++){
+        const a=j*TAU/10,b=(j+1)*TAU/10;
+        const p=section(span[i-1],a),q=section(span[i],a),r=section(span[i],b),s=section(span[i-1],b);
+        quad(p,q,r,s,tint(mantle,.91+.06*Math.sin(a)),undefined,[wings(p),wings(q),wings(r),wings(s)]);
+      }
+      for(let i=0;i<featherTips.length;i++){
+        const [x,z]=featherTips[i];
+        const base=i<9?[side*(x-.011),.024,z+.23]:[side*(.50+(i-9)*.050),.018,.11+(i-9)*.010];
+        const width=i<9?.047:i<13?.041:.030;
+        feather(base,[side*x,.028,z],width,tint(flightFeather,.87+.15*Math.sin(2.11*i)));
+        if(!low&&i<15){
+          feather([base[0]*.96,.066,base[2]+.037],
+            [lerp(base[0],side*x,.57),.050,lerp(base[2],z,.60)],width*.80,tint(mantle,.92+.14*Math.cos(i*2.38)));
+        }
+      }
+    }
+    for(let i=0;i<10;i++){
+      const f=(i-4.5)/4.5;
+      feather([f*.071,-.004,-.270],[f*.244,-.020,-.628+.066*f*f],.039,
+        tint(white,.91+.075*Math.cos(i*2.2)),true);
+    }
+    if(!low){
+      for(let i=0;i<9;i++){
+        const f=(i-4)/4;
+        feather([f*.063,.025,-.287],[f*.143,.024,-.456+.041*f*f],.035,tint(cream,.95+.033*Math.sin(i)),true);
+      }
+    }
+  });
+}
+
+function bananaSlugMesh(low){
+  return wildlifeMesh(low,32,({quad,ellipsoid})=>{
+    const ochre=[.691,.575,.155],gold=[.821,.731,.252],foot=[.517,.489,.220],umber=[.211,.170,.047];
+    const rings=low?13:36,sides=low?10:20,body=[];
+    for(let i=0;i<=rings;i++){
+      const s=i/rings,z=lerp(-.101,.083,s);
+      const taper=Math.sin(Math.PI*s)**.63;
+      const r=.025*taper*(.76+.29*s),h=.034*taper*(.68+.35*Math.exp(-((s-.59)**2)/.032));
+      const turn=.012*s*s-.006*s;
+      body.push(Array.from({length:sides},(_,j)=>{
+        const a=j*TAU/sides,up=Math.sin(a);
+        return [turn+r*Math.cos(a),.004+h*(up>0?up**.85:.12*up),z];
+      }));
+    }
+    const normals=body.map((ring,i)=>ring.map((p,j)=>{
+      const width=sub(ring[(j+1)%sides],ring[(j+sides-1)%sides]);
+      const length=sub(body[Math.min(i+1,rings)][j],body[Math.max(0,i-1)][j]);
+      return unit(cross(width,length));
+    }));
+    const motion=j=>[.1+.9*Math.max(0,-Math.sin(j*TAU/sides)),0];
+    for(let i=1;i<body.length;i++)for(let j=0;j<sides;j++){
+      const k=(j+1)%sides,a=body[i-1],b=body[i];
+      const t=i/rings,over=Math.sin((j+.5)*TAU/sides);
+      const band=smooth(.41,.51,t)*(1-smooth(.72,.81,t))*Math.max(.1,over);
+      const shade=over<0?foot:ochre.map((v,m)=>lerp(v,gold[m],.23+.69*band));
+      quad(a[j],b[j],b[k],a[k],tint(shade,.94+.034*Math.sin(i*.45+j*.61)),
+        [normals[i-1][j],normals[i][j],normals[i][k],normals[i-1][k]],
+        [motion(j),motion(j),motion(k),motion(k)]);
+    }
+    ellipsoid([.006,.018,.064],[.017,.018,.024],ochre);
+    // The pneumostome is a small dark opening on the right side of the mantle.
+    ellipsoid([.027,.016,.034],[.003,.0034,.0045],umber,low?6:10,4);
+    for(const side of [-1,1])for(const pair of [0,1]){
+      const points=[],start=[side*.009+.006,.022-pair*.010,.073+pair*.004];
+      const length=pair?.019:.042,n=low?5:9,m=low?5:8;
+      for(let j=0;j<=n;j++){
+        const t=j/n,r=lerp(.0038,.0018,t)*(1+.18*t*t);
+        const p=[start[0]+side*length*.35*t,start[1]+length*(pair?.42:.83)*t,
+          start[2]+length*(.66*t+.11*t*t)];
+        points.push(Array.from({length:m},(_,k)=>[
+          p[0]+r*Math.cos(k*TAU/m),p[1]+r*Math.sin(k*TAU/m)*.6,p[2]-r*Math.sin(k*TAU/m)*.86
+        ]));
+      }
+      for(let j=1;j<=n;j++)for(let k=0;k<m;k++){
+        const a=points[j-1],b=points[j],l=(k+1)%m,u=[0,(j-1)/n],v=[0,j/n];
+        quad(a[k],b[k],b[l],a[l],tint(ochre,.95-.24*j/n),undefined,[u,v,v,u]);
+      }
+      const last=points[n],center=last[0].map((v,k)=>(v+last[Math.floor(m/2)][k])*.5);
+      ellipsoid(center,[.0028,.0027,.0027],pair?ochre:[.080,.068,.027],7,5,[0,1]);
+    }
+  });
 }
 
 let seed=72109;
@@ -622,6 +851,8 @@ function build(low) {
   function fern(x,y,z,r,featured=false,cluster=false){
     bucket(x,z);
     const jostle=plantVariation(cluster?0:low?81:featured?441:133);
+    const logClearance=Math.min(Math.hypot(x-logX,z-logZ),Math.hypot(x-slugStop.x,z-slugStop.z));
+    r*=lerp(.19,1,smooth(.49,1.60,logClearance));
     if(y<pondLevel-.06&&pondRadius(x,z)<1.015)return;
     const fronds=low?(featured?6:5):featured?12:cluster?8:9;
     const spin=jostle(0,TAU),health=jostle(.82,1.13);
@@ -1562,6 +1793,45 @@ function build(low) {
     tri([x-w,y,z],[x+w,y,z],[x,y+w*1.1,z+.006],[.35,.53,.42],8,.09);
   }
   seed=coastSeed;
+  // An old, broken log beside the creek. The slug's foot samples the same
+  // central cross-section used to draw the damp bark.
+  bucket(logX,logZ);
+  const logSections=low?11:23,logSides=low?16:30;
+  const logShape=(t,a)=>{
+    const s=lerp(-1.04,1.20,t),ends=smooth(.19,1.,Math.abs(s));
+    const fray=ends*.09*Math.sin(5.3*a)+ends*.042*Math.sin(13*a);
+    const grain=1+.018*Math.sin(13*a+s*2.3)+.021*Math.cos(19*a-s*.75);
+    return logPoint(s+fray,a,logRadius*grain*(1-.083*s+.044*ends));
+  };
+  for(let j=0;j<logSections;j++)for(let k=0;k<logSides;k++){
+    const a=k*TAU/logSides,b=(k+1)*TAU/logSides,t=j/logSections,u=(j+1)/logSections;
+    const normal=c=>[-logDZ*Math.sin(c),Math.cos(c),logDX*Math.sin(c)];
+    const shade=tint([.302,.219,.139],.92+.047*Math.cos(a*9+t*3)+.032*Math.sin(a*19+t*4));
+    quad(logShape(t,a),logShape(u,a),logShape(u,b),logShape(t,b),shade,33,0,[normal(a),normal(a),normal(b),normal(b)]);
+  }
+  for(const t of [0,1])for(let k=0;k<logSides;k++){
+    const a=k*TAU/logSides,b=(k+1)*TAU/logSides;
+    const center=logPoint(t?1.19:-1.04,0,0);
+    const edge=logShape(t,a),next=logShape(t,b);
+    const inner=(edge,r)=>edge.map((v,i)=>lerp(center[i],v,r));
+    const normal=[(t?1:-1)*logDX,0,(t?1:-1)*logDZ];
+    tri(center,inner(edge,.56),inner(next,.56),[.489,.374,.227],11,0,normal);
+    quad(inner(edge,.56),edge,next,inner(next,.56),[.406,.306,.189],11,0,normal);
+  }
+  for(const [base,around] of [[-.85,.87],[-.48,1.58],[.57,.67],[.88,1.15]])for(let i=0;i<(low?6:16);i++){
+    const s=base+.17*Math.sin(i*2.39996)*i/16,a=around+.48*Math.cos(i*2.39996)*i/16;
+    const radius=logRadius*(1-.083*s);
+    const [x,y,z]=logPoint(s,a,radius-.006);
+    const r=.018+.016*Math.sin(1.37*i)**2;
+    rock(x,y,z,r,.008+.009*Math.sin(i*3.7)**2,r*.79,
+      tint([.229,.284,.119],.88+.17*Math.sin(i*2.17)),low,12);
+  }
+  for(const [s,angle,r] of [[-.74,1.17,.064],[-.68,1.33,.082],[-.59,1.39,.052],[.76,1.31,.066]]){
+    const [x,y,z]=logPoint(s,angle,logRadius+.016);
+    rock(x,y,z,r,r*.17,r*.79,[.485,.338,.168],false,11);
+    rock(x,y+.008,z,r*.86,r*.13,r*.79,[.605,.456,.274],false,11);
+  }
+  seed=coastSeed;
 
   return {tiles:[...tiles.values()],trunks:trunks.filter(([x,z,r])=>pondRadius(x,z)>=.99
     &&!(x<-12&&x>-38&&coastalTrailDistance(x,z)<r*1.22+.71)),water,falls,fish,contact:low?null:groundContact(footprints)};
@@ -1724,11 +1994,37 @@ ${uniforms}
 ${pondShader}
 uniform vec3 fishPosition,fishDirection;
 uniform vec2 fishState;
+uniform vec3 wildPosition,wildRight,wildUp,wildForward,wildMotion;
+vec3 orientWild(vec3 v){return v.x*wildRight+v.y*wildUp+v.z*wildForward;}
+void moveWild(inout vec3 p,inout vec3 n,float kind,vec2 detail){
+  if(kind==31.){
+    if(detail.x>0.){
+      float wing=sign(p.x),span=detail.x;
+      float root=abs(p.x)-.105;
+      float angle=wildMotion.x*smoothstep(.0,.24,span)+wildMotion.y*smoothstep(.26,.97,span);
+      float c=cos(angle),s=sin(angle);
+      p.x=wing*(.105+root*c-p.y*s);
+      p.y=root*s+p.y*c;
+      p.z-=span*span*(wildMotion.y*.26+wildMotion.x*.070);
+      n.xy=vec2(n.x*c-wing*n.y*s,wing*n.x*s+n.y*c);
+    }
+    if(detail.y>0.)p.x*=1.+wildMotion.z*.41*detail.y;
+  }else{
+    float pedal=sin(6.283185*(p.z/.025-time*.287));
+    float probe=sin(time*1.7+p.x*86.+p.z*13.);
+    p.y+=detail.x*.0019*pedal+detail.y*.0022*cos(time*1.36+p.x*95.);
+    p.x+=detail.y*.0031*probe;
+  }
+  p=wildPosition+orientWild(p);
+  n=orientWild(n);
+}
+
 out vec3 p,n,c,fishLocal;
 out vec2 leafUV;
 flat out float m;
 void main(){
   p=P;n=N;c=C;m=MW.x;leafUV=UV;fishLocal=P;
+  if(m==31.||m==32.)moveWild(p,n,m,UV);
   if(m==20.){
     float wag=sin(time*8.9+P.z*10.2+fishState.y)*.078*smoothstep(.02,.47,-P.z);
     vec3 f=vec3(P.x+wag,P.y,P.z)*fishState.x;
@@ -1936,6 +2232,32 @@ void main(){
     sheen=.058*(1.-smoothstep(.10,1.9,p.y));gloss=47.;
   }
   if(m==24.||m==30.)col*=.75+.33*fleck+.18*fine;
+  if(m==31.){
+    float plume=noise(fishLocal*vec3(27.,77.,49.));
+    col*=.88+.20*plume;
+    relief=.004*plume;bump=.26*distDetail;sheen=.021;gloss=34.;
+  }
+  if(m==32.){
+    float tissue=noise(fishLocal*vec3(42.,63.,37.));
+    float pores=noise(fishLocal*vec3(235.,183.,211.));
+    col=mix(col,col*vec3(.49,.50,.29),smoothstep(.58,.83,tissue*.78+pores*.22)*.62);
+    relief=.00065*pores;bump=.38*distDetail;sheen=.27;gloss=46.;
+    occlusion=mix(.76,1.,smoothstep(-.22,.48,N.y));
+  }
+  if(m==33.){
+    vec2 relative=p.xz-vec2(${logX.toFixed(5)},${logZ.toFixed(5)});
+    float along=dot(relative,vec2(${logDX.toFixed(5)},${logDZ.toFixed(5)}));
+    float lateral=dot(relative,vec2(-${logDZ.toFixed(5)},${logDX.toFixed(5)}));
+    float around=atan(lateral,p.y-${logY.toFixed(5)}+.069*along);
+    float crease=pow(.5+.5*sin(around*36.+noise(vec3(1.5*along,around*5.,2.))*5.4),7.);
+    float chip=noise(vec3(along*8.,around*12.,5.1));
+    float moss=smoothstep(.49,.69,noise(vec3(along*5.6,around*1.45,8.2))*.74+chip*.26);
+    moss*=max(0.,N.y)*smoothstep(.18,.45,abs(along));
+    col=c*(.81+.28*chip-.34*crease);
+    col=mix(col,vec3(.171,.226,.079)*(.68+.47*fine),moss*.87);
+    relief=.0021*chip-.0042*crease+.0017*fine;
+    bump=.78*distDetail;sheen=.080;gloss=32.;
+  }
   if(m==25.||m==26.){
     float pores=noise(p*(m==25.?57.:40.));
     float mottled=noise(p*17.2);
@@ -1968,6 +2290,12 @@ void main(){
   float diffuse=max(dot(N,SUN),0.);
   vec3 fill=mix(vec3(.66,.70,.61),vec3(.77,.85,.83),above);
   vec3 lit=col*(fill*(.47+.23*above)*occlusion+vec3(1.42,1.25,.95)*diffuse*direct);
+  if(m==31.)lit+=col*(.12+.16*smoothstep(.58,.84,c.r));
+  if(m==32.){
+    lit+=col*(.11+.09*above);
+    float sheenEdge=pow(1.-abs(dot(N,ray)),2.4);
+    lit+=vec3(.082,.081,.037)*sheenEdge*(.35+.65*above);
+  }
   if(sheen>0.){
     float sky=max(0.,reflect(ray,N).y);
     float gleam=pow(max(0.,dot(reflect(-SUN,N),-ray)),gloss);
@@ -2258,6 +2586,7 @@ function graphics(gl,model) {
     tile.vao=vao;tile.count=count;delete tile.rows;
   }
   const waterMesh=upload(model.water),cascadeMesh=upload(model.falls),fishMesh=upload(model.fish);
+  const baldEagle=upload(eagleMesh(false)),bananaSlug=upload(bananaSlugMesh(false));
   model.water=null;model.falls=null;model.fish=null;
 
   // The sun stays fixed, so the forest shadow map only needs to be drawn once.
@@ -2377,6 +2706,19 @@ function graphics(gl,model) {
   const fishDirection=gl.getUniformLocation(world.p,'fishDirection');
   const fishState=gl.getUniformLocation(world.p,'fishState');
   const pose=new Float32Array(5);
+  const wildPose=new Float32Array(9),wildBasis=new Float32Array(9);
+  const wildPosition=gl.getUniformLocation(world.p,'wildPosition'),wildRight=gl.getUniformLocation(world.p,'wildRight');
+  const wildUp=gl.getUniformLocation(world.p,'wildUp'),wildForward=gl.getUniformLocation(world.p,'wildForward');
+  const wildMotion=gl.getUniformLocation(world.p,'wildMotion');
+  function drawAnimal(mesh){
+    wildlifeBasis(wildPose,wildBasis);
+    gl.uniform3f(wildPosition,wildPose[0],wildPose[1],wildPose[2]);
+    gl.uniform3f(wildRight,wildBasis[0],wildBasis[1],wildBasis[2]);
+    gl.uniform3f(wildUp,wildBasis[3],wildBasis[4],wildBasis[5]);
+    gl.uniform3f(wildForward,wildBasis[6],wildBasis[7],wildBasis[8]);
+    gl.uniform3f(wildMotion,wildPose[4],wildPose[5],wildPose[8]);
+    gl.bindVertexArray(mesh.vao);gl.drawArrays(gl.TRIANGLES,0,mesh.count);
+  }
   function drawTrout(v){
     if(Math.hypot(v.eye[0]-pondX,v.eye[2]-pondZ)>28)return;
     gl.bindVertexArray(fishMesh.vao);
@@ -2405,6 +2747,12 @@ function graphics(gl,model) {
     gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.DEPTH_TEST);setup(sky,v);gl.bindVertexArray(skyVAO);gl.drawArrays(gl.TRIANGLES,0,3);
     gl.enable(gl.DEPTH_TEST);setup(world,v);drawTiles(v,115);drawTrout(v);
+    if(v.eye[1]>-.04&&nearStop(v,eagleStop,65)){
+      eaglePose(v.eagleTime??v.time,wildPose);drawAnimal(baldEagle);
+    }
+    if(nearStop(v,slugStop,10)){
+      slugPose(v.time,wildPose);drawAnimal(bananaSlug);
+    }
     gl.enable(gl.BLEND);gl.depthMask(false);setup(water,v);
     gl.uniform1i(waterReflection,mirror);gl.uniform1f(waterHeight,plane);
     gl.bindVertexArray(waterMesh.vao);gl.drawArrays(gl.TRIANGLES,0,waterMesh.count);
@@ -2440,6 +2788,48 @@ function software(ctx,model){
   });
   for(const t of model.tiles)t.rows=new Float32Array(t.rows);
   const fishRows=new Float32Array(model.fish),pose=new Float32Array(5);
+  const eagle=eagleMesh(true),slug=bananaSlugMesh(true);
+  const wildPose=new Float32Array(9),basis=new Float32Array(9);
+  const projected=new Float32Array(9),shade=new Float32Array(11);
+  function drawAnimal(v,mesh){
+    wildlifeBasis(wildPose,basis);
+    const [ex,ey,ez]=v.eye,[fx,fy,fz]=v.fw,[rx,,rz]=v.rt,[ux,uy,uz]=v.up;
+    for(let i=0;i<mesh.length;i+=39){
+      let nx=mesh[i+3],ny=mesh[i+4],nz=mesh[i+5];
+      const bird=mesh[i+9]===31;
+      for(let j=0;j<3;j++){
+        const k=i+j*13,span=mesh[k+11],tip=mesh[k+12];
+        let x=mesh[k],y=mesh[k+1],z=mesh[k+2];
+        if(bird){
+          if(span>0){
+            const wing=Math.sign(x),root=Math.abs(x)-.105;
+            const angle=wildPose[4]*smooth(0,.24,span)+wildPose[5]*smooth(.26,.97,span);
+            const c=Math.cos(angle),s=Math.sin(angle);
+            x=wing*(.105+root*c-y*s);y=root*s+y*c;
+            z-=span*span*(wildPose[5]*.26+wildPose[4]*.070);
+            if(j===0){const n=nx;nx=n*c-wing*ny*s;ny=wing*n*s+ny*c;}
+          }
+          x*=1+wildPose[8]*.41*tip;
+        }else{
+          y+=span*.0019*Math.sin(TAU*(z/.025-v.time*.287))+tip*.0022*Math.cos(v.time*1.36+x*95);
+          x+=tip*.0031*Math.sin(v.time*1.7+x*86+z*13);
+        }
+        const wx=wildPose[0]-ex+x*basis[0]+y*basis[3]+z*basis[6];
+        const wy=wildPose[1]-ey+x*basis[1]+y*basis[4]+z*basis[7];
+        const wz=wildPose[2]-ez+x*basis[2]+y*basis[5]+z*basis[8];
+        const at=j*3;
+        projected[at]=wx*rx+wz*rz;
+        projected[at+1]=wx*ux+wy*uy+wz*uz;
+        projected[at+2]=wx*fx+wy*fy+wz*fz;
+      }
+      if(Math.max(projected[2],projected[5],projected[8])<.13)continue;
+      shade[3]=nx*basis[0]+ny*basis[3]+nz*basis[6];
+      shade[4]=nx*basis[1]+ny*basis[4]+nz*basis[7];
+      shade[5]=nx*basis[2]+ny*basis[5]+nz*basis[8];
+      for(let k=6;k<10;k++)shade[k]=mesh[i+k];
+      polygon(v,shade,0,...projected);
+    }
+  }
   let w,h,clock,underwater=false;
   const sun=[-.39,.73,-.56];
   function background(v){
@@ -2608,6 +2998,12 @@ function software(ctx,model){
         }
       }
     }
+    if(ey>-.04&&nearStop(v,eagleStop,60)){
+      eaglePose(v.eagleTime??v.time,wildPose);drawAnimal(v,eagle);
+    }
+    if(nearStop(v,slugStop,8)){
+      slugPose(v.time,wildPose);drawAnimal(v,slug);
+    }
     for(let k=buckets.length-1;k>=0;k--){
       const bucket=buckets[k];
       bucket.sort((a,b)=>b.z-a.z);
@@ -2642,6 +3038,7 @@ const stops=[
   {z:pondZ+7.2,x:pondX+7.9,yaw:pondEntry.yaw,pitch:-.085,name:'Mountain pond'},
   beachStop,
   {...reefEntry,name:'Pacific kelp reef'},
+  eagleStop,slugStop,
 ];
 let gl;
 try{gl=canvas.getContext('webgl2',{alpha:false,antialias:!matchMedia('(pointer:coarse)').matches});}catch{}
@@ -2674,7 +3071,9 @@ function run(){
   const diveButton=$('dive');
   const pressed=new Set(), stick={x:0,y:0,id:null};
   const keyset=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
-  let place=0,time=0,last=performance.now(),renderAt=0,groundY, dragging=null,lastX=0,lastY=0;
+  let place=0,time=0,last=performance.now(),renderAt=0,groundY,dragging=null,lastX=0,lastY=0;
+  let eagleStart=0,inspectingLog=false;
+  const eyeHeight=()=>inspectingLog?slugStop.eyeHeight:1.66;
   function focusView(){
     canvas.tabIndex=-1;canvas.focus({preventScroll:true});
   }
@@ -2702,7 +3101,9 @@ function run(){
     document.body.classList.remove('swimming');
     diveButton.textContent='Dive into pond';
     state.x=s.x??trail(s.z);state.z=s.z;state.yaw=s.yaw;state.pitch=s.pitch;state.step=0;
-    setFollowing(false);groundY=walkingFloor(state.x,state.z)+1.66;
+    inspectingLog=s===slugStop;
+    if(s===beachStop||s===eagleStop)eagleStart=time;
+    setFollowing(false);groundY=walkingFloor(state.x,state.z)+eyeHeight();
     $('place').value=s.name;place=i;
     updateDive();
   }
@@ -2740,7 +3141,7 @@ function run(){
   };
   $('follow').onclick=()=>{
     if(state.z<=stops[3].z+.3&&!state.following)jump(0);
-    setFollowing(!state.following);focusView();
+    inspectingLog=false;setFollowing(!state.following);focusView();
   };
   addEventListener('keydown',e=>{
     if(e.code==='Escape'&&!$('help').hidden){menu(false);$('menu').focus();return}
@@ -2820,6 +3221,7 @@ function run(){
         const f=key('KeyW')-key('KeyS')+stick.y,s=key('KeyD')-key('KeyA')+stick.x;
         const moves=Math.hypot(s,f);
         if(moves>.02){
+          inspectingLog=false;
           const stride=dt*(state.swimming?2.15:3.45)/Math.max(1,moves);
           const forward=state.swimming?f*Math.cos(state.pitch):f;
           const dx=(Math.sin(state.yaw)*forward+Math.cos(state.yaw)*s)*stride;
@@ -2839,7 +3241,8 @@ function run(){
         }
       }else{
         const nearPond=state.x>pondX+.8&&pondRadius(state.x,state.z)<1.52;
-        const current=onCoast(state.x,state.z)?5:nearPond?4:state.z<-69?3:state.z<-39?2:state.z<-19?1:0;
+        const atLookout=place===7&&Math.hypot(state.x-eagleStop.x,state.z-eagleStop.z)<2.2;
+        const current=inspectingLog?8:atLookout?7:onCoast(state.x,state.z)?5:nearPond?4:state.z<-69?3:state.z<-39?2:state.z<-19?1:0;
         if(current!==place){place=current;$('place').value=stops[place].name}
       }
       updateDive();
@@ -2854,17 +3257,19 @@ function run(){
     const sn=Math.sin(heading),cs=Math.cos(heading),sp=Math.sin(pitch),cp=Math.cos(pitch);
     const floor=walkingFloor(state.x,state.z);
     const bob=reduced?0:Math.sin(state.step)*.032+Math.sin(time*1.21)*.014;
-    const targetY=state.swimming?state.swimY:Math.max(groundwater-.17,floor)+1.66+bob;
+    const targetY=state.swimming?state.swimY:Math.max(groundwater-.17,floor)+eyeHeight()+bob*(inspectingLog?.09:1);
     groundY=lerp(groundY,targetY,Math.min(1,dt*(state.swimming?8:13)));
     const sy=coarse&&h>w?1.12:1.49;
     view.eye[0]=state.x;view.eye[1]=groundY;view.eye[2]=state.z;
     view.fw[0]=sn*cp;view.fw[1]=sp;view.fw[2]=-cs*cp;
     view.rt[0]=cs;view.rt[2]=sn;
     view.up[0]=-sn*sp;view.up[1]=cp;view.up[2]=cs*sp;
-    view.sx=sy*h/w;view.sy=sy;view.time=time;view.pitch=pitch;view.yaw=heading;view.detail=detailHigh;
+    view.sx=sy*h/w;view.sy=sy;view.time=time;view.eagleTime=time-eagleStart;view.pitch=pitch;view.yaw=heading;view.detail=detailHigh;
     draw(view);
     requestAnimationFrame(frame);
   }
+  const encounter=new URLSearchParams(location.search).get('wildlife');
+  if(encounter==='eagle'||encounter==='slug'){jump(encounter==='eagle'?7:8);enter();}
   requestAnimationFrame(frame);
 }
 if(draw)run();else{$('error').hidden=false;$('enter').disabled=true;$('menu').disabled=true}
