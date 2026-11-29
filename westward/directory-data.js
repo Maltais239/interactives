@@ -1,7 +1,7 @@
 // Generated public reference data. Rebuild with scripts/build-directory.py.
-export const DIRECTORY_VERSION="2026-11-26-directory-v1";
+export const DIRECTORY_VERSION="2026-11-28-offices-v1";
 export const DIRECTORY_COVERAGE={
-  "version": "2026-11-26-directory-v1",
+  "version": "2026-11-28-offices-v1",
   "sourceSnapshot": "2026-11-26",
   "uniqueAccounts": 185,
   "byProvince": {
@@ -36,7 +36,29 @@ export const DIRECTORY_COVERAGE={
       "boundaryIds": "AB-3170, SK-99"
     }
   ],
-  "locationNote": "Reference pins are approximate and must not be treated as verified offices. Province counts include cross-border boards in each province; the all-provinces list deduplicates them."
+  "locationNote": "Central-office addresses are sourced separately from government boundaries. Pins have explicit precision labels: building/address matches, interpolated or block-level positions, street-only references, and unresolved geographic references. Province counts include cross-border boards in each province; the all-provinces list deduplicates them.",
+  "officeAddresses": 185,
+  "locatedPins": 169,
+  "streetReferencePins": 28,
+  "unresolvedOfficePins": [
+    "AB-1220",
+    "AB-1280",
+    "AB-1110",
+    "SK-204",
+    "SK-140",
+    "SK-112",
+    "SK-208",
+    "SK-209",
+    "MB-border-land",
+    "MB-garden-valley",
+    "MB-mountain-view",
+    "MB-park-west",
+    "MB-red-river-valley",
+    "MB-rolling-river",
+    "MB-seine-river",
+    "MB-sunrise"
+  ],
+  "officeSourceChecked": "2026-11-28"
 };
 export const DISTRICT_DIRECTORY=[
   {
@@ -50,14 +72,46 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Victoria",
-    "lat": 48.4284,
-    "lng": -123.3656,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 48.4529095,
+    "lng": -123.3771929,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-61",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 48.4284,
+      "lng": -123.3656,
+      "city": "Victoria"
+    },
+    "office": {
+      "name": "Greater Victoria (SD61)",
+      "address": "556 BOLESKINE RD",
+      "city": "Victoria",
+      "province": "BC",
+      "postalCode": "V8Z 1E8",
+      "website": "https://www.sd61.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/2a1c2095-e98b-a82e-588a-9db4d95ae94f",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 48.4529095,
+      "lng": -123.3771929,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=556+BOLESKINE+RD%2C+Victoria%2C+BC%2C+V8Z+1E8&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "556 Boleskine Rd, Saanich, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 48.4529095,
+      "lng": -123.3771929
+    },
+    "directoryCity": "Victoria"
   },
   {
     "id": "surrey",
@@ -70,14 +124,46 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Surrey",
-    "lat": 49.1044,
-    "lng": -122.8011,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.1702677,
+    "lng": -122.8323789,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-36",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.1044,
+      "lng": -122.8011,
+      "city": "Surrey"
+    },
+    "office": {
+      "name": "Surrey (SD36)",
+      "address": "14033 92ND AVE",
+      "city": "Surrey",
+      "province": "BC",
+      "postalCode": "V3V 0B7",
+      "website": "https://www.surreyschools.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/93882a96-12bb-15a3-d8c7-e0489d5ff63d",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.1702677,
+      "lng": -122.8323789,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=14033+92ND+AVE%2C+Surrey%2C+BC%2C+V3V+0B7&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "14033 92 Ave, Surrey, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1702677,
+      "lng": -122.8323789
+    },
+    "directoryCity": "Surrey"
   },
   {
     "id": "vancouver",
@@ -90,14 +176,46 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Vancouver",
-    "lat": 49.2827,
-    "lng": -123.1207,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.2632968,
+    "lng": -123.1402606,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-39",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.2827,
+      "lng": -123.1207,
+      "city": "Vancouver"
+    },
+    "office": {
+      "name": "Vancouver (SD39)",
+      "address": "1580 WEST BROADWAY",
+      "city": "Vancouver",
+      "province": "BC",
+      "postalCode": "V6J 5K8",
+      "website": "https://www.vsb.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/3ccbfd76-6872-3ca7-9bfa-894046faacb1",
+      "sourceDate": "2024-04-04",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.2632968,
+      "lng": -123.1402606,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1580+WEST+BROADWAY%2C+Vancouver%2C+BC%2C+V6J+5K8&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1580 W Broadway, Vancouver, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.2632968,
+      "lng": -123.1402606
+    },
+    "directoryCity": "Vancouver"
   },
   {
     "id": "central-okanagan",
@@ -110,14 +228,46 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Kelowna",
-    "lat": 49.888,
-    "lng": -119.496,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.8767106,
+    "lng": -119.39932,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-23",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.888,
+      "lng": -119.496,
+      "city": "Kelowna"
+    },
+    "office": {
+      "name": "Central Okanagan (SD23)",
+      "address": "1040 HOLLYWOOD RD S",
+      "city": "Kelowna",
+      "province": "BC",
+      "postalCode": "V1X 4N2",
+      "website": "https://www.sd23.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/f2cbbdc5-da7c-6752-62af-a778ce1f2858",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.8767106,
+      "lng": -119.39932,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1040+HOLLYWOOD+RD+S%2C+Kelowna%2C+BC%2C+V1X+4N2&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1040 Hollywood Rd S, Kelowna, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.8767106,
+      "lng": -119.39932
+    },
+    "directoryCity": "Kelowna"
   },
   {
     "id": "prince-george",
@@ -130,14 +280,46 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Prince George",
-    "lat": 53.9185,
-    "lng": -122.745,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 53.8891673,
+    "lng": -122.7660243,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-57",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.9185,
+      "lng": -122.745,
+      "city": "Prince George"
+    },
+    "office": {
+      "name": "Prince George (SD57)",
+      "address": "2100 FERRY AVE",
+      "city": "Prince George",
+      "province": "BC",
+      "postalCode": "V2L 4R5",
+      "website": "https://www.sd57.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/49b186ba-0b14-88db-1ada-66e9c8144ea1",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 53.8891673,
+      "lng": -122.7660243,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=2100+FERRY+AVE%2C+Prince+George%2C+BC%2C+V2L+4R5&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "2100 Ferry Ave, Prince George, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.8891673,
+      "lng": -122.7660243
+    },
+    "directoryCity": "Prince George"
   },
   {
     "id": "kamloops",
@@ -150,14 +332,46 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Kamloops",
-    "lat": 50.6745,
-    "lng": -120.3273,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 50.6655997,
+    "lng": -120.3187753,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-73",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.6745,
+      "lng": -120.3273,
+      "city": "Kamloops"
+    },
+    "office": {
+      "name": "Kamloops–Thompson (SD73)",
+      "address": "1383 NINTH AVE",
+      "city": "Kamloops",
+      "province": "BC",
+      "postalCode": "V2C 3X7",
+      "website": "https://www.sd73.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/4ee02f47-b6d3-72c2-3c8d-b8785bb47c3b",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.6655997,
+      "lng": -120.3187753,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1383+NINTH+AVE%2C+Kamloops%2C+BC%2C+V2C+3X7&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1383 9th Ave, Kamloops, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.6655997,
+      "lng": -120.3187753
+    },
+    "directoryCity": "Kamloops"
   },
   {
     "id": "nanaimo",
@@ -170,14 +384,46 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Nanaimo",
-    "lat": 49.1659,
-    "lng": -123.9401,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.1594107,
+    "lng": -123.9616229,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-68",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.1659,
+      "lng": -123.9401,
+      "city": "Nanaimo"
+    },
+    "office": {
+      "name": "Nanaimo Ladysmith (SD68)",
+      "address": "395 WAKESIAH AVE",
+      "city": "Nanaimo",
+      "province": "BC",
+      "postalCode": "V9R 3K6",
+      "website": "https://www.sd68.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/319efa91-9582-1d24-1972-72221d57853a",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.1594107,
+      "lng": -123.9616229,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=395+WAKESIAH+AVE%2C+Nanaimo%2C+BC%2C+V9R+3K6&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "395 Wakesiah Ave, Nanaimo, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1594107,
+      "lng": -123.9616229
+    },
+    "directoryCity": "Nanaimo"
   },
   {
     "id": "csf-bc",
@@ -185,19 +431,51 @@ export const DISTRICT_DIRECTORY=[
     "province": "BC",
     "type": "Francophone",
     "city": "Richmond",
-    "lat": 49.1666,
-    "lng": -123.1336,
+    "lat": 49.1869932,
+    "lng": -123.1059094,
     "catalogueId": "BC-93",
     "officialName": "Conseil scolaire francophone (SD93)",
     "provinces": [
       "BC"
     ],
-    "locationBasis": "Approximate city-centre reference; no polygon in selected source",
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "",
     "hasBoundary": false,
     "sourceUrl": "https://studentsuccess.gov.bc.ca/all/school-districts",
     "checked": "2026-11-26",
-    "sourceNote": "Public authority directory reference. This authority is retained as a pin because the selected geographic layer supplies no matching polygon. Pin uses an approximate city centre; confirm the office before travel."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.1666,
+      "lng": -123.1336,
+      "city": "Richmond"
+    },
+    "office": {
+      "name": "Conseil scolaire francophone (SD93)",
+      "address": "100A-10760 Shellbridge Way",
+      "city": "Richmond",
+      "province": "BC",
+      "postalCode": "V6X 3H1",
+      "website": "https://www.csf.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/b6f06fbe-1f6d-fa89-4be5-6f23a60c50d7",
+      "sourceDate": "2026-09-01",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.1869932,
+      "lng": -123.1059094,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=100A-10760+Shellbridge+Way%2C+Richmond%2C+BC%2C+V6X+3H1&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "UNIT 100A -- 10760 Shellbridge Way, Richmond, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1869932,
+      "lng": -123.1059094
+    },
+    "directoryCity": "Richmond"
   },
   {
     "id": "edmonton-public",
@@ -210,14 +488,48 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Edmonton",
-    "lat": 53.5461,
-    "lng": -113.4938,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 53.56598730000002,
+    "lng": -113.52041559999998,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "AB-3020",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.5461,
+      "lng": -113.4938,
+      "city": "Edmonton"
+    },
+    "office": {
+      "name": "Edmonton Public Schools",
+      "address": "1 Kingsway NW",
+      "city": "Edmonton",
+      "province": "AB",
+      "postalCode": "T5H 4G9",
+      "website": "http://www.epsb.ca",
+      "sourceUrl": "https://www.epsb.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "One Kingsway, Centre for Education",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 53.56598730000002,
+      "lng": -113.52041559999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1+Kingsway+NW%2C+Edmonton%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "Kingsway Avenue Northwest, Edmonton, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.56598730000002,
+      "lng": -113.52041559999998
+    },
+    "directoryCity": "Edmonton"
   },
   {
     "id": "edmonton-catholic",
@@ -230,14 +542,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Separate / Catholic",
     "city": "Edmonton",
-    "lat": 53.5561,
-    "lng": -113.5038,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 53.53393349999999,
+    "lng": -113.41845310000002,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-0110",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.5561,
+      "lng": -113.5038,
+      "city": "Edmonton"
+    },
+    "office": {
+      "name": "Edmonton Catholic Schools",
+      "address": "9405 50 Street NW",
+      "city": "Edmonton",
+      "province": "AB",
+      "postalCode": "T6B 2T4",
+      "website": "http://www.ecsd.net",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.53393349999999,
+      "lng": -113.41845310000002,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=9405+50+Street+NW%2C+Edmonton%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "9405 50 Street Northwest, Edmonton, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.53393349999999,
+      "lng": -113.41845310000002
+    },
+    "directoryCity": "Edmonton"
   },
   {
     "id": "calgary-board",
@@ -250,14 +593,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Calgary",
-    "lat": 51.0447,
-    "lng": -114.0719,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 51.0415994,
+    "lng": -114.0820264,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "AB-3030",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.0447,
+      "lng": -114.0719,
+      "city": "Calgary"
+    },
+    "office": {
+      "name": "Calgary Board of Education",
+      "address": "1221 - 8 Street SW",
+      "city": "Calgary",
+      "province": "AB",
+      "postalCode": "T2R 0L4",
+      "website": "http://www.cbe.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 51.0415994,
+      "lng": -114.0820264,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1221+8+Street+SW%2C+Calgary%2C+AB&keys=nominatim&lang=en",
+      "coordinateMatch": "CBE Education Centre, 1221, 8 Street SW"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.0415994,
+      "lng": -114.0820264
+    },
+    "directoryCity": "Calgary"
   },
   {
     "id": "calgary-catholic",
@@ -270,14 +644,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Separate / Catholic",
     "city": "Calgary",
-    "lat": 51.0547,
-    "lng": -114.0819,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 51.04897,
+    "lng": -114.08355269999998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4010",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.0547,
+      "lng": -114.0819,
+      "city": "Calgary"
+    },
+    "office": {
+      "name": "Calgary Catholic School District",
+      "address": "1000 - 5 Avenue S.W.",
+      "city": "Calgary",
+      "province": "AB",
+      "postalCode": "T2P 4T9",
+      "website": "http://www.cssd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 51.04897,
+      "lng": -114.08355269999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1000+5+Avenue+S.W.%2C+Calgary%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "1000 5 Avenue Southwest, Calgary, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.04897,
+      "lng": -114.08355269999998
+    },
+    "directoryCity": "Calgary"
   },
   {
     "id": "red-deer",
@@ -290,14 +695,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Red Deer",
-    "lat": 52.2681,
-    "lng": -113.8112,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 52.27183816562501,
+    "lng": -113.80800424687499,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-3070",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.2681,
+      "lng": -113.8112,
+      "city": "Red Deer"
+    },
+    "office": {
+      "name": "Red Deer Public Schools",
+      "address": "4747 - 53 Street",
+      "city": "Red Deer",
+      "province": "AB",
+      "postalCode": "T4N 2E6",
+      "website": "http://www.rdpsd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 52.27183816562501,
+      "lng": -113.80800424687499,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4747+53+Street%2C+Red+Deer%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4747 53 Street, Red Deer, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.27183816562501,
+      "lng": -113.80800424687499
+    },
+    "directoryCity": "Red Deer"
   },
   {
     "id": "prairie-rose",
@@ -310,14 +746,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Dunmore",
-    "lat": 49.966,
-    "lng": -110.579,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.969418700000006,
+    "lng": -110.58770049999998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-0195",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.966,
+      "lng": -110.579,
+      "city": "Dunmore"
+    },
+    "office": {
+      "name": "Prairie Rose Public Schools",
+      "address": "918 - 2nd Avenue",
+      "city": "Dunmore",
+      "province": "AB",
+      "postalCode": "T1B 0K3",
+      "website": "https://www.myprps.com/",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.969418700000006,
+      "lng": -110.58770049999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=918+2nd+Avenue%2C+Dunmore%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "918 2 Avenue, Dunmore, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.969418700000006,
+      "lng": -110.58770049999998
+    },
+    "directoryCity": "Dunmore"
   },
   {
     "id": "parkland",
@@ -330,14 +797,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Stony Plain",
-    "lat": 53.5273,
-    "lng": -114.0001,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 53.53279506472197,
+    "lng": -114.00189730225468,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-2305",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.5273,
+      "lng": -114.0001,
+      "city": "Stony Plain"
+    },
+    "office": {
+      "name": "Parkland School Division",
+      "address": "4603 - 48 Street",
+      "city": "Stony Plain",
+      "province": "AB",
+      "postalCode": "T7Z 2A8",
+      "website": "https://www.psd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.53279506472197,
+      "lng": -114.00189730225468,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4603+48+Street%2C+Stony+Plain%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4603 48 Street, Stony Plain, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.53279506472197,
+      "lng": -114.00189730225468
+    },
+    "directoryCity": "Stony Plain"
   },
   {
     "id": "prairie-spirit",
@@ -350,14 +848,46 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Warman",
-    "lat": 52.321,
-    "lng": -106.584,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 52.3171333,
+    "lng": -106.5729155,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "SK-206",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.321,
+      "lng": -106.584,
+      "city": "Warman"
+    },
+    "office": {
+      "name": "Prairie Spirit School Division",
+      "address": "121 Collins Street",
+      "city": "Warman",
+      "province": "SK",
+      "postalCode": "S0K 4S0",
+      "website": "https://www.spiritsd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "121 Collins Street, Box 809",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 52.3171333,
+      "lng": -106.5729155,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=121+Collins+Street%2C+Warman%2C+SK&keys=nominatim&lang=en",
+      "coordinateMatch": "Prairie Spirit School Division, 121, Collins Street"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.3171333,
+      "lng": -106.5729155
+    },
+    "directoryCity": "Warman"
   },
   {
     "id": "saskatoon-public",
@@ -370,14 +900,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Saskatoon",
-    "lat": 52.1332,
-    "lng": -106.67,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 52.127078,
+    "lng": -106.6620672,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "SK-13",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.1332,
+      "lng": -106.67,
+      "city": "Saskatoon"
+    },
+    "office": {
+      "name": "Saskatoon Public Schools",
+      "address": "310 21st Street E",
+      "city": "Saskatoon",
+      "province": "SK",
+      "postalCode": "S7K 1M7",
+      "website": "https://www.spsd.sk.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 52.127078,
+      "lng": -106.6620672,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=310+21st+Street+E%2C+Saskatoon%2C+SK&keys=nominatim&lang=en",
+      "coordinateMatch": "Eaton's Building, 310, 21st Street East"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.127078,
+      "lng": -106.6620672
+    },
+    "directoryCity": "Saskatoon"
   },
   {
     "id": "saskatoon-catholic",
@@ -390,14 +951,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Separate / Catholic",
     "city": "Saskatoon",
-    "lat": 52.1432,
-    "lng": -106.68,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 52.1281749,
+    "lng": -106.6590717,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "SK-20",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Separate.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.1432,
+      "lng": -106.68,
+      "city": "Saskatoon"
+    },
+    "office": {
+      "name": "Greater Saskatoon Catholic Schools",
+      "address": "420 – 22nd Street E",
+      "city": "Saskatoon",
+      "province": "SK",
+      "postalCode": "S7K 1X3",
+      "website": "https://www.gscs.sk.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 52.1281749,
+      "lng": -106.6590717,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=420+22nd+Street+E%2C+Saskatoon%2C+SK&keys=nominatim&lang=en",
+      "coordinateMatch": "Catholic School Board, 420, 22nd Street East"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.1281749,
+      "lng": -106.6590717
+    },
+    "directoryCity": "Saskatoon"
   },
   {
     "id": "regina-public",
@@ -410,14 +1002,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Regina",
-    "lat": 50.4452,
-    "lng": -104.6189,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 50.4638946,
+    "lng": -104.6033547,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "SK-4",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.4452,
+      "lng": -104.6189,
+      "city": "Regina"
+    },
+    "office": {
+      "name": "Regina Public Schools",
+      "address": "1600 4th Avenue",
+      "city": "Regina",
+      "province": "SK",
+      "postalCode": "S4R 8C8",
+      "website": "https://www.rbe.sk.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 50.4638946,
+      "lng": -104.6033547,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1600+4th+Avenue%2C+Regina%2C+SK&keys=nominatim&lang=en",
+      "coordinateMatch": "1600, 4th Avenue, Regina"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.4638946,
+      "lng": -104.6033547
+    },
+    "directoryCity": "Regina"
   },
   {
     "id": "regina-catholic",
@@ -430,14 +1053,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Separate / Catholic",
     "city": "Regina",
-    "lat": 50.4552,
-    "lng": -104.6289,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 50.4404665,
+    "lng": -104.6500574,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-81",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Separate.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.4552,
+      "lng": -104.6289,
+      "city": "Regina"
+    },
+    "office": {
+      "name": "Regina Catholic Schools",
+      "address": "2550 Sandra Schmirler Way",
+      "city": "Regina",
+      "province": "SK",
+      "postalCode": "S4W 1A1",
+      "website": "https://www.rcsd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 50.4404665,
+      "lng": -104.6500574,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=2550+Sandra+Schmirler+Way%2C+Regina%2C+SK&keys=nominatim&lang=en",
+      "coordinateMatch": "Sandra Schmirler Way, Regina"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.4404665,
+      "lng": -104.6500574
+    },
+    "directoryCity": "Regina"
   },
   {
     "id": "sask-francophone",
@@ -450,14 +1104,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Francophone",
     "city": "Regina",
-    "lat": 50.4352,
-    "lng": -104.6089,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 50.484219499999995,
+    "lng": -104.6999348,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-310",
     "hasBoundary": true,
     "sourceUrl": "https://gis.saskatchewan.ca/arcgis/rest/services/Education/SchoolsAndDivisions/MapServer/9",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.4352,
+      "lng": -104.6089,
+      "city": "Regina"
+    },
+    "office": {
+      "name": "Conseil des écoles fransaskoises",
+      "address": "1440 9th Avenue N, Office 201",
+      "city": "Regina",
+      "province": "SK",
+      "postalCode": "S4R 8B1",
+      "website": "https://ecolefrancophone.com/fr/",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 50.484219499999995,
+      "lng": -104.6999348,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1440+9th+Avenue+N%2C+Regina%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "9 Avenue North, Regina, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.484219499999995,
+      "lng": -104.6999348
+    },
+    "directoryCity": "Regina"
   },
   {
     "id": "pembina-trails",
@@ -470,14 +1155,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Winnipeg",
-    "lat": 49.817,
-    "lng": -97.176,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.81495463999998,
+    "lng": -97.19146538,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-pembina-trails",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.817,
+      "lng": -97.176,
+      "city": "Winnipeg"
+    },
+    "office": {
+      "name": "Pembina Trails School Division",
+      "address": "181 Henlow Bay",
+      "city": "Winnipeg",
+      "province": "MB",
+      "postalCode": "R3Y 1M7",
+      "website": "https://www.pembinatrails.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.81495463999998,
+      "lng": -97.19146538,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=181+Henlow+Bay%2C+Winnipeg%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "181 Henlow Bay, Winnipeg, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.81495463999998,
+      "lng": -97.19146538
+    },
+    "directoryCity": "Winnipeg"
   },
   {
     "id": "winnipeg",
@@ -490,14 +1206,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Winnipeg",
-    "lat": 49.8951,
-    "lng": -97.1384,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.9068801,
+    "lng": -97.1792736,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "MB-winnipeg",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.8951,
+      "lng": -97.1384,
+      "city": "Winnipeg"
+    },
+    "office": {
+      "name": "Winnipeg School Division",
+      "address": "1577 Wall St. E.",
+      "city": "Winnipeg",
+      "province": "MB",
+      "postalCode": "R3E 2S5",
+      "website": "https://www.winnipegsd.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 49.9068801,
+      "lng": -97.1792736,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1577+Wall+St.+E.%2C+Winnipeg%2C+MB&keys=nominatim&lang=en",
+      "coordinateMatch": "Winnipeg School Division Administration Building No. 1, 1577, Wall Street East"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.9068801,
+      "lng": -97.1792736
+    },
+    "directoryCity": "Winnipeg"
   },
   {
     "id": "louis-riel",
@@ -510,14 +1257,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Winnipeg",
-    "lat": 49.852,
-    "lng": -97.099,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.8450906,
+    "lng": -97.1133727,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "MB-louis-riel",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.852,
+      "lng": -97.099,
+      "city": "Winnipeg"
+    },
+    "office": {
+      "name": "Louis Riel School Division",
+      "address": "900 St. Mary’s Rd.",
+      "city": "Winnipeg",
+      "province": "MB",
+      "postalCode": "R2M 3R3",
+      "website": "https://www.lrsd.net",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 49.8450906,
+      "lng": -97.1133727,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=900+St.+Mary%E2%80%99s+Rd.%2C+Winnipeg%2C+MB&keys=nominatim&lang=en",
+      "coordinateMatch": "900, Saint Mary’s Road, Norberry"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.8450906,
+      "lng": -97.1133727
+    },
+    "directoryCity": "Winnipeg"
   },
   {
     "id": "river-east",
@@ -530,14 +1308,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Winnipeg",
-    "lat": 49.949,
-    "lng": -97.068,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.91951155000001,
+    "lng": -97.10153795000002,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-river-east-transcona",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.949,
+      "lng": -97.068,
+      "city": "Winnipeg"
+    },
+    "office": {
+      "name": "River East Transcona School Division",
+      "address": "589 Roch Street",
+      "city": "Winnipeg",
+      "province": "MB",
+      "postalCode": "R2K 2P7",
+      "website": "https://mb.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.91951155000001,
+      "lng": -97.10153795000002,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=589+Roch+Street%2C+Winnipeg%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "589 Roch Street, Winnipeg, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.91951155000001,
+      "lng": -97.10153795000002
+    },
+    "directoryCity": "Winnipeg"
   },
   {
     "id": "brandon",
@@ -550,14 +1359,45 @@ export const DISTRICT_DIRECTORY=[
     ],
     "type": "Public",
     "city": "Brandon",
-    "lat": 49.8485,
-    "lng": -99.95,
-    "locationBasis": "Approximate city-centre reference",
+    "lat": 49.8382866,
+    "lng": -99.9459487,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "MB-brandon",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin uses an approximate city centre. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.8485,
+      "lng": -99.95,
+      "city": "Brandon"
+    },
+    "office": {
+      "name": "Brandon School Division",
+      "address": "1031-6th St.",
+      "city": "Brandon",
+      "province": "MB",
+      "postalCode": "R7A 4K5",
+      "website": "https://www.bsd.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 49.8382866,
+      "lng": -99.9459487,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1031+6th+St.%2C+Brandon%2C+MB&keys=nominatim&lang=en",
+      "coordinateMatch": "6th Street, East End, Brandon"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.8382866,
+      "lng": -99.9459487
+    },
+    "directoryCity": "Brandon"
   },
   {
     "id": "dsfm",
@@ -565,19 +1405,50 @@ export const DISTRICT_DIRECTORY=[
     "province": "MB",
     "type": "Francophone",
     "city": "Lorette",
-    "lat": 49.739,
-    "lng": -96.873,
+    "lat": 49.7608395,
+    "lng": -96.9136458,
     "catalogueId": "MB-dsfm",
     "officialName": "Division scolaire franco-manitobaine",
     "provinces": [
       "MB"
     ],
-    "locationBasis": "Approximate city-centre reference; no polygon in selected source",
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "",
     "hasBoundary": false,
     "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/index.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public authority directory reference. This authority is retained as a pin because the selected geographic layer supplies no matching polygon. Pin uses an approximate city centre; confirm the office before travel."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.739,
+      "lng": -96.873,
+      "city": "Lorette"
+    },
+    "office": {
+      "name": "Division scolaire franco-manitobaine",
+      "address": "1263 Dawson Rd.",
+      "city": "Lorette",
+      "province": "MB",
+      "postalCode": "R5K 0S1",
+      "website": "https://mb.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 49.7608395,
+      "lng": -96.9136458,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1263+Dawson+Rd.%2C+Lorette%2C+MB&keys=nominatim&lang=en",
+      "coordinateMatch": "Dawson Road, Lorette, Rural Municipality of Taché"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.7608395,
+      "lng": -96.9136458
+    },
+    "directoryCity": "Lorette"
   },
   {
     "id": "district-bc-34",
@@ -589,15 +1460,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.07577,
-    "lng": -122.2699,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Abbotsford",
+    "lat": 49.0529475,
+    "lng": -122.3319088,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-34",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.07577,
+      "lng": -122.2699,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Abbotsford (SD34)",
+      "address": "2790 TIMS ST",
+      "city": "Abbotsford",
+      "province": "BC",
+      "postalCode": "V2T 4M7",
+      "website": "https://www.abbyschools.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/d900e7e0-2ecf-8ef5-dbbd-58093df374ff",
+      "sourceDate": "2023-12-15",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.0529475,
+      "lng": -122.3319088,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=2790+TIMS+ST%2C+Abbotsford%2C+BC%2C+V2T+4M7&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "2790 Tims St, Abbotsford, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.0529475,
+      "lng": -122.3319088
+    },
+    "directoryCity": "Abbotsford"
   },
   {
     "id": "district-bc-10",
@@ -609,15 +1512,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.259955,
-    "lng": -117.804132,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Nakusp",
+    "lat": 50.2401787,
+    "lng": -117.8054963,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-10",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.259955,
+      "lng": -117.804132,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Arrow Lakes (SD10)",
+      "address": "98 SIXTH AVE NW",
+      "city": "Nakusp",
+      "province": "BC",
+      "postalCode": "V0G 1R0",
+      "website": "https://sd10.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/22e82a8f-46be-4292-3c93-7bde9e55b85c",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.2401787,
+      "lng": -117.8054963,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=98+SIXTH+AVE+NW%2C+Nakusp%2C+BC%2C+V0G+1R0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "98 6th Ave NW, Nakusp, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.2401787,
+      "lng": -117.8054963
+    },
+    "directoryCity": "Nakusp"
   },
   {
     "id": "district-bc-51",
@@ -629,15 +1564,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.40541,
-    "lng": -118.7798,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Grand Forks",
+    "lat": 49.0313697,
+    "lng": -118.4480391,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-51",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.40541,
+      "lng": -118.7798,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Boundary (SD51)",
+      "address": "1021 CENTRAL AVE",
+      "city": "Grand Forks",
+      "province": "BC",
+      "postalCode": "V0H 1H0",
+      "website": "https://www.sd51.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/a0bd32b5-3ae2-9eef-6f68-16dccf77fa9c",
+      "sourceDate": "2024-09-06",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.0313697,
+      "lng": -118.4480391,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1021+CENTRAL+AVE%2C+Grand+Forks%2C+BC%2C+V0H+1H0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1021 Central Ave, Grand Forks, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.0313697,
+      "lng": -118.4480391
+    },
+    "directoryCity": "Grand Forks"
   },
   {
     "id": "district-bc-54",
@@ -649,15 +1616,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.352795,
-    "lng": -126.961619,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Smithers",
+    "lat": 54.7890535,
+    "lng": -127.181317,
+    "locationBasis": "Office address geocoded to a street-block position",
     "boundaryIds": "BC-54",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.352795,
+      "lng": -126.961619,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Bulkley Valley (SD54)",
+      "address": "1235 MONTREAL ST",
+      "city": "Smithers",
+      "province": "BC",
+      "postalCode": "V0J 2N0",
+      "website": "https://www.sd54.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/a01927cd-9c36-ae2b-ae1c-aba44e8df8ff",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-block",
+      "coordinateLabel": "Office address geocoded to a street-block position",
+      "lat": 54.7890535,
+      "lng": -127.181317,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1235+MONTREAL+ST%2C+Smithers%2C+BC%2C+V0J+2N0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1235 Montreal St, Smithers, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.7890535,
+      "lng": -127.181317
+    },
+    "directoryCity": "Smithers"
   },
   {
     "id": "district-bc-41",
@@ -669,15 +1668,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.265055,
-    "lng": -122.958299,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Burnaby",
+    "lat": 49.255047,
+    "lng": -123.0149236,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-41",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.265055,
+      "lng": -122.958299,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Burnaby (SD41)",
+      "address": "4054 NORFOLK ST",
+      "city": "Burnaby",
+      "province": "BC",
+      "postalCode": "V5G 0C3",
+      "website": "https://burnabyschools.ca/",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/0df91c37-0aec-2d88-5ebe-4234e5141b3a",
+      "sourceDate": "2024-01-24",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.255047,
+      "lng": -123.0149236,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=4054+NORFOLK+ST%2C+Burnaby%2C+BC%2C+V5G+0C3&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "4054 Norfolk St, Burnaby, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.255047,
+      "lng": -123.0149236
+    },
+    "directoryCity": "Burnaby"
   },
   {
     "id": "district-bc-72",
@@ -689,15 +1720,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.401955,
-    "lng": -125.363389,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Campbell River",
+    "lat": 50.0034021,
+    "lng": -125.2437338,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-72",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.401955,
+      "lng": -125.363389,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Campbell River (SD72)",
+      "address": "425 PINECREST RD",
+      "city": "Campbell River",
+      "province": "BC",
+      "postalCode": "V9W 3P2",
+      "website": "https://www.sd72.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/faf5522e-e502-0080-c8f7-18b848b9c419",
+      "sourceDate": "2024-01-31",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.0034021,
+      "lng": -125.2437338,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=425+PINECREST+RD%2C+Campbell+River%2C+BC%2C+V9W+3P2&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "425 Pinecrest Rd, Campbell River, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.0034021,
+      "lng": -125.2437338
+    },
+    "directoryCity": "Campbell River"
   },
   {
     "id": "district-bc-27",
@@ -709,15 +1772,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.938175,
-    "lng": -122.883157,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Williams Lake",
+    "lat": 52.1341644,
+    "lng": -122.1463893,
+    "locationBasis": "Office address geocoded to a street-block position",
     "boundaryIds": "BC-27",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.938175,
+      "lng": -122.883157,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Cariboo-Chilcotin (SD27)",
+      "address": "350 SECOND AVE N",
+      "city": "Williams Lake",
+      "province": "BC",
+      "postalCode": "V2G 1Z9",
+      "website": "https://www.sd27.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/93574bf3-ef81-2163-3aee-b0a95ee10dee",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-block",
+      "coordinateLabel": "Office address geocoded to a street-block position",
+      "lat": 52.1341644,
+      "lng": -122.1463893,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=350+SECOND+AVE+N%2C+Williams+Lake%2C+BC%2C+V2G+1Z9&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "350 2nd Ave N, Williams Lake, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.1341644,
+      "lng": -122.1463893
+    },
+    "directoryCity": "Williams Lake"
   },
   {
     "id": "district-bc-49",
@@ -729,15 +1824,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.15074,
-    "lng": -127.123811,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Hagensborg",
+    "lat": 52.3884019,
+    "lng": -126.5322561,
+    "locationBasis": "Office address geocoded to a street-block position",
     "boundaryIds": "BC-49",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.15074,
+      "lng": -127.123811,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Central Coast (SD49)",
+      "address": "1961 HIGHWAY 20",
+      "city": "Hagensborg",
+      "province": "BC",
+      "postalCode": "V0T 1H0",
+      "website": "https://www.sd49.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/23614ce9-f745-b13f-c4ea-ba96aab801f5",
+      "sourceDate": "2026-10-07",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-block",
+      "coordinateLabel": "Office address geocoded to a street-block position",
+      "lat": 52.3884019,
+      "lng": -126.5322561,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1961+HIGHWAY+20%2C+Hagensborg%2C+BC%2C+V0T+1H0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1961 Hwy 20, Hagensborg, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.3884019,
+      "lng": -126.5322561
+    },
+    "directoryCity": "Hagensborg"
   },
   {
     "id": "district-bc-33",
@@ -749,15 +1876,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.144785,
-    "lng": -121.803298,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Chilliwack",
+    "lat": 49.1556041,
+    "lng": -121.9453986,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-33",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.144785,
+      "lng": -121.803298,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Chilliwack (SD33)",
+      "address": "8430 CESSNA DR",
+      "city": "Chilliwack",
+      "province": "BC",
+      "postalCode": "V2P 7K4",
+      "website": "https://www.sd33.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/ed22d56e-c177-b707-336d-6bf30880e761",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.1556041,
+      "lng": -121.9453986,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=8430+CESSNA+DR%2C+Chilliwack%2C+BC%2C+V2P+7K4&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "8430 Cessna Dr, Chilliwack, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1556041,
+      "lng": -121.9453986
+    },
+    "directoryCity": "Chilliwack"
   },
   {
     "id": "district-bc-82",
@@ -769,15 +1928,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.30324,
-    "lng": -128.508711,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Terrace",
+    "lat": 54.5171889,
+    "lng": -128.6122867,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-82",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.30324,
+      "lng": -128.508711,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Coast Mountains (SD82)",
+      "address": "3211 Kenney Street",
+      "city": "Terrace",
+      "province": "BC",
+      "postalCode": "V8G 3E9",
+      "website": "https://cmsd.bc.ca/",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/8eb05980-58df-9f8e-3ddf-d098f0ef5842",
+      "sourceDate": "2024-09-13",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 54.5171889,
+      "lng": -128.6122867,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=3211+Kenney+Street%2C+Terrace%2C+BC%2C+V8G+3E9&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "3211 Kenney St, Terrace, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.5171889,
+      "lng": -128.6122867
+    },
+    "directoryCity": "Terrace"
   },
   {
     "id": "district-bc-71",
@@ -789,15 +1980,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.66641,
-    "lng": -125.065319,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Courtenay",
+    "lat": 49.6994575,
+    "lng": -124.9553976,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-71",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.66641,
+      "lng": -125.065319,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Comox Valley (SD71)",
+      "address": "2488 Idiens Way",
+      "city": "Courtenay",
+      "province": "BC",
+      "postalCode": "V9N 9B5",
+      "website": "https://www.comoxvalleyschools.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/7d8ea681-4d74-2198-a462-c6d4db2d9589",
+      "sourceDate": "2024-09-25",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.6994575,
+      "lng": -124.9553976,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=2488+Idiens+Way%2C+Courtenay%2C+BC%2C+V9N+9B5&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "2488 Idiens Way, Courtenay, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.6994575,
+      "lng": -124.9553976
+    },
+    "directoryCity": "Courtenay"
   },
   {
     "id": "district-bc-43",
@@ -809,15 +2032,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.400865,
-    "lng": -122.719016,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Coquitlam",
+    "lat": 49.2526544,
+    "lng": -122.861124,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-43",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.400865,
+      "lng": -122.719016,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Coquitlam (SD43)",
+      "address": "1080 WINSLOW AVE",
+      "city": "Coquitlam",
+      "province": "BC",
+      "postalCode": "V3J 0M6",
+      "website": "https://www.sd43.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/29cfd7c1-c1e0-f511-ff85-67d2490402d9",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.2526544,
+      "lng": -122.861124,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1080+WINSLOW+AVE%2C+Coquitlam%2C+BC%2C+V3J+0M6&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1080 Winslow Ave, Coquitlam, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.2526544,
+      "lng": -122.861124
+    },
+    "directoryCity": "Coquitlam"
   },
   {
     "id": "district-bc-79",
@@ -829,15 +2084,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 48.792615,
-    "lng": -124.127494,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "North Cowichan",
+    "lat": 48.7853688,
+    "lng": -123.6967925,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-79",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 48.792615,
+      "lng": -124.127494,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Cowichan (SD79)",
+      "address": "2557 BEVERLY ST",
+      "city": "North Cowichan",
+      "province": "BC",
+      "postalCode": "V9L 2X3",
+      "website": "https://www.sd79.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/44031d6c-79f9-e699-aed6-50225443b77c",
+      "sourceDate": "2025-06-13",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 48.7853688,
+      "lng": -123.6967925,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=2557+BEVERLY+ST%2C+North+Cowichan%2C+BC%2C+V9L+2X3&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "2557 Beverly St, Duncan, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 48.7853688,
+      "lng": -123.6967925
+    },
+    "directoryCity": "North Cowichan"
   },
   {
     "id": "district-bc-37",
@@ -849,15 +2136,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.09738,
-    "lng": -122.993282,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Delta",
+    "lat": 49.0860948,
+    "lng": -123.0645526,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-37",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.09738,
+      "lng": -122.993282,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Delta (SD37)",
+      "address": "4585 HARVEST DR",
+      "city": "Delta",
+      "province": "BC",
+      "postalCode": "V4K 5B4",
+      "website": "https://www.deltasd.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/95b391f2-4126-582f-8bd0-73812d30f434",
+      "sourceDate": "2024-11-27",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.0860948,
+      "lng": -123.0645526,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=4585+HARVEST+DR%2C+Delta%2C+BC%2C+V4K+5B4&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "4585 Harvest Dr, Delta, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.0860948,
+      "lng": -123.0645526
+    },
+    "directoryCity": "Delta"
   },
   {
     "id": "district-bc-81",
@@ -869,15 +2188,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 59.00228,
-    "lng": -123.471983,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Fort Nelson",
+    "lat": 58.8073119,
+    "lng": -122.6954717,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-81",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 59.00228,
+      "lng": -123.471983,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Fort Nelson (SD81)",
+      "address": "5110 AIRPORT DR",
+      "city": "Fort Nelson",
+      "province": "BC",
+      "postalCode": "V0C 1R0",
+      "website": "https://www.sd81.bc.ca/",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/24260408-a22c-d70e-7bed-2d1c6edca232",
+      "sourceDate": "2024-10-08",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 58.8073119,
+      "lng": -122.6954717,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=5110+AIRPORT+DR%2C+Fort+Nelson%2C+BC%2C+V0C+1R0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "5110 Airport Dr, Fort Nelson, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 58.8073119,
+      "lng": -122.6954717
+    },
+    "directoryCity": "Fort Nelson"
   },
   {
     "id": "district-bc-78",
@@ -889,15 +2240,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.576415,
-    "lng": -121.557337,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Hope",
+    "lat": 49.3778761,
+    "lng": -121.4294966,
+    "locationBasis": "Office address geocoded to a street-block position",
     "boundaryIds": "BC-78",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.576415,
+      "lng": -121.557337,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Fraser-Cascade (SD78)",
+      "address": "650 KAWKAWA LAKE RD",
+      "city": "Hope",
+      "province": "BC",
+      "postalCode": "V0X 1L4",
+      "website": "https://www.sd78.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/0f9cb990-67d6-e1a2-d45b-e292552fb6c8",
+      "sourceDate": "2025-04-07",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-block",
+      "coordinateLabel": "Office address geocoded to a street-block position",
+      "lat": 49.3778761,
+      "lng": -121.4294966,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=650+KAWKAWA+LAKE+RD%2C+Hope%2C+BC%2C+V0X+1L4&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "650 Kawkawa Lake Rd, Hope, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.3778761,
+      "lng": -121.4294966
+    },
+    "directoryCity": "Hope"
   },
   {
     "id": "district-bc-74",
@@ -909,15 +2292,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.80694,
-    "lng": -122.35898,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Ashcroft",
+    "lat": 50.7315386,
+    "lng": -121.2664263,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-74",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.80694,
+      "lng": -122.35898,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Gold Trail (SD74)",
+      "address": "400 HOLLIS RD",
+      "city": "Ashcroft",
+      "province": "BC",
+      "postalCode": "V0K 1A0",
+      "website": "https://www.sd74.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/77792ff3-88fe-7141-821f-ef53761d205b",
+      "sourceDate": "2024-02-15",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.7315386,
+      "lng": -121.2664263,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=400+HOLLIS+RD%2C+Ashcroft%2C+BC%2C+V0K+1A0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "400 Hollis Rd, Ashcroft, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.7315386,
+      "lng": -121.2664263
+    },
+    "directoryCity": "Ashcroft"
   },
   {
     "id": "district-bc-64",
@@ -929,15 +2344,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 48.8493,
-    "lng": -123.312503,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Salt Spring Island",
+    "lat": 48.8554726,
+    "lng": -123.5028627,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-64",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 48.8493,
+      "lng": -123.312503,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Gulf Islands (SD64)",
+      "address": "112 RAINBOW RD",
+      "city": "Salt Spring Island",
+      "province": "BC",
+      "postalCode": "V8K 2K3",
+      "website": "https://www.sd64.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/cf314cb7-cfaf-a2e8-5f76-334dac493bd3",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 48.8554726,
+      "lng": -123.5028627,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=112+RAINBOW+RD%2C+Salt+Spring+Island%2C+BC%2C+V8K+2K3&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "112 Rainbow Rd, Salt Spring Island, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 48.8554726,
+      "lng": -123.5028627
+    },
+    "directoryCity": "Salt Spring Island"
   },
   {
     "id": "district-bc-50",
@@ -949,15 +2396,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.85208,
-    "lng": -131.491576,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Daajing Giids",
+    "lat": 53.25524836,
+    "lng": -132.0774057,
+    "locationBasis": "Government office coordinate reference (2018–19); street address matches the current government listing",
     "boundaryIds": "BC-50",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.85208,
+      "lng": -131.491576,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Haida Gwaii (SD50)",
+      "address": "107 THIRD AVE",
+      "city": "Daajing Giids",
+      "province": "BC",
+      "postalCode": "V0T 1S0",
+      "website": "https://www.sd50.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/2749549a-f391-d54a-5149-702b338b1bf8",
+      "sourceDate": "2024-09-01",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "government-office-reference",
+      "coordinateLabel": "Government office coordinate reference (2018–19); street address matches the current government listing",
+      "lat": 53.25524836,
+      "lng": -132.0774057,
+      "coordinateSourceUrl": "https://catalogue.data.gov.bc.ca/dataset/87bda664-6d2f-43df-bdd4-9b150d60d67a/resource/47357b6e-4b35-48d1-8127-9c6d6e483e6b/download/current_district_office_information.csv",
+      "coordinateMatch": "107 Third Ave, Queen Charlotte City"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.25524836,
+      "lng": -132.0774057
+    },
+    "directoryCity": "Daajing Giids"
   },
   {
     "id": "district-bc-8",
@@ -969,15 +2448,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.032495,
-    "lng": -116.830051,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Nelson",
+    "lat": 49.4890853,
+    "lng": -117.2931844,
+    "locationBasis": "Office address geocoded to a street-block position",
     "boundaryIds": "BC-8",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.032495,
+      "lng": -116.830051,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Kootenay Lake (SD8)",
+      "address": "811 STANLEY ST",
+      "city": "Nelson",
+      "province": "BC",
+      "postalCode": "V1L 1N8",
+      "website": "https://www.sd8.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/a4407012-1e98-3ee7-5c9e-63d25c5b4001",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-block",
+      "coordinateLabel": "Office address geocoded to a street-block position",
+      "lat": 49.4890853,
+      "lng": -117.2931844,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=811+STANLEY+ST%2C+Nelson%2C+BC%2C+V1L+1N8&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "811 Stanley St, Nelson, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.4890853,
+      "lng": -117.2931844
+    },
+    "directoryCity": "Nelson"
   },
   {
     "id": "district-bc-20",
@@ -989,15 +2500,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.40541,
-    "lng": -117.887549,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Trail",
+    "lat": 49.0975089,
+    "lng": -117.6940828,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-20",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.40541,
+      "lng": -117.887549,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Kootenay-Columbia (SD20)",
+      "address": "2001 THIRD AVE",
+      "city": "Trail",
+      "province": "BC",
+      "postalCode": "V1R 1R6",
+      "website": "https://www.sd20.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/1e0d6894-ba91-81a6-6275-508d763e43de",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.0975089,
+      "lng": -117.6940828,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=2001+THIRD+AVE%2C+Trail%2C+BC%2C+V1R+1R6&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "2001 Third Ave, Trail, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.0975089,
+      "lng": -117.6940828
+    },
+    "directoryCity": "Trail"
   },
   {
     "id": "district-bc-35",
@@ -1009,15 +2552,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.129185,
-    "lng": -122.570246,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Langley",
+    "lat": 49.0909895,
+    "lng": -122.608775,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-35",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.129185,
+      "lng": -122.570246,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Langley (SD35)",
+      "address": "4875 222ND ST",
+      "city": "Langley",
+      "province": "BC",
+      "postalCode": "V3A 3Z7",
+      "website": "https://www.sd35.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/ebb646bc-7f49-eacf-b941-a1c10bb6e4e7",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.0909895,
+      "lng": -122.608775,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=4875+222ND+ST%2C+Langley%2C+BC%2C+V3A+3Z7&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "4875 222 St, Township of Langley, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.0909895,
+      "lng": -122.608775
+    },
+    "directoryCity": "Langley"
   },
   {
     "id": "district-bc-42",
@@ -1029,15 +2604,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.552255,
-    "lng": -122.588627,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Maple Ridge",
+    "lat": 49.2223193,
+    "lng": -122.6054022,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-42",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.552255,
+      "lng": -122.588627,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Maple-Ridge Pitt-Meadows (SD42)",
+      "address": "22225 BROWN AVE",
+      "city": "Maple Ridge",
+      "province": "BC",
+      "postalCode": "V2X 8N6",
+      "website": "https://www.sd42.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/188a82ca-caa1-b3ba-3283-793f29dd6822",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.2223193,
+      "lng": -122.6054022,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=22225+BROWN+AVE%2C+Maple+Ridge%2C+BC%2C+V2X+8N6&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "22225 Brown Ave, Maple Ridge, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.2223193,
+      "lng": -122.6054022
+    },
+    "directoryCity": "Maple Ridge"
   },
   {
     "id": "district-bc-75",
@@ -1049,15 +2656,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.445705,
-    "lng": -122.272534,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Mission",
+    "lat": 49.1369258,
+    "lng": -122.3084805,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-75",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.445705,
+      "lng": -122.272534,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Mission (SD75)",
+      "address": "33046 4th AVE",
+      "city": "Mission",
+      "province": "BC",
+      "postalCode": "V2V 1S5",
+      "website": "https://www.mpsd.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/de5968bd-f8d4-2f40-5563-3ec0dd2116ff",
+      "sourceDate": "2024-01-15",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.1369258,
+      "lng": -122.3084805,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=33046+4th+AVE%2C+Mission%2C+BC%2C+V2V+1S5&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "33046 4th Ave, Mission, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1369258,
+      "lng": -122.3084805
+    },
+    "directoryCity": "Mission"
   },
   {
     "id": "district-bc-91",
@@ -1069,15 +2708,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.993205,
-    "lng": -125.46641,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Vanderhoof",
+    "lat": 54.0180747,
+    "lng": -124.0079074,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-91",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.993205,
+      "lng": -125.46641,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Nechako Lakes (SD91)",
+      "address": "153 E. Connaught St.",
+      "city": "Vanderhoof",
+      "province": "BC",
+      "postalCode": "V0J 3A0",
+      "website": "https://www.sd91.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/96d2348a-b0d1-81d3-50ea-9809c47576b4",
+      "sourceDate": "2025-04-07",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 54.0180747,
+      "lng": -124.0079074,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=153+E.+Connaught+St.%2C+Vanderhoof%2C+BC%2C+V0J+3A0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "153 Connaught St, Vanderhoof, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.0180747,
+      "lng": -124.0079074
+    },
+    "directoryCity": "Vanderhoof"
   },
   {
     "id": "district-bc-40",
@@ -1089,15 +2760,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.21179,
-    "lng": -122.915259,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "New Westminster",
+    "lat": 49.2042472,
+    "lng": -122.9166492,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-40",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.21179,
+      "lng": -122.915259,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "New Westminster (SD40)",
+      "address": "811 ONTARIO ST",
+      "city": "New Westminster",
+      "province": "BC",
+      "postalCode": "V3M 0J7",
+      "website": "https://newwestschools.ca/",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/d7fad82b-b1ec-a514-3478-c0c1a98eab38",
+      "sourceDate": "2025-01-14",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.2042472,
+      "lng": -122.9166492,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=811+ONTARIO+ST%2C+New+Westminster%2C+BC%2C+V3M+0J7&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "811 Ontario St, New Westminster, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.2042472,
+      "lng": -122.9166492
+    },
+    "directoryCity": "New Westminster"
   },
   {
     "id": "district-bc-58",
@@ -1109,15 +2812,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.728655,
-    "lng": -120.583138,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Merritt",
+    "lat": 50.1087422,
+    "lng": -120.7946731,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-58",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.728655,
+      "lng": -120.583138,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Nicola-Similkameen (SD58)",
+      "address": "1550 CHAPMAN ST",
+      "city": "Merritt",
+      "province": "BC",
+      "postalCode": "V1K 1B8",
+      "website": "https://www.sd58.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/cc191297-ed88-ef5b-9a4a-61d8cbde7540",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.1087422,
+      "lng": -120.7946731,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1550+CHAPMAN+ST%2C+Merritt%2C+BC%2C+V1K+1B8&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1550 Chapman St, Merritt, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.1087422,
+      "lng": -120.7946731
+    },
+    "directoryCity": "Merritt"
   },
   {
     "id": "district-bc-92",
@@ -1129,15 +2864,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 55.15306,
-    "lng": -129.287899,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "New Aiyansh",
+    "lat": 55.2041796,
+    "lng": -129.0719894,
+    "locationBasis": "Office address geocoded to a street-block position",
     "boundaryIds": "BC-92",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 55.15306,
+      "lng": -129.287899,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Nisgaa (SD92)",
+      "address": "4702 HUWILP",
+      "city": "New Aiyansh",
+      "province": "BC",
+      "postalCode": "V0J 1A0",
+      "website": "https://www.nisgaa.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/addeb1fd-54b3-3460-cf06-a0db67e564b8",
+      "sourceDate": "2024-09-09",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-block",
+      "coordinateLabel": "Office address geocoded to a street-block position",
+      "lat": 55.2041796,
+      "lng": -129.0719894,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=4702+HUWILP%2C+New+Aiyansh%2C+BC%2C+V0J+1A0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "4702 Huwilp Rd, Gitlaxt'aamiks, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.2041796,
+      "lng": -129.0719894
+    },
+    "directoryCity": "New Aiyansh"
   },
   {
     "id": "district-bc-44",
@@ -1149,15 +2916,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.41855,
-    "lng": -122.986537,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "North Vancouver",
+    "lat": 49.3290829,
+    "lng": -123.0726542,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-44",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.41855,
+      "lng": -122.986537,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "North Vancouver (SD44)",
+      "address": "2121 LONSDALE AVE",
+      "city": "North Vancouver",
+      "province": "BC",
+      "postalCode": "V7M 2K6",
+      "website": "https://www.sd44.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/0ba75e7a-50b9-89d1-ab00-dace4daedaa9",
+      "sourceDate": "2024-01-26",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.3290829,
+      "lng": -123.0726542,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=2121+LONSDALE+AVE%2C+North+Vancouver%2C+BC%2C+V7M+2K6&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "2121 Lonsdale Ave, North Vancouver, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.3290829,
+      "lng": -123.0726542
+    },
+    "directoryCity": "North Vancouver"
   },
   {
     "id": "district-bc-83",
@@ -1169,15 +2968,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.020115,
-    "lng": -118.97977,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Salmon Arm",
+    "lat": 50.6972331,
+    "lng": -119.285765,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-83",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.020115,
+      "lng": -118.97977,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Okanagan-Shuswap (SD83)",
+      "address": "341 SHUSWAP ST SW",
+      "city": "Salmon Arm",
+      "province": "BC",
+      "postalCode": "V1E 4H9",
+      "website": "https://www.sd83.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/e5d92750-0a81-4a7a-fc63-d548501be723",
+      "sourceDate": "2026-04-22",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.6972331,
+      "lng": -119.285765,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=341+SHUSWAP+ST+SW%2C+Salmon+Arm%2C+BC%2C+V1E+4H9&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "341 Shuswap St SW, Salmon Arm, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.6972331,
+      "lng": -119.285765
+    },
+    "directoryCity": "Salmon Arm"
   },
   {
     "id": "district-bc-53",
@@ -1189,15 +3020,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.322255,
-    "lng": -119.43241,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Oliver",
+    "lat": 49.1821197,
+    "lng": -119.5531165,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-53",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.322255,
+      "lng": -119.43241,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Okanagan-Similkameen (SD53)",
+      "address": "6161 OKANAGAN ST",
+      "city": "Oliver",
+      "province": "BC",
+      "postalCode": "V0H 1T0",
+      "website": "https://www.sd53.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/6dfaec12-520b-515b-238d-a94610c13578",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.1821197,
+      "lng": -119.5531165,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=6161+OKANAGAN+ST%2C+Oliver%2C+BC%2C+V0H+1T0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "6161 Okanagan St, Oliver, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1821197,
+      "lng": -119.5531165
+    },
+    "directoryCity": "Oliver"
   },
   {
     "id": "district-bc-67",
@@ -1209,15 +3072,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.55581,
-    "lng": -119.681755,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Penticton",
+    "lat": 49.4922292,
+    "lng": -119.5832029,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-67",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.55581,
+      "lng": -119.681755,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Okanagan-Skaha (SD67)",
+      "address": "425 JERMYN AVE",
+      "city": "Penticton",
+      "province": "BC",
+      "postalCode": "V2A 1Z4",
+      "website": "https://www.sd67.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/078bd0b9-c6db-d8c0-6374-3b6a8fbcbf13",
+      "sourceDate": "2024-01-25",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.4922292,
+      "lng": -119.5832029,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=425+JERMYN+AVE%2C+Penticton%2C+BC%2C+V2A+1Z4&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "425 Jermyn Ave, Penticton, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.4922292,
+      "lng": -119.5832029
+    },
+    "directoryCity": "Penticton"
   },
   {
     "id": "district-bc-70",
@@ -1229,15 +3124,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.118585,
-    "lng": -125.328135,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Port Alberni",
+    "lat": 49.2538928,
+    "lng": -124.802165,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-70",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.118585,
+      "lng": -125.328135,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Pacific Rim (SD70)",
+      "address": "4690 ROGER ST",
+      "city": "Port Alberni",
+      "province": "BC",
+      "postalCode": "V9Y 3Z4",
+      "website": "https://www.sd70.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/e23965ee-f3d0-fc9a-1c93-911c273eb518",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.2538928,
+      "lng": -124.802165,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=4690+ROGER+ST%2C+Port+Alberni%2C+BC%2C+V9Y+3Z4&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "4690 Roger St, Port Alberni, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.2538928,
+      "lng": -124.802165
+    },
+    "directoryCity": "Port Alberni"
   },
   {
     "id": "district-bc-60",
@@ -1249,15 +3176,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 56.76824,
-    "lng": -123.291211,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Fort St. John",
+    "lat": 56.2513037,
+    "lng": -120.8498782,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-60",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 56.76824,
+      "lng": -123.291211,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Peace River North (SD60)",
+      "address": "10112 105 AVE",
+      "city": "Fort St. John",
+      "province": "BC",
+      "postalCode": "V1J 4S4",
+      "website": "https://www.prn.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/550cbfab-fb05-5525-65a4-3ccfcf7e0bcb",
+      "sourceDate": "2023-12-21",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 56.2513037,
+      "lng": -120.8498782,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=10112+105+AVE%2C+Fort+St.+John%2C+BC%2C+V1J+4S4&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "10112 105 Ave, Fort St. John, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 56.2513037,
+      "lng": -120.8498782
+    },
+    "directoryCity": "Fort St. John"
   },
   {
     "id": "district-bc-59",
@@ -1269,15 +3228,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 55.03122,
-    "lng": -121.008022,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Dawson Creek",
+    "lat": 55.7439376,
+    "lng": -120.2205288,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-59",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 55.03122,
+      "lng": -121.008022,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Peace River South (SD59)",
+      "address": "11600 7 ST",
+      "city": "Dawson Creek",
+      "province": "BC",
+      "postalCode": "V1G 4R8",
+      "website": "https://www.sd59.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/7a09bf46-b855-b213-26d1-c54cc0e69fa8",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 55.7439376,
+      "lng": -120.2205288,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=11600+7+ST%2C+Dawson+Creek%2C+BC%2C+V1G+4R8&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "11600 7 St, Dawson Creek, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.7439376,
+      "lng": -120.2205288
+    },
+    "directoryCity": "Dawson Creek"
   },
   {
     "id": "district-bc-47",
@@ -1289,15 +3280,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.112985,
-    "lng": -124.46977,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Powell River",
+    "lat": 49.8337384,
+    "lng": -124.5154482,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-47",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.112985,
+      "lng": -124.46977,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Powell RIver (SD47)",
+      "address": "4351 ONTARIO AVE",
+      "city": "Powell River",
+      "province": "BC",
+      "postalCode": "V8A 1V3",
+      "website": "https://www.sd47.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/4ba14af6-2cfa-5f9a-cc1a-58450de6a9f4",
+      "sourceDate": "2024-07-19",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.8337384,
+      "lng": -124.5154482,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=4351+ONTARIO+AVE%2C+Powell+River%2C+BC%2C+V8A+1V3&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "4351 Ontario Ave, Powell River, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.8337384,
+      "lng": -124.5154482
+    },
+    "directoryCity": "Powell River"
   },
   {
     "id": "district-bc-52",
@@ -1309,15 +3332,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.800075,
-    "lng": -130.298778,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Prince Rupert",
+    "lat": 54.317194,
+    "lng": -130.3106273,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-52",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.800075,
+      "lng": -130.298778,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Prince Rupert (SD52)",
+      "address": "634 SIXTH AVE E",
+      "city": "Prince Rupert",
+      "province": "BC",
+      "postalCode": "V8J 1X1",
+      "website": "https://www.rupertschools.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/e7688d4f-2ef8-7a5a-d6af-c2ae08294159",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 54.317194,
+      "lng": -130.3106273,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=634+SIXTH+AVE+E%2C+Prince+Rupert%2C+BC%2C+V8J+1X1&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "634 6th Ave E, Prince Rupert, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.317194,
+      "lng": -130.3106273
+    },
+    "directoryCity": "Prince Rupert"
   },
   {
     "id": "district-bc-69",
@@ -1329,15 +3384,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.34747,
-    "lng": -124.359963,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Parksville",
+    "lat": 49.3181035,
+    "lng": -124.3118552,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-69",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.34747,
+      "lng": -124.359963,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Qualicum (SD69)",
+      "address": "100 JENSEN AVE EAST",
+      "city": "Parksville",
+      "province": "BC",
+      "postalCode": "V9P 2G5",
+      "website": "https://www.sd69.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/c59a7b30-2f09-c47a-2463-e4087bbfbcce",
+      "sourceDate": "2024-01-24",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.3181035,
+      "lng": -124.3118552,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=100+JENSEN+AVE+EAST%2C+Parksville%2C+BC%2C+V9P+2G5&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "100 Jensen Ave E, Parksville, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.3181035,
+      "lng": -124.3118552
+    },
+    "directoryCity": "Parksville"
   },
   {
     "id": "district-bc-28",
@@ -1349,15 +3436,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.87893,
-    "lng": -122.714272,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Quesnel",
+    "lat": 52.9810009,
+    "lng": -122.4676373,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-28",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.87893,
+      "lng": -122.714272,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Quesnel (SD28)",
+      "address": "401 North Star Road",
+      "city": "Quesnel",
+      "province": "BC",
+      "postalCode": "V2J 5K2",
+      "website": "https://www.sd28.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/695851e8-8eb7-d208-d957-e0de2a38bb11",
+      "sourceDate": "2024-01-26",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 52.9810009,
+      "lng": -122.4676373,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=401+North+Star+Road%2C+Quesnel%2C+BC%2C+V2J+5K2&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "401 North Star Rd, Quesnel, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.9810009,
+      "lng": -122.4676373
+    },
+    "directoryCity": "Quesnel"
   },
   {
     "id": "district-bc-19",
@@ -1369,15 +3488,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.40561,
-    "lng": -118.240234,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Revelstoke",
+    "lat": 50.9900549,
+    "lng": -118.1995036,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-19",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.40561,
+      "lng": -118.240234,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Revelstoke (SD19)",
+      "address": "501 11TH ST",
+      "city": "Revelstoke",
+      "province": "BC",
+      "postalCode": "V0E 2S0",
+      "website": "https://www.sd19.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/7a7643ad-5297-dd8f-9e1b-5c6afd025ece",
+      "sourceDate": "2026-07-13",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.9900549,
+      "lng": -118.1995036,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=501+11TH+ST%2C+Revelstoke%2C+BC%2C+V0E+2S0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "501 Eleventh St, Revelstoke, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.9900549,
+      "lng": -118.1995036
+    },
+    "directoryCity": "Revelstoke"
   },
   {
     "id": "district-bc-38",
@@ -1389,15 +3540,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.132285,
-    "lng": -123.249049,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Richmond",
+    "lat": 49.1630635,
+    "lng": -123.1395169,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-38",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.132285,
+      "lng": -123.249049,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Richmond (SD38)",
+      "address": "7811 GRANVILLE AVE",
+      "city": "Richmond",
+      "province": "BC",
+      "postalCode": "V6Y 3E3",
+      "website": "https://www.sd38.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/d00fea42-fe19-da2a-c64b-ce756d5e24fa",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.1630635,
+      "lng": -123.1395169,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=7811+GRANVILLE+AVE%2C+Richmond%2C+BC%2C+V6Y+3E3&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "7811 Granville Ave, Richmond, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1630635,
+      "lng": -123.1395169
+    },
+    "directoryCity": "Richmond"
   },
   {
     "id": "district-bc-6",
@@ -1409,15 +3592,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.955645,
-    "lng": -116.32429,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Invermere",
+    "lat": 50.5107574,
+    "lng": -116.0278169,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-6",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.955645,
+      "lng": -116.32429,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Rocky Mountain (SD6)",
+      "address": "620 - 4TH ST",
+      "city": "Invermere",
+      "province": "BC",
+      "postalCode": "V0A 1K0",
+      "website": "https://www.sd6.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/d46e9cda-7c2b-fa02-f7fe-139adb5fa284",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.5107574,
+      "lng": -116.0278169,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=620+-+4TH+ST%2C+Invermere%2C+BC%2C+V0A+1K0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "620 4th St, Invermere, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.5107574,
+      "lng": -116.0278169
+    },
+    "directoryCity": "Invermere"
   },
   {
     "id": "district-bc-63",
@@ -1429,15 +3644,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 48.61485,
-    "lng": -123.371482,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Saanichton",
+    "lat": 48.564179,
+    "lng": -123.4121269,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-63",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 48.61485,
+      "lng": -123.371482,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Saanich (SD63)",
+      "address": "2125 KEATING CROSS RD",
+      "city": "Saanichton",
+      "province": "BC",
+      "postalCode": "V8M 2A5",
+      "website": "https://saanichschools.ca/",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/a3a107a0-dad0-7a54-0e26-5852afe4b72a",
+      "sourceDate": "2024-01-26",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 48.564179,
+      "lng": -123.4121269,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=2125+KEATING+CROSS+RD%2C+Saanichton%2C+BC%2C+V8M+2A5&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "2125 Keating Cross Rd, Central Saanich, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 48.564179,
+      "lng": -123.4121269
+    },
+    "directoryCity": "Saanichton"
   },
   {
     "id": "district-bc-48",
@@ -1449,15 +3696,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.162415,
-    "lng": -122.937648,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Squamish",
+    "lat": 49.6965294,
+    "lng": -123.1562538,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-48",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.162415,
+      "lng": -122.937648,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Sea to Sky (SD48)",
+      "address": "37866 2ND AVE",
+      "city": "Squamish",
+      "province": "BC",
+      "postalCode": "V0N 3G0",
+      "website": "https://sd48seatosky.org",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/a2f59282-2c33-d60d-f6fa-b47e210dc23e",
+      "sourceDate": "2025-07-18",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.6965294,
+      "lng": -123.1562538,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=37866+2ND+AVE%2C+Squamish%2C+BC%2C+V0N+3G0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "37866 Second Ave, Squamish, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.6965294,
+      "lng": -123.1562538
+    },
+    "directoryCity": "Squamish"
   },
   {
     "id": "district-bc-62",
@@ -1469,15 +3748,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 48.47362,
-    "lng": -123.993588,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Victoria",
+    "lat": 48.4365037,
+    "lng": -123.51277,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-62",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 48.47362,
+      "lng": -123.993588,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Sooke (SD62)",
+      "address": "3143 JACKLIN RD",
+      "city": "Victoria",
+      "province": "BC",
+      "postalCode": "V9B 5R1",
+      "website": "https://www.sd62.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/16aec58c-f73a-0a0e-2489-b59af7a51bb9",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 48.4365037,
+      "lng": -123.51277,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=3143+JACKLIN+RD%2C+Victoria%2C+BC%2C+V9B+5R1&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "3143 Jacklin Rd, Langford, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 48.4365037,
+      "lng": -123.51277
+    },
+    "directoryCity": "Victoria"
   },
   {
     "id": "district-bc-5",
@@ -1489,15 +3800,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.791845,
-    "lng": -115.09948,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Cranbrook",
+    "lat": 49.5230778,
+    "lng": -115.7612534,
+    "locationBasis": "Office address geocoded to a street-block position",
     "boundaryIds": "BC-5",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.791845,
+      "lng": -115.09948,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "South East Kootenay (SD5)",
+      "address": "940 INDUSTRIAL RD  1",
+      "city": "Cranbrook",
+      "province": "BC",
+      "postalCode": "V1C 4C6",
+      "website": "https://www.sd5.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/9b042880-57db-a3d2-fb33-9de30fbc7730",
+      "sourceDate": "2025-06-19",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-block",
+      "coordinateLabel": "Office address geocoded to a street-block position",
+      "lat": 49.5230778,
+      "lng": -115.7612534,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=940+INDUSTRIAL+RD++1%2C+Cranbrook%2C+BC%2C+V1C+4C6&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "940 Industrial No 1 Rd, Cranbrook, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.5230778,
+      "lng": -115.7612534
+    },
+    "directoryCity": "Cranbrook"
   },
   {
     "id": "district-bc-87",
@@ -1509,15 +3852,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 58.39255,
-    "lng": -129.647459,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Dease Lake",
+    "lat": 58.4334574,
+    "lng": -129.9873682,
+    "locationBasis": "Government office coordinate reference (2018–19); street address matches the current government listing",
     "boundaryIds": "BC-87",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 58.39255,
+      "lng": -129.647459,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Stikine (SD87)",
+      "address": "5 COMMERCIAL DRIVE",
+      "city": "Dease Lake",
+      "province": "BC",
+      "postalCode": "V0C 1L0",
+      "website": "https://www.sd87.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/47336895-1da8-4772-6b15-ab1399d96763",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "government-office-reference",
+      "coordinateLabel": "Government office coordinate reference (2018–19); street address matches the current government listing",
+      "lat": 58.4334574,
+      "lng": -129.9873682,
+      "coordinateSourceUrl": "https://catalogue.data.gov.bc.ca/dataset/87bda664-6d2f-43df-bdd4-9b150d60d67a/resource/47357b6e-4b35-48d1-8127-9c6d6e483e6b/download/current_district_office_information.csv",
+      "coordinateMatch": "5 Commercial Drive, Dease Lake"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 58.4334574,
+      "lng": -129.9873682
+    },
+    "directoryCity": "Dease Lake"
   },
   {
     "id": "district-bc-46",
@@ -1529,15 +3904,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.832925,
-    "lng": -123.677165,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Gibsons",
+    "lat": 49.400942,
+    "lng": -123.5082762,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-46",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.832925,
+      "lng": -123.677165,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Sunshine Coast (SD46)",
+      "address": "494 SOUTH FLETCHER RD",
+      "city": "Gibsons",
+      "province": "BC",
+      "postalCode": "V0N 1V0",
+      "website": "https://www.sd46.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/4143108f-f5a8-29ba-74d7-3379164baeba",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.400942,
+      "lng": -123.5082762,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=494+SOUTH+FLETCHER+RD%2C+Gibsons%2C+BC%2C+V0N+1V0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "494 S Fletcher Rd, Gibsons, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.400942,
+      "lng": -123.5082762
+    },
+    "directoryCity": "Gibsons"
   },
   {
     "id": "district-bc-85",
@@ -1549,15 +3956,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.97805,
-    "lng": -127.331095,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Port Hardy",
+    "lat": 50.7186714,
+    "lng": -127.4942432,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-85",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.97805,
+      "lng": -127.331095,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Vancouver Island North (SD85)",
+      "address": "6975 RUPERT ST",
+      "city": "Port Hardy",
+      "province": "BC",
+      "postalCode": "V0N 2P0",
+      "website": "https://www.sd85.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/dd2d386d-7acb-bde5-d571-2ae4fd31762a",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.7186714,
+      "lng": -127.4942432,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=6975+RUPERT+ST%2C+Port+Hardy%2C+BC%2C+V0N+2P0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "6975 Rupert St, Port Hardy, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.7186714,
+      "lng": -127.4942432
+    },
+    "directoryCity": "Port Hardy"
   },
   {
     "id": "district-bc-84",
@@ -1569,15 +4008,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.926675,
-    "lng": -126.930738,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Gold River",
+    "lat": 49.7834837,
+    "lng": -126.0517242,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-84",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.926675,
+      "lng": -126.930738,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Vancouver Island West (SD84)",
+      "address": "2 HIGHWAY 28",
+      "city": "Gold River",
+      "province": "BC",
+      "postalCode": "V0P 1G0",
+      "website": "https://www.sd84.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/13e575a0-e947-febc-8a0e-79600d45343d",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.7834837,
+      "lng": -126.0517242,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=2+HIGHWAY+28%2C+Gold+River%2C+BC%2C+V0P+1G0&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "2 Gold River Hwy, Gold River, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.7834837,
+      "lng": -126.0517242
+    },
+    "directoryCity": "Gold River"
   },
   {
     "id": "district-bc-22",
@@ -1589,15 +4060,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.33706,
-    "lng": -118.966029,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Vernon",
+    "lat": 50.2524664,
+    "lng": -119.2488783,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-22",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.33706,
+      "lng": -118.966029,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Vernon (SD22)",
+      "address": "1401 15 St",
+      "city": "Vernon",
+      "province": "BC",
+      "postalCode": "V1T 8S8",
+      "website": "https://www.sd22.bc.ca",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/635b8d03-3055-1464-d2ce-c4dd106a0309",
+      "sourceDate": "2024-07-24",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 50.2524664,
+      "lng": -119.2488783,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1401+15+St%2C+Vernon%2C+BC%2C+V1T+8S8&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1401 15 St, Vernon, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.2524664,
+      "lng": -119.2488783
+    },
+    "directoryCity": "Vernon"
   },
   {
     "id": "district-bc-45",
@@ -1609,15 +4112,47 @@ export const DISTRICT_DIRECTORY=[
       "BC"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.39146,
-    "lng": -123.271429,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "West Vancouver",
+    "lat": 49.3346346,
+    "lng": -123.1694958,
+    "locationBasis": "Office address matched by the BC government geocoder",
     "boundaryIds": "BC-45",
     "hasBoundary": true,
     "sourceUrl": "https://catalogue.data.gov.bc.ca/dataset/school-districts-of-bc",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.39146,
+      "lng": -123.271429,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "West Vancouver (SD45)",
+      "address": "1075 21ST ST",
+      "city": "West Vancouver",
+      "province": "BC",
+      "postalCode": "V7V 4A9",
+      "website": "https://westvancouverschools.ca/",
+      "sourceUrl": "https://bcschoolcontacts.gov.bc.ca/api/district/c882fc9a-13e4-7689-b94b-a00e8dc95bbf",
+      "sourceDate": "2023-12-11",
+      "sourceKind": "BC Ministry of Education EDX public district contacts",
+      "checked": "2026-11-28",
+      "addressType": "MAILING",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched by the BC government geocoder",
+      "lat": 49.3346346,
+      "lng": -123.1694958,
+      "coordinateSourceUrl": "https://geocoder.api.gov.bc.ca/addresses.json?addressString=1075+21ST+ST%2C+West+Vancouver%2C+BC%2C+V7V+4A9&maxResults=3&outputSRS=4326",
+      "coordinateMatch": "1075 21st St, West Vancouver, BC"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.3346346,
+      "lng": -123.1694958
+    },
+    "directoryCity": "West Vancouver"
   },
   {
     "id": "district-ab-2125",
@@ -1629,15 +4164,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.543945,
-    "lng": -113.131043,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Athabasca",
+    "lat": 54.72157320000002,
+    "lng": -113.30833150000001,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "AB-2125",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.543945,
+      "lng": -113.131043,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Aspen View School Division",
+      "address": "1 University Drive",
+      "city": "Athabasca",
+      "province": "AB",
+      "postalCode": "T9S 3A3",
+      "website": "http://www.aspenview.org",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 54.72157320000002,
+      "lng": -113.30833150000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1+University+Drive%2C+Athabasca%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "University Drive, Athabasca, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.72157320000002,
+      "lng": -113.30833150000001
+    },
+    "directoryCity": "Athabasca"
   },
   {
     "id": "district-ab-2285",
@@ -1649,15 +4215,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.90878,
-    "lng": -112.265601,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Camrose",
+    "lat": 53.008345309999974,
+    "lng": -112.80278579,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-2285",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.90878,
+      "lng": -112.265601,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Battle River School Division",
+      "address": "4302 38 Street",
+      "city": "Camrose",
+      "province": "AB",
+      "postalCode": "T4V 4B2",
+      "website": "http://www.brsd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.008345309999974,
+      "lng": -112.80278579,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4302+38+Street%2C+Camrose%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4302 38 Street, Camrose, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.008345309999974,
+      "lng": -112.80278579
+    },
+    "directoryCity": "Camrose"
   },
   {
     "id": "district-ab-2245",
@@ -1669,15 +4266,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.24332,
-    "lng": -113.79395,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Nisku",
+    "lat": 53.30987900000002,
+    "lng": -113.53301069999998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-2245",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.24332,
+      "lng": -113.79395,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Black Gold School Division",
+      "address": "3rd Floor, 1101 - 5 Street",
+      "city": "Nisku",
+      "province": "AB",
+      "postalCode": "T9E 7N3",
+      "website": "http://www.blackgold.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.30987900000002,
+      "lng": -113.53301069999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1101+5+Street%2C+Nisku%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "1101 5 Street, Nisku, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.30987900000002,
+      "lng": -113.53301069999998
+    },
+    "directoryCity": "Nisku"
   },
   {
     "id": "district-ab-1155",
@@ -1689,15 +4317,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.930045,
-    "lng": -110.706171,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Wainwright",
+    "lat": 52.84136960350262,
+    "lng": -110.8536302101664,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1155",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.930045,
+      "lng": -110.706171,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Buffalo Trail School Division",
+      "address": "1041 - 10A Street",
+      "city": "Wainwright",
+      "province": "AB",
+      "postalCode": "T9W 2R4",
+      "website": "http://www.btps.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 52.84136960350262,
+      "lng": -110.8536302101664,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1041+10A+Street%2C+Wainwright%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "1041 10a Street, Wainwright, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.84136960350262,
+      "lng": -110.8536302101664
+    },
+    "directoryCity": "Wainwright"
   },
   {
     "id": "district-ab-3065",
@@ -1709,15 +4368,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.074585,
-    "lng": -115.233164,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Canmore",
+    "lat": 51.087534500000004,
+    "lng": -115.36086645,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-3065",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.074585,
+      "lng": -115.233164,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Canadian Rockies School Division",
+      "address": "618 7th Avenue",
+      "city": "Canmore",
+      "province": "AB",
+      "postalCode": "T1W 2H5",
+      "website": "http://www.crps.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 51.087534500000004,
+      "lng": -115.36086645,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=618+7th+Avenue%2C+Canmore%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "618 7 Avenue, Canmore, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.087534500000004,
+      "lng": -115.36086645
+    },
+    "directoryCity": "Canmore"
   },
   {
     "id": "district-ab-0053",
@@ -1729,15 +4419,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.89293,
-    "lng": -114.28925,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Innisfail",
+    "lat": 52.02739330000003,
+    "lng": -113.94703449999997,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-0053",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.89293,
+      "lng": -114.28925,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Chinook's Edge School Division",
+      "address": "4904 - 50 Street",
+      "city": "Innisfail",
+      "province": "AB",
+      "postalCode": "T4G 1W4",
+      "website": "http://www.cesd73.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 52.02739330000003,
+      "lng": -113.94703449999997,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4904+50+Street%2C+Innisfail%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4904 50 Street, Innisfail, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.02739330000003,
+      "lng": -113.94703449999997
+    },
+    "directoryCity": "Innisfail"
   },
   {
     "id": "district-ab-4208",
@@ -1749,15 +4470,47 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 50.86116,
-    "lng": -114.307561,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Okotoks",
+    "lat": 50.724766756605725,
+    "lng": -113.97708780725958,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4208",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.86116,
+      "lng": -114.307561,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Christ the Redeemer Catholic Separate School Division",
+      "address": "23 Riverside Drive",
+      "city": "Okotoks",
+      "province": "AB",
+      "postalCode": "T1S 1M3",
+      "website": "http://www.redeemer.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "23 Riverside Drive, Box 1318",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 50.724766756605725,
+      "lng": -113.97708780725958,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=23+Riverside+Drive%2C+Okotoks%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "23 Riverside Drive West, Okotoks, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.724766756605725,
+      "lng": -113.97708780725958
+    },
+    "directoryCity": "Okotoks"
   },
   {
     "id": "district-ab-0052",
@@ -1769,15 +4522,49 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.25981,
-    "lng": -112.059554,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Stettler",
+    "lat": 52.322787800000015,
+    "lng": -112.70496750000001,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "AB-0052",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.25981,
+      "lng": -112.059554,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Clearview School Division",
+      "address": "5031 50 Street",
+      "city": "Stettler",
+      "province": "AB",
+      "postalCode": "T0C 2L0",
+      "website": "http://www.clearview.ab.ca",
+      "sourceUrl": "https://www.clearview.ab.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1720",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 52.322787800000015,
+      "lng": -112.70496750000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=5031+50+Street%2C+Stettler%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "50 Street, Stettler, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.322787800000015,
+      "lng": -112.70496750000001
+    },
+    "directoryCity": "Stettler"
   },
   {
     "id": "district-ab-4330",
@@ -1789,15 +4576,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 53.17969,
-    "lng": -110.876797,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Wainwright",
+    "lat": 52.832288455,
+    "lng": -110.86102116499998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4330",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.17969,
+      "lng": -110.876797,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "East Central Alberta Catholic Separate Schools Division",
+      "address": "1018 - 1st Avenue",
+      "city": "Wainwright",
+      "province": "AB",
+      "postalCode": "T9W 1G9",
+      "website": "http://www.ecacs16.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 52.832288455,
+      "lng": -110.86102116499998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1018+1st+Avenue%2C+Wainwright%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "1018 1 Avenue, Wainwright, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.832288455,
+      "lng": -110.86102116499998
+    },
+    "directoryCity": "Wainwright"
   },
   {
     "id": "district-ab-8060",
@@ -1809,15 +4627,49 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Francophone",
-    "city": "Office location to confirm",
-    "lat": 54.60925,
-    "lng": -111.845636,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "St. Paul",
+    "lat": 53.99137434824466,
+    "lng": -111.28779567638387,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-8060",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.60925,
+      "lng": -111.845636,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "East Central Francophone Education Region No. 3",
+      "address": "4617 50 Avenue",
+      "city": "St. Paul",
+      "province": "AB",
+      "postalCode": "T0A 3A0",
+      "website": "http://www.centreest.ca",
+      "sourceUrl": "https://centreest.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "P.O. Box 249",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.99137434824466,
+      "lng": -111.28779567638387,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4617+50+Avenue%2C+St.+Paul%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4617 50 Avenue, St. Paul, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.99137434824466,
+      "lng": -111.28779567638387
+    },
+    "directoryCity": "St. Paul"
   },
   {
     "id": "district-ab-0046",
@@ -1829,15 +4681,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 53.62869,
-    "lng": -112.11544,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Sherwood Park",
+    "lat": 53.5458175,
+    "lng": -113.3091163,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "AB-0046",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.62869,
+      "lng": -112.11544,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Elk Island Catholic Separate School Division",
+      "address": "310 Broadview Road",
+      "city": "Sherwood Park",
+      "province": "AB",
+      "postalCode": "T8H 1A4",
+      "website": "http://www.eics.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 53.5458175,
+      "lng": -113.3091163,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=310+Broadview+Road%2C+Sherwood+Park%2C+AB&keys=nominatim&lang=en",
+      "coordinateMatch": "Elk Island Catholic Schools, 310, Broadview Road"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.5458175,
+      "lng": -113.3091163
+    },
+    "directoryCity": "Sherwood Park"
   },
   {
     "id": "district-ab-2195",
@@ -1849,15 +4732,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.68476,
-    "lng": -112.496607,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Sherwood Park",
+    "lat": 53.512173,
+    "lng": -113.2705397,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "AB-2195",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.68476,
+      "lng": -112.496607,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Elk Island School Division",
+      "address": "683 Wye Road",
+      "city": "Sherwood Park",
+      "province": "AB",
+      "postalCode": "T8B 1N2",
+      "website": "http://www.eips.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 53.512173,
+      "lng": -113.2705397,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=683+Wye+Road%2C+Sherwood+Park%2C+AB&keys=nominatim&lang=en",
+      "coordinateMatch": "Wye Road, Sherwood Park, Strathcona County"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.512173,
+      "lng": -113.2705397
+    },
+    "directoryCity": "Sherwood Park"
   },
   {
     "id": "district-ab-0048",
@@ -1869,15 +4783,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 53.41016,
-    "lng": -117.686649,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Spruce Grove",
+    "lat": 53.55772519999999,
+    "lng": -113.89125480000001,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-0048",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.41016,
+      "lng": -117.686649,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Evergreen Catholic Separate School Division",
+      "address": "Suite 110, 381 Grove Drive",
+      "city": "Spruce Grove",
+      "province": "AB",
+      "postalCode": "T7X 2Y9",
+      "website": "http://www.ecsrd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.55772519999999,
+      "lng": -113.89125480000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=381+Grove+Drive%2C+Spruce+Grove%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "381 Grove Drive, Spruce Grove, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.55772519999999,
+      "lng": -113.89125480000001
+    },
+    "directoryCity": "Spruce Grove"
   },
   {
     "id": "district-ab-1180",
@@ -1889,15 +4834,49 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.630125,
-    "lng": -113.942386,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "High River",
+    "lat": 50.579384300000015,
+    "lng": -113.87455590000002,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1180",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.630125,
+      "lng": -113.942386,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Foothills School Division",
+      "address": "Suite 300, 129 4th Avenue SW",
+      "city": "High River",
+      "province": "AB",
+      "postalCode": "T1V 1M7",
+      "website": "http://www.foothillsschooldivision.ca",
+      "sourceUrl": "https://www.foothillsschooldivision.ca/division-contacts",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "P.O. Box 5700, Suite #300",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 50.579384300000015,
+      "lng": -113.87455590000002,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=129+4th+Avenue+SW%2C+High+River%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "129 4 Avenue Southwest, High River, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.579384300000015,
+      "lng": -113.87455590000002
+    },
+    "directoryCity": "High River"
   },
   {
     "id": "district-ab-4160",
@@ -1909,15 +4888,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 56.798055,
-    "lng": -111.480882,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Fort McMurray",
+    "lat": 56.72616260000001,
+    "lng": -111.38363770000001,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4160",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 56.798055,
+      "lng": -111.480882,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Fort McMurray Roman Catholic Separate School Division",
+      "address": "9809 Main Street",
+      "city": "Fort McMurray",
+      "province": "AB",
+      "postalCode": "T9H 1T7",
+      "website": "http://www.fmcsd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 56.72616260000001,
+      "lng": -111.38363770000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=9809+Main+Street%2C+Fort+McMurray%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "9809 Main Street, Fort Mcmurray, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 56.72616260000001,
+      "lng": -111.38363770000001
+    },
+    "directoryCity": "Fort McMurray"
   },
   {
     "id": "district-ab-3260",
@@ -1929,15 +4939,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 56.798055,
-    "lng": -111.480883,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Fort McMurray",
+    "lat": 56.729097000000024,
+    "lng": -111.37587189999999,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-3260",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 56.798055,
+      "lng": -111.480883,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Fort McMurray School Division",
+      "address": "231 Hardin Street",
+      "city": "Fort McMurray",
+      "province": "AB",
+      "postalCode": "T9H 2G2",
+      "website": "http://www.fmpsdschools.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 56.729097000000024,
+      "lng": -111.37587189999999,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=231+Hardin+Street%2C+Fort+McMurray%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "231 Hardin Street, Fort Mcmurray, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 56.729097000000024,
+      "lng": -111.37587189999999
+    },
+    "directoryCity": "Fort McMurray"
   },
   {
     "id": "district-ab-1250",
@@ -1949,15 +4990,49 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 58.73241,
-    "lng": -118.761255,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Fort Vermilion",
+    "lat": 58.38847890048115,
+    "lng": -116.02594626076382,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1250",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 58.73241,
+      "lng": -118.761255,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Fort Vermilion School Division",
+      "address": "5213 River Road",
+      "city": "Fort Vermilion",
+      "province": "AB",
+      "postalCode": "T0H 1N0",
+      "website": "http://www.fvsd.ab.ca",
+      "sourceUrl": "https://www.fvsd.ab.ca/about-us/departments/central-office",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "P.O. Bag 1",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 58.38847890048115,
+      "lng": -116.02594626076382,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=5213+River+Road%2C+Fort+Vermilion%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "5213 River Road, Fort Vermilion, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 58.38847890048115,
+      "lng": -116.02594626076382
+    },
+    "directoryCity": "Fort Vermilion"
   },
   {
     "id": "district-ab-2155",
@@ -1969,15 +5044,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.36509,
-    "lng": -112.929286,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Strathmore",
+    "lat": 51.037830299999996,
+    "lng": -113.4002648,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "AB-2155",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.36509,
+      "lng": -112.929286,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Golden Hills School Division",
+      "address": "435A Highway #1",
+      "city": "Strathmore",
+      "province": "AB",
+      "postalCode": "T1P 1J4",
+      "website": "http://www.ghsd75.com",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 51.037830299999996,
+      "lng": -113.4002648,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=435A+Highway+%231%2C+Strathmore%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "Route 1, Strathmore, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.037830299999996,
+      "lng": -113.4002648
+    },
+    "directoryCity": "Strathmore"
   },
   {
     "id": "district-ab-4130",
@@ -1989,15 +5095,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 55.12673,
-    "lng": -119.108891,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Grande Prairie",
+    "lat": 55.16979479999998,
+    "lng": -118.79770660000003,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4130",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 55.12673,
+      "lng": -119.108891,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Grande Prairie Roman Catholic Separate School Division",
+      "address": "9902 101 ST",
+      "city": "Grande Prairie",
+      "province": "AB",
+      "postalCode": "T8V 2P4",
+      "website": "http://gpcsd.ca/",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 55.16979479999998,
+      "lng": -118.79770660000003,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=9902+101+ST%2C+Grande+Prairie%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "9902 101 Street, Grande Prairie, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.16979479999998,
+      "lng": -118.79770660000003
+    },
+    "directoryCity": "Grande Prairie"
   },
   {
     "id": "district-ab-3240",
@@ -2009,15 +5146,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 55.17404,
-    "lng": -118.846258,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Grande Prairie",
+    "lat": 55.18816559999999,
+    "lng": -118.79892669999998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-3240",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 55.17404,
+      "lng": -118.846258,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Grande Prairie School Division",
+      "address": "10127-120 Avenue",
+      "city": "Grande Prairie",
+      "province": "AB",
+      "postalCode": "T8V 8H8",
+      "website": "http://www.gppsd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 55.18816559999999,
+      "lng": -118.79892669999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=10127-120+Avenue%2C+Grande+Prairie%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "10127 120 Avenue, Grande Prairie, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.18816559999999,
+      "lng": -118.79892669999998
+    },
+    "directoryCity": "Grande Prairie"
   },
   {
     "id": "district-ab-1085",
@@ -2029,15 +5197,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.439605,
-    "lng": -116.528909,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Edson",
+    "lat": 53.585271775000905,
+    "lng": -116.40715372626963,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1085",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.439605,
+      "lng": -116.528909,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Grande Yellowhead School Division",
+      "address": "3656 - 1 Avenue",
+      "city": "Edson",
+      "province": "AB",
+      "postalCode": "T7E 1S8",
+      "website": "http://www.gypsd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.585271775000905,
+      "lng": -116.40715372626963,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=3656+1+Avenue%2C+Edson%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "3656 1 Avenue, Edson, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.585271775000905,
+      "lng": -116.40715372626963
+    },
+    "directoryCity": "Edson"
   },
   {
     "id": "district-ab-2045",
@@ -2049,15 +5248,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.66843,
-    "lng": -111.942557,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Brooks",
+    "lat": 50.5630051,
+    "lng": -111.88423999999998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-2045",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.66843,
+      "lng": -111.942557,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Grasslands School Division",
+      "address": "745 2nd Avenue East",
+      "city": "Brooks",
+      "province": "AB",
+      "postalCode": "T1R 1L2",
+      "website": "http://www.grasslands.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 50.5630051,
+      "lng": -111.88423999999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=745+2nd+Avenue+East%2C+Brooks%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "745 2 Avenue East, Brooks, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.5630051,
+      "lng": -111.88423999999998
+    },
+    "directoryCity": "Brooks"
   },
   {
     "id": "district-ab-8040",
@@ -2069,15 +5299,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Francophone",
-    "city": "Office location to confirm",
-    "lat": 57.72987,
-    "lng": -112.004088,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Edmonton",
+    "lat": 53.52196249999997,
+    "lng": -113.46746869999998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-8040",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 57.72987,
+      "lng": -112.004088,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Greater North Central Francophone Education Region No. 2",
+      "address": "322, 8627 - 91 Street",
+      "city": "Edmonton",
+      "province": "AB",
+      "postalCode": "T6C 3N1",
+      "website": "http://www.centrenord.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.52196249999997,
+      "lng": -113.46746869999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=8627+91+Street%2C+Edmonton%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "8627 91 Street Northwest, Edmonton, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.52196249999997,
+      "lng": -113.46746869999998
+    },
+    "directoryCity": "Edmonton"
   },
   {
     "id": "district-ab-4077",
@@ -2089,15 +5350,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 53.94916,
-    "lng": -113.626441,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "St. Albert",
+    "lat": 53.6375661309777,
+    "lng": -113.63262174339002,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4077",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.94916,
+      "lng": -113.626441,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Greater St. Albert Roman Catholic Separate School Division",
+      "address": "6 St. Vital Avenue",
+      "city": "St. Albert",
+      "province": "AB",
+      "postalCode": "T8N 1K2",
+      "website": "http://www.gsacrd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.6375661309777,
+      "lng": -113.63262174339002,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=6+St.+Vital+Avenue%2C+St.+Albert%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "6 St. Vital Avenue, St. Albert, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.6375661309777,
+      "lng": -113.63262174339002
+    },
+    "directoryCity": "St. Albert"
   },
   {
     "id": "district-ab-1220",
@@ -2109,15 +5401,45 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "High Prairie",
     "lat": 55.41859,
     "lng": -115.643561,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "AB-1220",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 55.41859,
+      "lng": -115.643561,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "High Prairie School Division",
+      "address": "16532 Township Road 744",
+      "city": "High Prairie",
+      "province": "AB",
+      "postalCode": "T0G 1E0",
+      "website": "http://www.hpsd.ca",
+      "sourceUrl": "https://www.hpsd.ca/contact",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "P.O. Box 870",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.41859,
+      "lng": -115.643561
+    },
+    "directoryCity": "High Prairie"
   },
   {
     "id": "district-ab-0021",
@@ -2129,15 +5451,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 56.21346,
-    "lng": -117.357395,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Peace River",
+    "lat": 56.22364923774689,
+    "lng": -117.28491404168474,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-0021",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 56.21346,
+      "lng": -117.357395,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Holy Family Catholic School Division",
+      "address": "10307 - 99 Street",
+      "city": "Peace River",
+      "province": "AB",
+      "postalCode": "T8S 1K1",
+      "website": "http://www.hfcrd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 56.22364923774689,
+      "lng": -117.28491404168474,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=10307+99+Street%2C+Peace+River%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "10307 99 Street, Peace River, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 56.22364923774689,
+      "lng": -117.28491404168474
+    },
+    "directoryCity": "Peace River"
   },
   {
     "id": "district-ab-4481",
@@ -2149,15 +5502,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 49.695865,
-    "lng": -112.431512,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Lethbridge",
+    "lat": 49.708101843333324,
+    "lng": -112.82702261,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4481",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.695865,
+      "lng": -112.431512,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Holy Spirit Roman Catholic Separate School Division",
+      "address": "620 - 12B Street  North",
+      "city": "Lethbridge",
+      "province": "AB",
+      "postalCode": "T1H 2L7",
+      "website": "http://www.holyspirit.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.708101843333324,
+      "lng": -112.82702261,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=620+12B+Street++North%2C+Lethbridge%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "620 12b Street North, Lethbridge, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.708101843333324,
+      "lng": -112.82702261
+    },
+    "directoryCity": "Lethbridge"
   },
   {
     "id": "district-ab-1045",
@@ -2169,15 +5553,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.79138,
-    "lng": -112.036917,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Taber",
+    "lat": 49.80054560000002,
+    "lng": -112.13983719999999,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1045",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.79138,
+      "lng": -112.036917,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Horizon School Division",
+      "address": "6302 - 56 Street",
+      "city": "Taber",
+      "province": "AB",
+      "postalCode": "T1G 1Z9",
+      "website": "http://www.horizon.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.80054560000002,
+      "lng": -112.13983719999999,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=6302+56+Street%2C+Taber%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "6302 56 Street, Taber, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.80054560000002,
+      "lng": -112.13983719999999
+    },
+    "directoryCity": "Taber"
   },
   {
     "id": "district-ab-4105",
@@ -2189,15 +5604,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 54.38843,
-    "lng": -110.698529,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Bonnyville",
+    "lat": 54.266918757863465,
+    "lng": -110.73018889536239,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4105",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.38843,
+      "lng": -110.698529,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Lakeland Roman Catholic Separate School Division",
+      "address": "4810 - 46 Street",
+      "city": "Bonnyville",
+      "province": "AB",
+      "postalCode": "T9N 2R2",
+      "website": "http://www.lrcssd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 54.266918757863465,
+      "lng": -110.73018889536239,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4810+46+Street%2C+Bonnyville%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4810 46 Street, Bonnyville, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.266918757863465,
+      "lng": -110.73018889536239
+    },
+    "directoryCity": "Bonnyville"
   },
   {
     "id": "district-ab-3040",
@@ -2209,15 +5655,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.697025,
-    "lng": -112.852542,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Lethbridge",
+    "lat": 49.69422160000002,
+    "lng": -112.820932,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-3040",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.697025,
+      "lng": -112.852542,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Lethbridge School Division",
+      "address": "433 - 15 Street S.",
+      "city": "Lethbridge",
+      "province": "AB",
+      "postalCode": "T1J 2Z4",
+      "website": "http://www.lethsd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.69422160000002,
+      "lng": -112.820932,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=433+15+Street+S.%2C+Lethbridge%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "433 15 Street South, Lethbridge, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.69422160000002,
+      "lng": -112.820932
+    },
+    "directoryCity": "Lethbridge"
   },
   {
     "id": "district-ab-0047",
@@ -2229,15 +5706,47 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 54.101285,
-    "lng": -115.651606,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Whitecourt",
+    "lat": 54.13151444633542,
+    "lng": -115.66916250736104,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-0047",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.101285,
+      "lng": -115.651606,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Living Waters Catholic Separate School Division",
+      "address": "4204 Kepler Street",
+      "city": "Whitecourt",
+      "province": "AB",
+      "postalCode": "T7S 1P6",
+      "website": "http://www.livingwaters.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1949, 4204 Kepler Street",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 54.13151444633542,
+      "lng": -115.66916250736104,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4204+Kepler+Street%2C+Whitecourt%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4204 Kepler Street, Whitecourt, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.13151444633542,
+      "lng": -115.66916250736104
+    },
+    "directoryCity": "Whitecourt"
   },
   {
     "id": "district-ab-1135",
@@ -2249,15 +5758,47 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.770895,
-    "lng": -113.843902,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Fort Macleod",
+    "lat": 49.72244871290323,
+    "lng": -113.4028973435484,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1135",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.770895,
+      "lng": -113.843902,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Livingstone Range School Division",
+      "address": "410 20 Street",
+      "city": "Fort Macleod",
+      "province": "AB",
+      "postalCode": "T0L 0Z0",
+      "website": "http://www.lrsd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "P.O. Box 1810, 410 20 Street",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.72244871290323,
+      "lng": -113.4028973435484,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=410+20+Street%2C+Fort+Macleod%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "410 20 Street, Fort Macleod, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.72244871290323,
+      "lng": -113.4028973435484
+    },
+    "directoryCity": "Fort Macleod"
   },
   {
     "id": "district-ab-4870",
@@ -2270,15 +5811,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 53.278045,
-    "lng": -110.04225,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Lloydminster",
+    "lat": 53.27293500000002,
+    "lng": -110.01500170000003,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "AB-4870, SK-89",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.278045,
+      "lng": -110.04225,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Lloydminster Roman Catholic Separate School Division",
+      "address": "6611B 39 St",
+      "city": "Lloydminster",
+      "province": "AB",
+      "postalCode": "T9V 2Z4",
+      "website": "http://www.lcsd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 53.27293500000002,
+      "lng": -110.01500170000003,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=6611B+39+St%2C+Lloydminster%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "39 Street, Lloydminster, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.27293500000002,
+      "lng": -110.01500170000003
+    },
+    "directoryCity": "Lloydminster"
   },
   {
     "id": "district-ab-3170",
@@ -2291,15 +5863,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.278045,
-    "lng": -110.04225,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Lloydminster",
+    "lat": 53.279826015924876,
+    "lng": -110.00639627240305,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-3170, SK-99",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.278045,
+      "lng": -110.04225,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Lloydminster School Division",
+      "address": "5017 - 46 Street",
+      "city": "Lloydminster",
+      "province": "AB",
+      "postalCode": "T9V 1R4",
+      "website": "http://www.lpsd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.279826015924876,
+      "lng": -110.00639627240305,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=5017+46+Street%2C+Lloydminster%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "5017 46 Street, Lloydminster, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.279826015924876,
+      "lng": -110.00639627240305
+    },
+    "directoryCity": "Lloydminster"
   },
   {
     "id": "district-ab-4501",
@@ -2311,15 +5914,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 50.07676,
-    "lng": -110.66445,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Medicine Hat",
+    "lat": 50.027576599999975,
+    "lng": -110.68944950000002,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-4501",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.07676,
+      "lng": -110.66445,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Medicine Hat Catholic Separate School Division",
+      "address": "1251 - 1 Avenue S.W.",
+      "city": "Medicine Hat",
+      "province": "AB",
+      "postalCode": "T1A 8B4",
+      "website": "http://www.mhcbe.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 50.027576599999975,
+      "lng": -110.68944950000002,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1251+1+Avenue+S.W.%2C+Medicine+Hat%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "1251 1 Avenue Southwest, Medicine Hat, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.027576599999975,
+      "lng": -110.68944950000002
+    },
+    "directoryCity": "Medicine Hat"
   },
   {
     "id": "district-ab-3050",
@@ -2331,15 +5965,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.04118,
-    "lng": -110.709849,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Medicine Hat",
+    "lat": 50.03287395000001,
+    "lng": -110.68939435000001,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-3050",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.04118,
+      "lng": -110.709849,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Medicine Hat School Division",
+      "address": "601 - 1 Avenue S.W.",
+      "city": "Medicine Hat",
+      "province": "AB",
+      "postalCode": "T1A 4Y7",
+      "website": "http://www.mhpsd.ca/",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 50.03287395000001,
+      "lng": -110.68939435000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=601+1+Avenue+S.W.%2C+Medicine+Hat%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "601 1 Avenue Southwest, Medicine Hat, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.03287395000001,
+      "lng": -110.68939435000001
+    },
+    "directoryCity": "Medicine Hat"
   },
   {
     "id": "district-ab-2275",
@@ -2351,15 +6016,49 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.8267,
-    "lng": -117.169239,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Whitecourt",
+    "lat": 54.139042399999994,
+    "lng": -115.68196819999997,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-2275",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.8267,
+      "lng": -117.169239,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Northern Gateway School Division",
+      "address": "4816 49 Avenue",
+      "city": "Whitecourt",
+      "province": "AB",
+      "postalCode": "T7S 1N8",
+      "website": "http://www.ngps.ca",
+      "sourceUrl": "https://www.ngps.ca/contact",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "P.O. Box 840",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 54.139042399999994,
+      "lng": -115.68196819999997,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4816+49+Avenue%2C+Whitecourt%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4816 49 Avenue, Whitecourt, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.139042399999994,
+      "lng": -115.68196819999997
+    },
+    "directoryCity": "Whitecourt"
   },
   {
     "id": "district-ab-1245",
@@ -2371,15 +6070,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.802165,
-    "lng": -111.27041,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Bonnyville",
+    "lat": 54.26828579563795,
+    "lng": -110.77168030152411,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1245",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.802165,
+      "lng": -111.27041,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Northern Lights School Division",
+      "address": "6005 - 50 Avenue",
+      "city": "Bonnyville",
+      "province": "AB",
+      "postalCode": "T9N 2L3",
+      "website": "http://www.nlsd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 54.26828579563795,
+      "lng": -110.77168030152411,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=6005+50+Avenue%2C+Bonnyville%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "6005 50 Avenue, Bonnyville, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.26828579563795,
+      "lng": -110.77168030152411
+    },
+    "directoryCity": "Bonnyville"
   },
   {
     "id": "district-ab-1280",
@@ -2391,15 +6121,42 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Peace River",
     "lat": 57.51189,
     "lng": -115.003688,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "AB-1280",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 57.51189,
+      "lng": -115.003688,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Northland School Division",
+      "address": "9809 - 77 Avenue",
+      "city": "Peace River",
+      "province": "AB",
+      "postalCode": "T8S 1C9",
+      "website": "http://www.nsd61.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 57.51189,
+      "lng": -115.003688
+    },
+    "directoryCity": "Peace River"
   },
   {
     "id": "district-ab-8050",
@@ -2411,15 +6168,49 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Francophone",
-    "city": "Office location to confirm",
-    "lat": 57.664585,
-    "lng": -117.001707,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "St. Isidore",
+    "lat": 56.2036419,
+    "lng": -117.1071493,
+    "locationBasis": "Office map position published on the district contact page",
     "boundaryIds": "AB-8050",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 57.664585,
+      "lng": -117.001707,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Northwest Francophone Education Region No. 1",
+      "address": "4 Rue Bouchard",
+      "city": "St. Isidore",
+      "province": "AB",
+      "postalCode": "T0H 3B0",
+      "website": "http://www.csno.ab.ca",
+      "sourceUrl": "https://csno.ab.ca/contact/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1220",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "district-office-map",
+      "coordinateLabel": "Office map position published on the district contact page",
+      "lat": 56.2036419,
+      "lng": -117.1071493,
+      "coordinateSourceUrl": "https://csno.ab.ca/contact/",
+      "coordinateMatch": "CSNO contact-page office map marker"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 56.2036419,
+      "lng": -117.1071493
+    },
+    "directoryCity": "St. Isidore"
   },
   {
     "id": "district-ab-2255",
@@ -2431,15 +6222,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.209165,
-    "lng": -113.104828,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Lethbridge",
+    "lat": 49.722314182474236,
+    "lng": -112.78951520979379,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-2255",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.209165,
+      "lng": -113.104828,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Palliser School Division",
+      "address": "101, 3305 - 18 Avenue North",
+      "city": "Lethbridge",
+      "province": "AB",
+      "postalCode": "T1H 5S1",
+      "website": "http://www.pallisersd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.722314182474236,
+      "lng": -112.78951520979379,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=3305+18+Avenue+North%2C+Lethbridge%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "3305 18 Avenue North, Lethbridge, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.722314182474236,
+      "lng": -112.78951520979379
+    },
+    "directoryCity": "Lethbridge"
   },
   {
     "id": "district-ab-1070",
@@ -2451,15 +6273,47 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 56.68396,
-    "lng": -117.680421,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Grimshaw",
+    "lat": 56.1881139,
+    "lng": -117.6094941,
+    "locationBasis": "Named office point in OpenStreetMap; district and street checked against the official address",
     "boundaryIds": "AB-1070",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 56.68396,
+      "lng": -117.680421,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Peace River School Division",
+      "address": "4702 - 51 Street",
+      "city": "Grimshaw",
+      "province": "AB",
+      "postalCode": "T0H 1W0",
+      "website": "http://www.prsd.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "4702 - 51 Street, Box 380",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "named-office-point",
+      "coordinateLabel": "Named office point in OpenStreetMap; district and street checked against the official address",
+      "lat": 56.1881139,
+      "lng": -117.6094941,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=Peace+River+School+Division%2C+Grimshaw%2C+Alberta&keys=nominatim&lang=en",
+      "coordinateMatch": "Peace River School Division, 51 Street, Town of Grimshaw"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 56.1881139,
+      "lng": -117.6094941
+    },
+    "directoryCity": "Grimshaw"
   },
   {
     "id": "district-ab-0177",
@@ -2471,15 +6325,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 55.504905,
-    "lng": -118.548724,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Grande Prairie",
+    "lat": 55.158543699999996,
+    "lng": -118.82037910000003,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "AB-0177",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 55.504905,
+      "lng": -118.548724,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Peace Wapiti School Division",
+      "address": "8611A - 108 Street",
+      "city": "Grande Prairie",
+      "province": "AB",
+      "postalCode": "T8V 4C5",
+      "website": "https://www.pwpsd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 55.158543699999996,
+      "lng": -118.82037910000003,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=8611A+108+Street%2C+Grande+Prairie%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "108 Street, Grande Prairie, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.158543699999996,
+      "lng": -118.82037910000003
+    },
+    "directoryCity": "Grande Prairie"
   },
   {
     "id": "district-ab-1175",
@@ -2491,15 +6376,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.38811,
-    "lng": -114.438743,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Barrhead",
+    "lat": 54.1232151403226,
+    "lng": -114.40182126443932,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1175",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.38811,
+      "lng": -114.438743,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Pembina Hills School Division",
+      "address": "5310 - 49 Street",
+      "city": "Barrhead",
+      "province": "AB",
+      "postalCode": "T7N 1P3",
+      "website": "http://www.pembinahills.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 54.1232151403226,
+      "lng": -114.40182126443932,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=5310+49+Street%2C+Barrhead%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "5310 49 Street, Barrhead, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.1232151403226,
+      "lng": -114.40182126443932
+    },
+    "directoryCity": "Barrhead"
   },
   {
     "id": "district-ab-1115",
@@ -2511,15 +6427,49 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.49248,
-    "lng": -111.919246,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Hanna",
+    "lat": 51.636723200000006,
+    "lng": -111.9420101,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1115",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.49248,
+      "lng": -111.919246,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Prairie Land School Division",
+      "address": "101 Palliser Trail",
+      "city": "Hanna",
+      "province": "AB",
+      "postalCode": "T0J 1P0",
+      "website": "http://www.plrd.ab.ca",
+      "sourceUrl": "https://plrd.ab.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 670",
+      "directorySourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 51.636723200000006,
+      "lng": -111.9420101,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=101+Palliser+Trail%2C+Hanna%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "101 Palliser Trail, Hanna, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.636723200000006,
+      "lng": -111.9420101
+    },
+    "directoryCity": "Hanna"
   },
   {
     "id": "district-ab-0019",
@@ -2531,15 +6481,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 52.020655,
-    "lng": -113.848555,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Red Deer",
+    "lat": 52.28141069999998,
+    "lng": -113.8169388,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-0019",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.020655,
+      "lng": -113.848555,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Red Deer Catholic School Division",
+      "address": "5210 - 61 Street",
+      "city": "Red Deer",
+      "province": "AB",
+      "postalCode": "T4N 6N8",
+      "website": "http://www.rdcrs.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 52.28141069999998,
+      "lng": -113.8169388,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=5210+61+Street%2C+Red+Deer%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "5210 61 Street, Red Deer, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.28141069999998,
+      "lng": -113.8169388
+    },
+    "directoryCity": "Red Deer"
   },
   {
     "id": "district-ab-1190",
@@ -2551,15 +6532,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.14687,
-    "lng": -114.493792,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Airdrie",
+    "lat": 51.26841879824713,
+    "lng": -114.02943434738395,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1190",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.14687,
+      "lng": -114.493792,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Rocky View School Division",
+      "address": "2651 Chinook Winds Drive SW",
+      "city": "Airdrie",
+      "province": "AB",
+      "postalCode": "T4B 0B4",
+      "website": "http://www.rockyview.ab.ca/",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 51.26841879824713,
+      "lng": -114.02943434738395,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=2651+Chinook+Winds+Drive+SW%2C+Airdrie%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "2651 Chinook Winds Drive Southwest, Airdrie, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.26841879824713,
+      "lng": -114.02943434738395
+    },
+    "directoryCity": "Airdrie"
   },
   {
     "id": "district-ab-0284",
@@ -2571,15 +6583,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Francophone",
-    "city": "Office location to confirm",
-    "lat": 50.488245,
-    "lng": -112.473979,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Calgary",
+    "lat": 51.1129669,
+    "lng": -114.0454191,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "AB-0284",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.488245,
+      "lng": -112.473979,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Southern Francophone Education Region No. 4",
+      "address": "Suite 295, 6715 8 Street NE",
+      "city": "Calgary",
+      "province": "AB",
+      "postalCode": "T2E 7H7",
+      "website": "http://www.francosud.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 51.1129669,
+      "lng": -114.0454191,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=6715+8+Street+NE%2C+Calgary%2C+AB&keys=nominatim&lang=en",
+      "coordinateMatch": "Deerfoot Atrium South, 6715, 8 Street NE"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.1129669,
+      "lng": -114.0454191
+    },
+    "directoryCity": "Calgary"
   },
   {
     "id": "district-ab-7020",
@@ -2591,15 +6634,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.64183,
-    "lng": -113.636811,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "St. Albert",
+    "lat": 53.63634615000001,
+    "lng": -113.60942924999998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-7020",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.64183,
+      "lng": -113.636811,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "St. Albert School Division",
+      "address": "60 Sir Winston Churchill Ave",
+      "city": "St. Albert",
+      "province": "AB",
+      "postalCode": "T8N 0G4",
+      "website": "http://www.spschools.org",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.63634615000001,
+      "lng": -113.60942924999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=60+Sir+Winston+Churchill+Ave%2C+St.+Albert%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "60 Sir Winston Churchill Avenue, St. Albert, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.63634615000001,
+      "lng": -113.60942924999998
+    },
+    "directoryCity": "St. Albert"
   },
   {
     "id": "district-ab-2185",
@@ -2611,15 +6685,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.005915,
-    "lng": -111.044911,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "St. Paul",
+    "lat": 53.98933417500001,
+    "lng": -111.277004475,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-2185",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.005915,
+      "lng": -111.044911,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "St. Paul School Division",
+      "address": "4313 48 Avenue",
+      "city": "St. Paul",
+      "province": "AB",
+      "postalCode": "T0A 3A3",
+      "website": "http://www.stpauleducation.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.98933417500001,
+      "lng": -111.277004475,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4313+48+Avenue%2C+St.+Paul%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4313 48 Avenue, St. Paul, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.98933417500001,
+      "lng": -111.277004475
+    },
+    "directoryCity": "St. Paul"
   },
   {
     "id": "district-ab-0020",
@@ -2631,15 +6736,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 52.72173,
-    "lng": -113.656211,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Leduc",
+    "lat": 53.28041176219839,
+    "lng": -113.54618994663615,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-0020",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.72173,
+      "lng": -113.656211,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "St. Thomas Aquinas Roman Catholic Separate School Division",
+      "address": "6547 Sparrow Drive",
+      "city": "Leduc",
+      "province": "AB",
+      "postalCode": "T9E 7C7",
+      "website": "http://starcatholic.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.28041176219839,
+      "lng": -113.54618994663615,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=6547+Sparrow+Drive%2C+Leduc%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "6547 Sparrow Drive, Leduc, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.28041176219839,
+      "lng": -113.54618994663615
+    },
+    "directoryCity": "Leduc"
   },
   {
     "id": "district-ab-1110",
@@ -2651,15 +6787,42 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Morinville",
     "lat": 53.79676,
     "lng": -113.507297,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "AB-1110",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.79676,
+      "lng": -113.507297,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Sturgeon School Division",
+      "address": "9820 - 104 Street",
+      "city": "Morinville",
+      "province": "AB",
+      "postalCode": "T8R 1L8",
+      "website": "http://www.sturgeon.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.79676,
+      "lng": -113.507297
+    },
+    "directoryCity": "Morinville"
   },
   {
     "id": "district-ab-0056",
@@ -2671,15 +6834,47 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.304645,
-    "lng": -112.804326,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Cardston",
+    "lat": 49.1964041,
+    "lng": -113.3022763,
+    "locationBasis": "Named office point in OpenStreetMap; district and street checked against the official address",
     "boundaryIds": "AB-0056",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.304645,
+      "lng": -112.804326,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Westwind School Division",
+      "address": "445 Main Street",
+      "city": "Cardston",
+      "province": "AB",
+      "postalCode": "T0K 0K0",
+      "website": "http://www.westwind.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "445 Main Street, P.O. Box 10",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "named-office-point",
+      "coordinateLabel": "Named office point in OpenStreetMap; district and street checked against the official address",
+      "lat": 49.1964041,
+      "lng": -113.3022763,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=Westwind+School+Division%2C+Cardston%2C+Alberta&keys=nominatim&lang=en",
+      "coordinateMatch": "Westwind School Division, Main Street, Town of Cardston"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1964041,
+      "lng": -113.3022763
+    },
+    "directoryCity": "Cardston"
   },
   {
     "id": "district-ab-2115",
@@ -2691,15 +6886,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.93084,
-    "lng": -114.070458,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Wetaskiwin",
+    "lat": 52.968260605,
+    "lng": -113.38840963000001,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-2115",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.93084,
+      "lng": -114.070458,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Wetaskiwin School Division",
+      "address": "5515-47A Avenue",
+      "city": "Wetaskiwin",
+      "province": "AB",
+      "postalCode": "T9A 3S3",
+      "website": "http://www.wrps11.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 52.968260605,
+      "lng": -113.38840963000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=5515+47A+Avenue%2C+Wetaskiwin%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "5515 47a Avenue, Wetaskiwin, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.968260605,
+      "lng": -113.38840963000001
+    },
+    "directoryCity": "Wetaskiwin"
   },
   {
     "id": "district-ab-1325",
@@ -2711,15 +6937,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.49604,
-    "lng": -115.700675,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Rocky Mountain House",
+    "lat": 52.37464378749999,
+    "lng": -114.9039306125,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "AB-1325",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.49604,
+      "lng": -115.700675,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Wild Rose School Division",
+      "address": "4912 - 43 Street",
+      "city": "Rocky Mountain House",
+      "province": "AB",
+      "postalCode": "T4T 1P4",
+      "website": "http://www.wrsd.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 52.37464378749999,
+      "lng": -114.9039306125,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=4912+43+Street%2C+Rocky+Mountain+House%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "4912 43 Street, Rocky Mountain House, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.37464378749999,
+      "lng": -114.9039306125
+    },
+    "directoryCity": "Rocky Mountain House"
   },
   {
     "id": "district-ab-0054",
@@ -2731,15 +6988,46 @@ export const DISTRICT_DIRECTORY=[
       "AB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.65125,
-    "lng": -114.054699,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Ponoka",
+    "lat": 52.68191789999997,
+    "lng": -113.58189870000001,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "AB-0054",
     "hasBoundary": true,
     "sourceUrl": "https://www.alberta.ca/alberta-school-division-maps",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.65125,
+      "lng": -114.054699,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Wolf Creek School Division",
+      "address": "6000 Highway 2A",
+      "city": "Ponoka",
+      "province": "AB",
+      "postalCode": "T4J 1P6",
+      "website": "http://www.wolfcreek.ab.ca",
+      "sourceUrl": "https://education.alberta.ca/media/1626668/authority.xlsx",
+      "sourceDate": "2026-11-17",
+      "sourceKind": "Alberta Education authority directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 52.68191789999997,
+      "lng": -113.58189870000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=6000+Highway+2A%2C+Ponoka%2C+AB&keys=locate&lang=en",
+      "coordinateMatch": "Route 2a, Ponoka, Alberta"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.68191789999997,
+      "lng": -113.58189870000001
+    },
+    "directoryCity": "Ponoka"
   },
   {
     "id": "district-sk-211",
@@ -2751,15 +7039,47 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.03687,
-    "lng": -108.585206,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Swift Current",
+    "lat": 50.2740815,
+    "lng": -107.7703941,
+    "locationBasis": "Named office point in OpenStreetMap; district and street checked against the official address",
     "boundaryIds": "SK-211",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.03687,
+      "lng": -108.585206,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Chinook",
+      "address": "2100 Gladstone Street E",
+      "city": "Swift Current",
+      "province": "SK",
+      "postalCode": "S9H 4J8",
+      "website": "https://www.chinooksd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "2100 Gladstone Street E, PO Box 1809 Stn Main",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "named-office-point",
+      "coordinateLabel": "Named office point in OpenStreetMap; district and street checked against the official address",
+      "lat": 50.2740815,
+      "lng": -107.7703941,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=Chinook+School+Division%2C+Swift+Current%2C+Saskatchewan&keys=nominatim&lang=en",
+      "coordinateMatch": "Chinook School Division, Gladstone Street East, McIntyre Industrial Park"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.2740815,
+      "lng": -107.7703941
+    },
+    "directoryCity": "Swift Current"
   },
   {
     "id": "district-sk-212",
@@ -2771,15 +7091,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 51.03737,
-    "lng": -102.819687,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Yorkton",
+    "lat": 51.2090291,
+    "lng": -102.4425484,
+    "locationBasis": "Named office point in OpenStreetMap; district and street checked against the official address",
     "boundaryIds": "SK-212",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Separate.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.03737,
+      "lng": -102.819687,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Christ the Teacher",
+      "address": "45A Palliser Way",
+      "city": "Yorkton",
+      "province": "SK",
+      "postalCode": "S3N 4C5",
+      "website": "https://www.christtheteacher.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "named-office-point",
+      "coordinateLabel": "Named office point in OpenStreetMap; district and street checked against the official address",
+      "lat": 51.2090291,
+      "lng": -102.4425484,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=Christ+the+Teacher+School+Division%2C+Yorkton%2C+Saskatchewan&keys=nominatim&lang=en",
+      "coordinateMatch": "Christ the Teacher RCSSD (Roman Catholic Separate School Division) #212 Division Office, Palliser Way, Yorkton"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.2090291,
+      "lng": -102.4425484
+    },
+    "directoryCity": "Yorkton"
   },
   {
     "id": "district-sk-111",
@@ -2791,15 +7142,47 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.67524,
-    "lng": -102.047245,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Creighton",
+    "lat": 54.75648150000001,
+    "lng": -101.89934520000003,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-111",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.67524,
+      "lng": -102.047245,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Creighton",
+      "address": "325 Main Street",
+      "city": "Creighton",
+      "province": "SK",
+      "postalCode": "S0P 0A0",
+      "website": "http://www.creightonschooldivision.com",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "325 Main Street, Box 158",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 54.75648150000001,
+      "lng": -101.89934520000003,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=325+Main+Street%2C+Creighton%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "Main Street, Creighton, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.75648150000001,
+      "lng": -101.89934520000003
+    },
+    "directoryCity": "Creighton"
   },
   {
     "id": "district-sk-204",
@@ -2811,15 +7194,43 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Yorkton",
     "lat": 51.54522,
     "lng": -102.272216,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "SK-204",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.54522,
+      "lng": -102.272216,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Good Spirit",
+      "address": "Hwy 9 North 5B, Schrader Drive",
+      "city": "Yorkton",
+      "province": "SK",
+      "postalCode": "S3N 3Z4",
+      "website": "https://www.gssd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "Hwy 9 North 5B, Schrader Drive, Box 5060",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.54522,
+      "lng": -102.272216
+    },
+    "directoryCity": "Yorkton"
   },
   {
     "id": "district-sk-140",
@@ -2831,15 +7242,42 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
+    "city": "Weyburn",
     "lat": 49.526005,
     "lng": -103.846956,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "SK-140",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Separate.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.526005,
+      "lng": -103.846956,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Holy Family",
+      "address": "103 – 433 4th St NE",
+      "city": "Weyburn",
+      "province": "SK",
+      "postalCode": "S4H 0Y8",
+      "website": "https://www.holyfamilyrcssd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.526005,
+      "lng": -103.846956
+    },
+    "directoryCity": "Weyburn"
   },
   {
     "id": "district-sk-22",
@@ -2851,15 +7289,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 50.39318,
-    "lng": -105.551965,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Moose Jaw",
+    "lat": 50.3960927,
+    "lng": -105.5002877,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-22",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Separate.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.39318,
+      "lng": -105.551965,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Holy Trinity",
+      "address": "445 13th Avenue NE",
+      "city": "Moose Jaw",
+      "province": "SK",
+      "postalCode": "S6H 1P6",
+      "website": "https://www.htcsd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 50.3960927,
+      "lng": -105.5002877,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=445+13th+Avenue+NE%2C+Moose+Jaw%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "13 Avenue Northeast, Moose Jaw, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.3960927,
+      "lng": -105.5002877
+    },
+    "directoryCity": "Moose Jaw"
   },
   {
     "id": "district-sk-205",
@@ -2871,15 +7340,49 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.79814,
-    "lng": -104.619743,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Humboldt",
+    "lat": 52.20189909999999,
+    "lng": -105.11838390000003,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-205",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.79814,
+      "lng": -104.619743,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Horizon",
+      "address": "10366 8th Avenue",
+      "city": "Humboldt",
+      "province": "SK",
+      "postalCode": "S0K 2A0",
+      "website": "https://www.horizonsd.ca",
+      "sourceUrl": "https://www.horizonsd.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "PO Box 40",
+      "directorySourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 52.20189909999999,
+      "lng": -105.11838390000003,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=10366+8th+Avenue%2C+Humboldt%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "8 Avenue, Humboldt, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.20189909999999,
+      "lng": -105.11838390000003
+    },
+    "directoryCity": "Humboldt"
   },
   {
     "id": "district-sk-112",
@@ -2891,15 +7394,47 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Ile A La Crosse",
     "lat": 55.44462,
     "lng": -107.939937,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "SK-112",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 55.44462,
+      "lng": -107.939937,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Ile-a-la-Crosse",
+      "address": "1 Sakitawak Avenue",
+      "city": "Ile A La Crosse",
+      "province": "SK",
+      "postalCode": "S0M 1C0",
+      "website": "https://rossignolschools.com/",
+      "sourceUrl": "https://rossignolschools.com/wp-content/uploads/2024/01/Ile-a-a-Crosse-SDNo112-2022-23-AnnualReport.pdf",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "PO Box 89",
+      "directorySourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "addressType": "PHYSICAL",
+      "note": "Physical address from the 2022–23 annual report; current site confirms PO Box and phone but not street. Reconfirm before first visit.",
+      "addressStatus": "historical-confirmation-needed",
+      "sourcePeriod": "2022–23 annual report",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.44462,
+      "lng": -107.939937
+    },
+    "directoryCity": "Ile A La Crosse"
   },
   {
     "id": "district-sk-16",
@@ -2911,15 +7446,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 52.431315,
-    "lng": -109.139631,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "North Battleford",
+    "lat": 52.774945,
+    "lng": -108.29350190000002,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-16",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Separate.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.431315,
+      "lng": -109.139631,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Light of Christ",
+      "address": "10211 12th Avenue",
+      "city": "North Battleford",
+      "province": "SK",
+      "postalCode": "S9A 3X5",
+      "website": "https://www.loccsd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 52.774945,
+      "lng": -108.29350190000002,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=10211+12th+Avenue%2C+North+Battleford%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "12 Avenue, North Battleford, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.774945,
+      "lng": -108.29350190000002
+    },
+    "directoryCity": "North Battleford"
   },
   {
     "id": "district-sk-202",
@@ -2931,15 +7497,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.84509,
-    "lng": -108.024261,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "North Battleford",
+    "lat": 52.7645831,
+    "lng": -108.280778,
+    "locationBasis": "Named office point in OpenStreetMap; district and street checked against the official address",
     "boundaryIds": "SK-202",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.84509,
+      "lng": -108.024261,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Living Sky",
+      "address": "509 Pioneer Avenue",
+      "city": "North Battleford",
+      "province": "SK",
+      "postalCode": "S9A 4A5",
+      "website": "https://www.lskysd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "named-office-point",
+      "coordinateLabel": "Named office point in OpenStreetMap; district and street checked against the official address",
+      "lat": 52.7645831,
+      "lng": -108.280778,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=Living+Sky+School+Division%2C+North+Battleford%2C+Saskatchewan&keys=nominatim&lang=en",
+      "coordinateMatch": "Living Sky School Division No. 2002, Pioneer Avenue, North Battleford"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.7645831,
+      "lng": -108.280778
+    },
+    "directoryCity": "North Battleford"
   },
   {
     "id": "district-sk-200",
@@ -2951,15 +7548,47 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.07109,
-    "lng": -103.192672,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Melfort",
+    "lat": 52.869944499999974,
+    "lng": -104.60423909999997,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-200",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.07109,
+      "lng": -103.192672,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "North East",
+      "address": "402 Main Street",
+      "city": "Melfort",
+      "province": "SK",
+      "postalCode": "S0E 1A0",
+      "website": "https://www.nesd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "402 Main Street, Box 6000",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 52.869944499999974,
+      "lng": -104.60423909999997,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=402+Main+Street%2C+Melfort%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "Main Street, Melfort, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.869944499999974,
+      "lng": -104.60423909999997
+    },
+    "directoryCity": "Melfort"
   },
   {
     "id": "district-sk-113",
@@ -2971,15 +7600,51 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 58.07894,
-    "lng": -106.006798,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "La Ronge",
+    "lat": 55.1013434,
+    "lng": -105.292793,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "SK-113",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 58.07894,
+      "lng": -106.006798,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Northern Lights",
+      "address": "108 Finlayson Street",
+      "city": "La Ronge",
+      "province": "SK",
+      "postalCode": "S0J 1L0",
+      "website": "https://www.nlsd113.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/125793/formats/147114/download",
+      "sourceDate": "",
+      "sourceKind": "Official government office directory/report",
+      "checked": "2026-11-28",
+      "mailingAddress": "Bag Service #6500",
+      "directorySourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "addressType": "PHYSICAL",
+      "note": "Physical address from the 2023–24 annual report; current government interoffice directory also lists 108 Finlayson Street.",
+      "addressStatus": "listed-current",
+      "sourcePeriod": "2023–24 annual report",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 55.1013434,
+      "lng": -105.292793,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=108+Finlayson+Street%2C+La+Ronge%2C+SK&keys=nominatim&lang=en",
+      "coordinateMatch": "Northern Lights School Division #113, 108, Finlayson Street"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.1013434,
+      "lng": -105.292793
+    },
+    "directoryCity": "La Ronge"
   },
   {
     "id": "district-sk-203",
@@ -2991,15 +7656,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.576945,
-    "lng": -109.111763,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Meadow Lake",
+    "lat": 54.1272261,
+    "lng": -108.4435299,
+    "locationBasis": "Named office point in OpenStreetMap; district and street checked against the official address",
     "boundaryIds": "SK-203",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.576945,
+      "lng": -109.111763,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Northwest",
+      "address": "525 5th Street West",
+      "city": "Meadow Lake",
+      "province": "SK",
+      "postalCode": "S9X 1B4",
+      "website": "https://www.nwsd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "named-office-point",
+      "coordinateLabel": "Named office point in OpenStreetMap; district and street checked against the official address",
+      "lat": 54.1272261,
+      "lng": -108.4435299,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=Northwest+School+Division%2C+Meadow+Lake%2C+Saskatchewan&keys=nominatim&lang=en",
+      "coordinateMatch": "Northwest School Division No 203, 5th Street West, Meadow Lake"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.1272261,
+      "lng": -108.4435299
+    },
+    "directoryCity": "Meadow Lake"
   },
   {
     "id": "district-sk-210",
@@ -3011,15 +7707,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.07645,
-    "lng": -105.837225,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Moose Jaw",
+    "lat": 50.407327599999974,
+    "lng": -105.55759210000002,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-210",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.07645,
+      "lng": -105.837225,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Prairie South",
+      "address": "1075 9th Avenue NW",
+      "city": "Moose Jaw",
+      "province": "SK",
+      "postalCode": "S6H 1V7",
+      "website": "https://www.prairiesouth.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 50.407327599999974,
+      "lng": -105.55759210000002,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1075+9th+Avenue+NW%2C+Moose+Jaw%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "9 Avenue Northwest, Moose Jaw, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.407327599999974,
+      "lng": -105.55759210000002
+    },
+    "directoryCity": "Moose Jaw"
   },
   {
     "id": "district-sk-208",
@@ -3031,15 +7758,42 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Regina",
     "lat": 50.575065,
     "lng": -103.991474,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "SK-208",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.575065,
+      "lng": -103.991474,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Prairie Valley",
+      "address": "RM of Sherwood, 3080 Albert St. N.",
+      "city": "Regina",
+      "province": "SK",
+      "postalCode": "S4K 0A8",
+      "website": "https://www.pvsd.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.575065,
+      "lng": -103.991474
+    },
+    "directoryCity": "Regina"
   },
   {
     "id": "district-sk-6",
@@ -3051,15 +7805,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Separate / Catholic",
-    "city": "Office location to confirm",
-    "lat": 53.20187,
-    "lng": -105.550065,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Prince Albert",
+    "lat": 53.2030656,
+    "lng": -105.74598900000001,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-6",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Separate.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.20187,
+      "lng": -105.550065,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Prince Albert",
+      "address": "118 11th Street E",
+      "city": "Prince Albert",
+      "province": "SK",
+      "postalCode": "S6V 1A1",
+      "website": "https://pacsd.ca/",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 53.2030656,
+      "lng": -105.74598900000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=118+11th+Street+E%2C+Prince+Albert%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "11 Street East, Prince Albert, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.2030656,
+      "lng": -105.74598900000001
+    },
+    "directoryCity": "Prince Albert"
   },
   {
     "id": "district-sk-119",
@@ -3071,15 +7856,46 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.41986,
-    "lng": -106.143364,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Prince Albert",
+    "lat": 53.2030656,
+    "lng": -105.74598900000001,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-119",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.41986,
+      "lng": -106.143364,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Saskatchewan Rivers",
+      "address": "545 11th Street E",
+      "city": "Prince Albert",
+      "province": "SK",
+      "postalCode": "S6V 1B1",
+      "website": "https://www.srsd119.ca",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 53.2030656,
+      "lng": -105.74598900000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=545+11th+Street+E%2C+Prince+Albert%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "11 Street East, Prince Albert, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.2030656,
+      "lng": -105.74598900000001
+    },
+    "directoryCity": "Prince Albert"
   },
   {
     "id": "district-sk-209",
@@ -3091,15 +7907,42 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Weyburn",
     "lat": 49.75914,
     "lng": -103.971197,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "SK-209",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.75914,
+      "lng": -103.971197,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "South East Cornerstone",
+      "address": "80A - 18 St NE",
+      "city": "Weyburn",
+      "province": "SK",
+      "postalCode": "S4H 2W4",
+      "website": "https://www.secpsd.ca/00",
+      "sourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "sourceDate": "2026-08-10",
+      "sourceKind": "Saskatchewan Ministry of Education directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.75914,
+      "lng": -103.971197
+    },
+    "directoryCity": "Weyburn"
   },
   {
     "id": "district-sk-207",
@@ -3111,15 +7954,49 @@ export const DISTRICT_DIRECTORY=[
       "SK"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.529015,
-    "lng": -108.26252,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Rosetown",
+    "lat": 51.55077640000002,
+    "lng": -107.99401920000003,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "SK-207",
     "hasBoundary": true,
     "sourceUrl": "https://gisappl.saskatchewan.ca/WebDocs/SaskInteractive/ED_SD_Public.html",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.529015,
+      "lng": -108.26252,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Sun West",
+      "address": "501 1st Street West",
+      "city": "Rosetown",
+      "province": "SK",
+      "postalCode": "S0L 2V0",
+      "website": "https://www.sunwestsd.ca",
+      "sourceUrl": "https://www.sunwestsd.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "PO Box 700",
+      "directorySourceUrl": "https://publications.saskatchewan.ca/api/v1/products/48334/formats/118525/download",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 51.55077640000002,
+      "lng": -107.99401920000003,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=501+1st+Street+West%2C+Rosetown%2C+SK&keys=locate&lang=en",
+      "coordinateMatch": "1 Street West, Rosetown, Saskatchewan"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.55077640000002,
+      "lng": -107.99401920000003
+    },
+    "directoryCity": "Rosetown"
   },
   {
     "id": "district-mb-beautiful-plains",
@@ -3131,15 +8008,49 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.107735,
-    "lng": -99.419703,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Neepawa",
+    "lat": 50.234750284782585,
+    "lng": -99.46613351086955,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-beautiful-plains",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.107735,
+      "lng": -99.419703,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Beautiful Plains",
+      "address": "213 Mountain Avenue",
+      "city": "Neepawa",
+      "province": "MB",
+      "postalCode": "R0J 1H0",
+      "website": "https://www.beautifulplainssd.ca/",
+      "sourceUrl": "https://www.beautifulplainssd.ca/division-office-staff.html",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 700",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 50.234750284782585,
+      "lng": -99.46613351086955,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=213+Mountain+Avenue%2C+Neepawa%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "213 Mountain Avenue, Neepawa, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.234750284782585,
+      "lng": -99.46613351086955
+    },
+    "directoryCity": "Neepawa"
   },
   {
     "id": "district-mb-border-land",
@@ -3151,15 +8062,42 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Altona",
     "lat": 49.17402,
     "lng": -96.569182,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "MB-border-land",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.17402,
+      "lng": -96.569182,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Border Land",
+      "address": "120 - 9th Street NW",
+      "city": "Altona",
+      "province": "MB",
+      "postalCode": "R0G 0B1",
+      "website": "http://www.blsd.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.17402,
+      "lng": -96.569182
+    },
+    "directoryCity": "Altona"
   },
   {
     "id": "district-mb-evergreen",
@@ -3171,15 +8109,49 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.81302,
-    "lng": -97.209215,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Gimli",
+    "lat": 50.6321704,
+    "lng": -96.9995631,
+    "locationBasis": "Office map position linked by the district website",
     "boundaryIds": "MB-evergreen",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.81302,
+      "lng": -97.209215,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Evergreen",
+      "address": "140 Centre Avenue West",
+      "city": "Gimli",
+      "province": "MB",
+      "postalCode": "R0C 1B0",
+      "website": "http://www.esd.ca",
+      "sourceUrl": "https://www.esd.ca/board-meetings",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1200",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "district-office-map",
+      "coordinateLabel": "Office map position linked by the district website",
+      "lat": 50.6321704,
+      "lng": -96.9995631,
+      "coordinateSourceUrl": "https://www.esd.ca/board-meetings",
+      "coordinateMatch": "Evergreen School Division official View Map link"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.6321704,
+      "lng": -96.9995631
+    },
+    "directoryCity": "Gimli"
   },
   {
     "id": "district-mb-flin-flon",
@@ -3191,15 +8163,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.765875,
-    "lng": -101.850369,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Flin Flon",
+    "lat": 54.764664562500016,
+    "lng": -101.8711564,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-flin-flon",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.765875,
+      "lng": -101.850369,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Flin Flon",
+      "address": "9 Terrace Ave.",
+      "city": "Flin Flon",
+      "province": "MB",
+      "postalCode": "R8A 1S2",
+      "website": "http://www.ffsd.mb.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 54.764664562500016,
+      "lng": -101.8711564,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=9+Terrace+Ave.%2C+Flin+Flon%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "9 Terrace Avenue, Flin Flon (Part), Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 54.764664562500016,
+      "lng": -101.8711564
+    },
+    "directoryCity": "Flin Flon"
   },
   {
     "id": "district-mb-fort-la-bosse",
@@ -3211,15 +8214,49 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.853345,
-    "lng": -100.94021,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Virden",
+    "lat": 49.8456506,
+    "lng": -100.9322846,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "MB-fort-la-bosse",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.853345,
+      "lng": -100.94021,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Fort la Bosse",
+      "address": "523 9th Avenue South",
+      "city": "Virden",
+      "province": "MB",
+      "postalCode": "R0M 2C0",
+      "website": "http://www.flbsd.mb.ca/",
+      "sourceUrl": "https://sites.google.com/gdrive.flbsd.mb.ca/fortlabosseschooldivision/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1420",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 49.8456506,
+      "lng": -100.9322846,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=523+9th+Avenue+South%2C+Virden%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "9 Avenue South, Virden, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.8456506,
+      "lng": -100.9322846
+    },
+    "directoryCity": "Virden"
   },
   {
     "id": "district-mb-frontier",
@@ -3231,15 +8268,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 54.48302,
-    "lng": -97.236657,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Winnipeg",
+    "lat": 49.841138899999976,
+    "lng": -97.1792585,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-frontier",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 54.48302,
+      "lng": -97.236657,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Frontier",
+      "address": "1000 Waverley Street",
+      "city": "Winnipeg",
+      "province": "MB",
+      "postalCode": "R3T 0P3",
+      "website": "http://www.fsdnet.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.841138899999976,
+      "lng": -97.1792585,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1000+Waverley+Street%2C+Winnipeg%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "1000 Waverley Street, Winnipeg, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.841138899999976,
+      "lng": -97.1792585
+    },
+    "directoryCity": "Winnipeg"
   },
   {
     "id": "district-mb-garden-valley",
@@ -3251,15 +8319,43 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Winkler",
     "lat": 49.16149,
     "lng": -97.891831,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "MB-garden-valley",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.16149,
+      "lng": -97.891831,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Garden Valley",
+      "address": "750 Triple E Blvd.",
+      "city": "Winkler",
+      "province": "MB",
+      "postalCode": "R6W 4B3",
+      "website": "http://www.gvsd.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1330, 750 Triple E Blvd.",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.16149,
+      "lng": -97.891831
+    },
+    "directoryCity": "Winkler"
   },
   {
     "id": "district-mb-hanover",
@@ -3271,15 +8367,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.478515,
-    "lng": -96.736588,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Steinbach",
+    "lat": 49.5137483,
+    "lng": -96.6902973,
+    "locationBasis": "Office address matched to an OpenStreetMap building / office point",
     "boundaryIds": "MB-hanover",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.478515,
+      "lng": -96.736588,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Hanover",
+      "address": "5 Chrysler Gate",
+      "city": "Steinbach",
+      "province": "MB",
+      "postalCode": "R5G 0E2",
+      "website": "http://www.hsd.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "address-point",
+      "coordinateLabel": "Office address matched to an OpenStreetMap building / office point",
+      "lat": 49.5137483,
+      "lng": -96.6902973,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=5+Chrysler+Gate%2C+Steinbach%2C+MB&keys=nominatim&lang=en",
+      "coordinateMatch": "Hanover School Division Administration Offices, 5, Chrysler Gate"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.5137483,
+      "lng": -96.6902973
+    },
+    "directoryCity": "Steinbach"
   },
   {
     "id": "district-mb-interlake",
@@ -3291,15 +8418,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.24824,
-    "lng": -97.52947,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Stonewall",
+    "lat": 50.1373879,
+    "lng": -97.3182357,
+    "locationBasis": "Named office point in OpenStreetMap; district and street checked against the official address",
     "boundaryIds": "MB-interlake",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.24824,
+      "lng": -97.52947,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Interlake",
+      "address": "192 – 2nd Ave. N.",
+      "city": "Stonewall",
+      "province": "MB",
+      "postalCode": "R0C 2Z0",
+      "website": "http://www.isd21.mb.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "named-office-point",
+      "coordinateLabel": "Named office point in OpenStreetMap; district and street checked against the official address",
+      "lat": 50.1373879,
+      "lng": -97.3182357,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=Interlake+School+Division%2C+Stonewall%2C+Manitoba&keys=nominatim&lang=en",
+      "coordinateMatch": "Interlake School Division, 2nd Avenue North, Stonewall"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.1373879,
+      "lng": -97.3182357
+    },
+    "directoryCity": "Stonewall"
   },
   {
     "id": "district-mb-kelsey",
@@ -3311,15 +8469,49 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 53.73672,
-    "lng": -101.431159,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "The Pas",
+    "lat": 53.823273196666676,
+    "lng": -101.25066003999999,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-kelsey",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 53.73672,
+      "lng": -101.431159,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Kelsey",
+      "address": "322 Edwards Avenue",
+      "city": "The Pas",
+      "province": "MB",
+      "postalCode": "R9A 1R4",
+      "website": "https://kelseyschooldivision.ca/",
+      "sourceUrl": "https://web.gov.mb.ca/school/school?action=singledivision&name=0171",
+      "sourceDate": "",
+      "sourceKind": "Official government office directory/report",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 4700",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 53.823273196666676,
+      "lng": -101.25066003999999,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=322+Edwards+Avenue%2C+The+Pas%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "322 Edwards Avenue, The Pas, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 53.823273196666676,
+      "lng": -101.25066003999999
+    },
+    "directoryCity": "The Pas"
   },
   {
     "id": "district-mb-lakeshore",
@@ -3331,15 +8523,49 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 51.01257,
-    "lng": -98.121189,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Eriksdale",
+    "lat": 50.863334099999975,
+    "lng": -98.10106710000002,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "MB-lakeshore",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.01257,
+      "lng": -98.121189,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Lakeshore",
+      "address": "23 Second Avenue",
+      "city": "Eriksdale",
+      "province": "MB",
+      "postalCode": "R0C 0W0",
+      "website": "http://www.lakeshoresd.mb.ca/",
+      "sourceUrl": "https://www.lakeshoresd.mb.ca/contact-us-12",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 100",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 50.863334099999975,
+      "lng": -98.10106710000002,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=23+Second+Avenue%2C+Eriksdale%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "2 Avenue, Eriksdale, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.863334099999975,
+      "lng": -98.10106710000002
+    },
+    "directoryCity": "Eriksdale"
   },
   {
     "id": "district-mb-lord-selkirk",
@@ -3351,15 +8577,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.37902,
-    "lng": -96.963423,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Selkirk",
+    "lat": 50.13874042066243,
+    "lng": -96.89150602500355,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-lord-selkirk",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.37902,
+      "lng": -96.963423,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Lord Selkirk",
+      "address": "205 Mercy St.",
+      "city": "Selkirk",
+      "province": "MB",
+      "postalCode": "R1A 2C8",
+      "website": "http://www.lssd.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 50.13874042066243,
+      "lng": -96.89150602500355,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=205+Mercy+St.%2C+Selkirk%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "205 Mercy Street, Selkirk, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.13874042066243,
+      "lng": -96.89150602500355
+    },
+    "directoryCity": "Selkirk"
   },
   {
     "id": "district-mb-mountain-view",
@@ -3371,15 +8628,45 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Dauphin",
     "lat": 51.44518,
     "lng": -100.282676,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "MB-mountain-view",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 51.44518,
+      "lng": -100.282676,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Mountain View",
+      "address": "SE 18-25-19W, Highway 5 & 10 West",
+      "city": "Dauphin",
+      "province": "MB",
+      "postalCode": "R7N 3B3",
+      "website": "http://www.mvsd.ca/",
+      "sourceUrl": "https://www.mvsd.ca/apps/contact/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 715",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 51.44518,
+      "lng": -100.282676
+    },
+    "directoryCity": "Dauphin"
   },
   {
     "id": "district-mb-mystery-lake",
@@ -3391,15 +8678,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 55.768585,
-    "lng": -97.830023,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Thompson",
+    "lat": 55.745875463988554,
+    "lng": -97.87321508536976,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-mystery-lake",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 55.768585,
+      "lng": -97.830023,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Mystery Lake",
+      "address": "408 Thompson Dr. N.",
+      "city": "Thompson",
+      "province": "MB",
+      "postalCode": "R8N 0C5",
+      "website": "http://www.mysterynet.mb.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 55.745875463988554,
+      "lng": -97.87321508536976,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=408+Thompson+Dr.+N.%2C+Thompson%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "408 Thompson Drive North, Thompson, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 55.745875463988554,
+      "lng": -97.87321508536976
+    },
+    "directoryCity": "Thompson"
   },
   {
     "id": "district-mb-park-west",
@@ -3411,15 +8729,43 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Birtle",
     "lat": 50.483715,
     "lng": -100.877093,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "MB-park-west",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.483715,
+      "lng": -100.877093,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Park West",
+      "address": "1161 St. Clare St. N",
+      "city": "Birtle",
+      "province": "MB",
+      "postalCode": "R0M 0C0",
+      "website": "http://www.pwsd.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 68, 1161 St. Clare St. N",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.483715,
+      "lng": -100.877093
+    },
+    "directoryCity": "Birtle"
   },
   {
     "id": "district-mb-pine-creek",
@@ -3431,15 +8777,49 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.129755,
-    "lng": -98.978955,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Gladstone",
+    "lat": 50.22171759999998,
+    "lng": -98.95253509999998,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "MB-pine-creek",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.129755,
+      "lng": -98.978955,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Pine Creek",
+      "address": "25 Brown Street",
+      "city": "Gladstone",
+      "province": "MB",
+      "postalCode": "R0J 0T0",
+      "website": "http://www.pinecreeksd.mb.ca/",
+      "sourceUrl": "https://www.pinecreeksd.mb.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 420",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 50.22171759999998,
+      "lng": -98.95253509999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=25+Brown+Street%2C+Gladstone%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "Brown Street, Gladstone, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.22171759999998,
+      "lng": -98.95253509999998
+    },
+    "directoryCity": "Gladstone"
   },
   {
     "id": "district-mb-portage-la-prairie",
@@ -3451,15 +8831,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.997105,
-    "lng": -98.228081,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Portage La Prairie",
+    "lat": 49.98168682894735,
+    "lng": -98.29372254473685,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-portage-la-prairie",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.997105,
+      "lng": -98.228081,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Portage La Prairie",
+      "address": "535-3rd St. NW",
+      "city": "Portage La Prairie",
+      "province": "MB",
+      "postalCode": "R1N 2C4",
+      "website": "http://www.plpsd.mb.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.98168682894735,
+      "lng": -98.29372254473685,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=535-3rd+St.+NW%2C+Portage+La+Prairie%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "535 3rd Street Northwest, Portage La Prairie, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.98168682894735,
+      "lng": -98.29372254473685
+    },
+    "directoryCity": "Portage La Prairie"
   },
   {
     "id": "district-mb-prairie-rose",
@@ -3471,15 +8882,47 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.6616,
-    "lng": -97.920136,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Carman",
+    "lat": 49.50389999999999,
+    "lng": -98.00163029999999,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "MB-prairie-rose",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.6616,
+      "lng": -97.920136,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Prairie Rose",
+      "address": "45 Main St. S.",
+      "city": "Carman",
+      "province": "MB",
+      "postalCode": "R0G 0J0",
+      "website": "http://www.prsdmb.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1510, 45 Main St. S.",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 49.50389999999999,
+      "lng": -98.00163029999999,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=45+Main+St.+S.%2C+Carman%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "Main Street South, Carman, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.50389999999999,
+      "lng": -98.00163029999999
+    },
+    "directoryCity": "Carman"
   },
   {
     "id": "district-mb-prairie-spirit",
@@ -3491,15 +8934,47 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.41051,
-    "lng": -99.048484,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Swan Lake",
+    "lat": 49.4058199,
+    "lng": -98.7838863,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "MB-prairie-spirit",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.41051,
+      "lng": -99.048484,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Prairie Spirit",
+      "address": "15 Lorne Avenue",
+      "city": "Swan Lake",
+      "province": "MB",
+      "postalCode": "R0G 2S0",
+      "website": "http://www.prairiespirit.mb.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "P.O. Box 130, 15 Lorne Avenue",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 49.4058199,
+      "lng": -98.7838863,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=15+Lorne+Avenue%2C+Swan+Lake%2C+MB&keys=nominatim&lang=en",
+      "coordinateMatch": "Lorne Avenue, Swan Lake, Municipality of Lorne"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.4058199,
+      "lng": -98.7838863
+    },
+    "directoryCity": "Swan Lake"
   },
   {
     "id": "district-mb-red-river-valley",
@@ -3511,15 +8986,45 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Morris",
     "lat": 49.53577,
     "lng": -97.387728,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "MB-red-river-valley",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.53577,
+      "lng": -97.387728,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Red River Valley",
+      "address": "233 Main Street North",
+      "city": "Morris",
+      "province": "MB",
+      "postalCode": "R0G 1K0",
+      "website": "http://www.rrvsd.ca/",
+      "sourceUrl": "https://rrvsd.ss18.sharpschool.com/schools/our_school_contact_information",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 400",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.53577,
+      "lng": -97.387728
+    },
+    "directoryCity": "Morris"
   },
   {
     "id": "district-mb-rolling-river",
@@ -3531,15 +9036,45 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Minnedosa",
     "lat": 50.26242,
     "lng": -99.9079,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "MB-rolling-river",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.26242,
+      "lng": -99.9079,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Rolling River",
+      "address": "36 Armitage Avenue",
+      "city": "Minnedosa",
+      "province": "MB",
+      "postalCode": "R0J 1E0",
+      "website": "http://www.rrsd.mb.ca/",
+      "sourceUrl": "https://www.rrsd.mb.ca/governance/board-of-trustees",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1170",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.26242,
+      "lng": -99.9079
+    },
+    "directoryCity": "Minnedosa"
   },
   {
     "id": "district-mb-seine-river",
@@ -3551,15 +9086,42 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Lorette",
     "lat": 49.528515,
     "lng": -96.454737,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "MB-seine-river",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.528515,
+      "lng": -96.454737,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Seine River",
+      "address": "475-A Senez St.",
+      "city": "Lorette",
+      "province": "MB",
+      "postalCode": "R5K 1E3",
+      "website": "https://www.srsd.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.528515,
+      "lng": -96.454737
+    },
+    "directoryCity": "Lorette"
   },
   {
     "id": "district-mb-seven-oaks",
@@ -3571,15 +9133,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.995965,
-    "lng": -97.106285,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Winnipeg",
+    "lat": 49.937139099999996,
+    "lng": -97.12709465,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-seven-oaks",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.995965,
+      "lng": -97.106285,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Seven Oaks",
+      "address": "830 Powers St.",
+      "city": "Winnipeg",
+      "province": "MB",
+      "postalCode": "R2V 4E7",
+      "website": "http://www.7oaks.org/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.937139099999996,
+      "lng": -97.12709465,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=830+Powers+St.%2C+Winnipeg%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "830 Powers Street, Winnipeg, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.937139099999996,
+      "lng": -97.12709465
+    },
+    "directoryCity": "Winnipeg"
   },
   {
     "id": "district-mb-southwest-horizon",
@@ -3591,15 +9184,50 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.38469,
-    "lng": -100.590608,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Souris",
+    "lat": 49.622619328571425,
+    "lng": -100.2552932,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-southwest-horizon",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.38469,
+      "lng": -100.590608,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Southwest Horizon",
+      "address": "67 Willow Avenue East",
+      "city": "Souris",
+      "province": "MB",
+      "postalCode": "R0K 2C0",
+      "website": "http://www.shmb.ca",
+      "sourceUrl": "https://www.shmb.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 820",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "note": "Primary pin is the Souris office. The division also lists a Melita office at 165 North Street.",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.622619328571425,
+      "lng": -100.2552932,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=67+Willow+Avenue+East%2C+Souris%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "67 Willow Avenue East, Souris, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.622619328571425,
+      "lng": -100.2552932
+    },
+    "directoryCity": "Souris"
   },
   {
     "id": "district-mb-st-james-assiniboia",
@@ -3611,15 +9239,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.86807,
-    "lng": -97.38894,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Winnipeg",
+    "lat": 49.875599350000016,
+    "lng": -97.26393519999999,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-st-james-assiniboia",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.86807,
+      "lng": -97.38894,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "St.James-Assiniboia",
+      "address": "2574 Portage Ave.",
+      "city": "Winnipeg",
+      "province": "MB",
+      "postalCode": "R3J 0H8",
+      "website": "https://www.sjasd.ca",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.875599350000016,
+      "lng": -97.26393519999999,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=2574+Portage+Ave.%2C+Winnipeg%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "2574 Portage Avenue, Winnipeg, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.875599350000016,
+      "lng": -97.26393519999999
+    },
+    "directoryCity": "Winnipeg"
   },
   {
     "id": "district-mb-sunrise",
@@ -3631,15 +9290,45 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
+    "city": "Beausejour",
     "lat": 50.09196,
     "lng": -96.331328,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "locationBasis": "Office address listed; map pin remains an approximate geographic reference",
     "boundaryIds": "MB-sunrise",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.09196,
+      "lng": -96.331328,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Sunrise",
+      "address": "344 2nd Street North",
+      "city": "Beausejour",
+      "province": "MB",
+      "postalCode": "R0E 0C0",
+      "website": "http://www.sunrisesd.ca/",
+      "sourceUrl": "https://www.sunrisesd.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 1206",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "unresolved",
+      "coordinateLabel": "Office address listed; map pin remains an approximate geographic reference"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.09196,
+      "lng": -96.331328
+    },
+    "directoryCity": "Beausejour"
   },
   {
     "id": "district-mb-swan-valley",
@@ -3651,15 +9340,47 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 52.187205,
-    "lng": -101.180232,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Swan River",
+    "lat": 52.11214745000001,
+    "lng": -101.25696350000001,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-swan-valley",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 52.187205,
+      "lng": -101.180232,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Swan Valley",
+      "address": "1481 - 3rd St. N",
+      "city": "Swan River",
+      "province": "MB",
+      "postalCode": "R0L 1Z0",
+      "website": "http://www.svsd.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 995, 1481 - 3rd St. N",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 52.11214745000001,
+      "lng": -101.25696350000001,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=1481+3rd+St.+N%2C+Swan+River%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "1481 3 Street North, Swan River, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 52.11214745000001,
+      "lng": -101.25696350000001
+    },
+    "directoryCity": "Swan River"
   },
   {
     "id": "district-mb-turtle-mountain",
@@ -3671,15 +9392,49 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.259035,
-    "lng": -99.82241,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Killarney",
+    "lat": 49.1834458,
+    "lng": -99.6661354,
+    "locationBasis": "Named office point in OpenStreetMap; district and street checked against the official address",
     "boundaryIds": "MB-turtle-mountain",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.259035,
+      "lng": -99.82241,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Turtle Mountain",
+      "address": "435 Williams Avenue",
+      "city": "Killarney",
+      "province": "MB",
+      "postalCode": "R0K 1G0",
+      "website": "http://www.tmsd.mb.ca/",
+      "sourceUrl": "https://www.tmsd.mb.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 280",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "named-office-point",
+      "coordinateLabel": "Named office point in OpenStreetMap; district and street checked against the official address",
+      "lat": 49.1834458,
+      "lng": -99.6661354,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=Turtle+Mountain+School+Division%2C+Killarney%2C+Manitoba&keys=nominatim&lang=en",
+      "coordinateMatch": "Turtle Mountain School Division, Williams Avenue, West of Broadway"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.1834458,
+      "lng": -99.6661354
+    },
+    "directoryCity": "Killarney"
   },
   {
     "id": "district-mb-turtle-river",
@@ -3691,15 +9446,49 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.93421,
-    "lng": -99.222803,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Mccreary",
+    "lat": 50.77375030000002,
+    "lng": -99.492793,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "MB-turtle-river",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.93421,
+      "lng": -99.222803,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Turtle River",
+      "address": "808 Burrows Road",
+      "city": "Mccreary",
+      "province": "MB",
+      "postalCode": "R0J 1B0",
+      "website": "http://www.trsd.ca/",
+      "sourceUrl": "https://www.trsd.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 309",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 50.77375030000002,
+      "lng": -99.492793,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=808+Burrows+Road%2C+Mccreary%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "Burrows Road, Mccreary, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.77375030000002,
+      "lng": -99.492793
+    },
+    "directoryCity": "Mccreary"
   },
   {
     "id": "district-mb-western",
@@ -3711,15 +9500,46 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 49.166595,
-    "lng": -98.166985,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Morden",
+    "lat": 49.19229625,
+    "lng": -98.09440124999998,
+    "locationBasis": "Office address geocoded to an interpolated street position",
     "boundaryIds": "MB-western",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 49.166595,
+      "lng": -98.166985,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Western",
+      "address": "Unit 4–75 Thornhill St.",
+      "city": "Morden",
+      "province": "MB",
+      "postalCode": "R6M 1P2",
+      "website": "http://www.westernsd.mb.ca/",
+      "sourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "sourceDate": "2026-11-25",
+      "sourceKind": "Manitoba Education school-board directory",
+      "checked": "2026-11-28",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-interpolated",
+      "coordinateLabel": "Office address geocoded to an interpolated street position",
+      "lat": 49.19229625,
+      "lng": -98.09440124999998,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=%E2%80%9375+Thornhill+St.%2C+Morden%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "75 Thornhill Street, Morden, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 49.19229625,
+      "lng": -98.09440124999998
+    },
+    "directoryCity": "Morden"
   },
   {
     "id": "district-mb-whiteshell",
@@ -3731,14 +9551,48 @@ export const DISTRICT_DIRECTORY=[
       "MB"
     ],
     "type": "Public",
-    "city": "Office location to confirm",
-    "lat": 50.1791,
-    "lng": -95.970844,
-    "locationBasis": "Inside-boundary geographic reference; office unconfirmed",
+    "city": "Pinawa",
+    "lat": 50.150350600000024,
+    "lng": -95.8799502,
+    "locationBasis": "Office street located; building position unconfirmed",
     "boundaryIds": "MB-whiteshell",
     "hasBoundary": true,
     "sourceUrl": "https://open.canada.ca/data/en/dataset/77194d03-9315-70f9-d71f-4052c857ce82",
     "checked": "2026-11-26",
-    "sourceNote": "Public government boundary/directory reference. Pin is an inside-boundary geographic reference, not the district office. Confirm office location before travel. Technology, licensing and priorities need discovery."
+    "sourceNote": "Public government boundary reference. Central-office address has its own source and location-quality label. Technology, licensing and priorities need discovery.",
+    "referenceLocation": {
+      "lat": 50.1791,
+      "lng": -95.970844,
+      "city": "Office location to confirm"
+    },
+    "office": {
+      "name": "Whiteshell",
+      "address": "20 Vanier Avenue",
+      "city": "Pinawa",
+      "province": "MB",
+      "postalCode": "R0E 1L0",
+      "website": "http://sdwhiteshell.mb.ca/",
+      "sourceUrl": "https://www.sdwhiteshell.mb.ca/",
+      "sourceDate": "",
+      "sourceKind": "Official district contact page",
+      "checked": "2026-11-28",
+      "mailingAddress": "Box 130",
+      "directorySourceUrl": "https://www.edu.gov.mb.ca/k12/schools/sb_contacts.html",
+      "addressType": "PHYSICAL",
+      "addressStatus": "listed-current",
+      "coordinateStatus": "street-reference",
+      "coordinateLabel": "Office street located; building position unconfirmed",
+      "lat": 50.150350600000024,
+      "lng": -95.8799502,
+      "coordinateSourceUrl": "https://geolocator.api.geo.ca/?q=20+Vanier+Avenue%2C+Pinawa%2C+MB&keys=locate&lang=en",
+      "coordinateMatch": "Vanier Avenue, Pinawa, Manitoba"
+    },
+    "officeOrigin": "directory",
+    "locationOrigin": "directory",
+    "directoryLocation": {
+      "lat": 50.150350600000024,
+      "lng": -95.8799502
+    },
+    "directoryCity": "Pinawa"
   }
 ];

@@ -1,8 +1,8 @@
-import {today,addDays} from './model.js?v=2';
-import {DISTRICT_DIRECTORY,DIRECTORY_VERSION,DIRECTORY_COVERAGE} from './directory-data.js?v=1';
+import {today,addDays} from './model.js?v=3';
+import {DISTRICT_DIRECTORY,DIRECTORY_VERSION,DIRECTORY_COVERAGE} from './directory-data.js?v=2';
 export {DIRECTORY_VERSION,DIRECTORY_COVERAGE};
 export const SOURCES={BC:'https://studentsuccess.gov.bc.ca/all/school-districts',AB:'https://www.alberta.ca/alberta-school-division-maps',SK:'https://www.saskatchewan.ca/residents/education-and-learning/prek-12-education-early-learning-and-schools/k-12-school-divisions-in-saskatchewan',MB:'https://www.edu.gov.mb.ca/k12/schools/schooldivmap.html'};
-export function directoryAccounts(){return DISTRICT_DIRECTORY.map(r=>({cadence:60,assigned:false,demoAssigned:false,google:'To confirm',microsoft:'To confirm',tools:'To confirm',students:'',staff:'',devices:'',renewal:'',goal:'',notes:'',stakeholders:[],evidence:'Directory reference',...r,provinces:[...r.provinces]}));}
+export function directoryAccounts(){return DISTRICT_DIRECTORY.map(r=>({cadence:60,assigned:false,demoAssigned:false,google:'To confirm',microsoft:'To confirm',tools:'To confirm',students:'',staff:'',devices:'',renewal:'',goal:'',notes:'',stakeholders:[],evidence:'Directory reference',...structuredClone(r),provinces:[...r.provinces]}));}
 export function initial(now=today()){
  const accounts=directoryAccounts();
  for(const a of accounts)if(['greater-victoria','prairie-spirit','pembina-trails','edmonton-public','calgary-board'].includes(a.id)){a.assigned=true;a.demoAssigned=true;}

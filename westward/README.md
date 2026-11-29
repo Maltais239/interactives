@@ -5,11 +5,11 @@ A first working version of Darren’s Western Canada K–12 territory workspace.
 ## What works
 
 - Interactive map with province and relationship filters, government school-board boundary overlays, district selection, proposed routes and home base.
-- A directory of **185 unique public, separate/Catholic and francophone district accounts** across BC, Alberta, Saskatchewan and Manitoba. Province filters include 60 in BC, 63 in Alberta, 27 in Saskatchewan and 37 in Manitoba; the two Lloydminster boards appear in both AB and SK but have one account each. This is a reviewed geographic reference set, **not an assigned book or a complete list of all K–12 institutions**. Pins use approximate city centres or points inside district boundaries, not verified offices.
+- A directory of **185 unique public, separate/Catholic and francophone district accounts** across BC, Alberta, Saskatchewan and Manitoba. Province filters include 60 in BC, 63 in Alberta, 27 in Saskatchewan and 37 in Manitoba; the two Lloydminster boards appear in both AB and SK but have one account each. This is a reviewed geographic reference set, **not an assigned book or a complete list of all K–12 institutions**. Every account has a sourced central-office address. Pins have explicit precision labels; unmatched locations retain approximate geographic references.
 - District briefs: technology footprint, priorities, evidence/source date, renewal timing, contact cadence, assigned-book flag and stakeholders.
 - Contact history with separate last-contact and last-visit dates. A contact can create a follow-up and complete its linked task in one save.
 - Next steps with date, contact channel, priority, owner, completion/reopening and editing.
-- Itineraries with ordered stops, approximate straight-line distance, Google Maps driving directions and tentative all-day ICS export.
+- Itineraries with ordered stops, approximate straight-line distance, Google Maps driving directions to sourced office addresses and tentative all-day ICS export.
 - Opportunities with customer outcome, baseline, progress evidence and review date.
 - Editable resource collection, full JSON backup/restore and a safe demo-to-personal-workspace transition.
 
@@ -43,6 +43,25 @@ The map observes container resizing without replacing stored records or resettin
 
 ## Public research references
 
+### Central-office addresses
+
+`data/offices.json` contains a sourced street/rural central-office address for every district account. `data/offices.csv` is a reviewable export of the same directory. Each brief shows the office address, an official source link, the check date and a separate map-position precision label.
+
+Sources checked November 28, 2026:
+
+- BC: the current Ministry of Education public school-contact system (`bcschoolcontacts.gov.bc.ca`), using district identity numbers and current EDX address records. The older downloadable CSV labelled “current” contains 2018–19 addresses and was not used for current address selection.
+- Alberta: the Alberta Education authority workbook, extracted November 17, 2026. Board codes match the geographic identities. PO-box-only entries were supplemented with official district contact pages.
+- Saskatchewan: the Ministry of Education division directory updated August 10, 2026, supplemented by official district contact pages and reports where only a PO box was supplied.
+- Manitoba: the provincial school-board contact directory updated November 25, 2026, supplemented by official district pages for physical street addresses.
+
+“Listed-current” means an address appears in a current public district/government listing; it does not mean a telephone confirmation. Île-à-la-Crosse is explicitly marked `historical-confirmation-needed`: its street address was found in an older annual report, while the current website confirms mailing details only. Some divisions maintain more than one office; the directory identifies the selected central office and records known alternatives in its notes.
+
+Coordinates are checked separately from addresses. Matches from the BC government geocoder and NRCan's Geolocator service are labelled as address points, interpolated street positions, block positions or named office points. A small number of unchanged BC addresses use the older government's office-coordinate reference and retain that date in their label. Unmatched or ambiguous coordinate results are rejected; their pins retain the earlier approximate geographic reference. No town, postal-code or wrong-street match is presented as a confirmed office point.
+
+On upgrade, the app moves only unchanged original reference pins or unedited directory-managed locations. Custom coordinates, custom office addresses, notes and linked activity are preserved. Directions use the sourced office address; a user-entered coordinate takes precedence when explicitly edited. Straight-line itinerary distances remain estimates, especially when a stop's map position is unresolved.
+
+Update `data/offices.json` only after checking its address source and coordinate precision, run `scripts/build-directory.py`, and run the tests before publishing. The generated directory preserves the old reference locations so existing browser workspaces can migrate safely.
+
 - [BC district directory](https://studentsuccess.gov.bc.ca/all/school-districts)
 - [Alberta school division maps](https://www.alberta.ca/alberta-school-division-maps)
 - [Saskatchewan school divisions](https://www.saskatchewan.ca/residents/education-and-learning/prek-12-education-early-learning-and-schools/k-12-school-divisions-in-saskatchewan)
@@ -61,6 +80,6 @@ Third-party code: Leaflet 1.9.4 (BSD-2-Clause) and Lucide (ISC); see `vendor/` f
 
 Government polygons are bundled separately in `data/boundaries/`, with provenance and coverage notes in its README and manifest. The Layers control toggles public, separate/Catholic and francophone areas, and district reference pins. The basemap uses standard OpenStreetMap tiles rather than the previous CARTO endpoint, which returned API-key placeholder images.
 
-All 185 source boundary records link to 183 distinct district accounts. SD93 in BC and DSFM in Manitoba remain pin-only because the selected layers supply no matching polygon, bringing the unique directory total to 185. Public, separate/Catholic and francophone boundaries and reference pins start enabled; overlapping layers can be toggled individually. Clicking a polygon opens its district brief. If its account was removed, it can prefill a replacement public reference record for review.
+All 185 source boundary records link to 183 distinct district accounts. SD93 in BC and DSFM in Manitoba remain pin-only because the selected layers supply no matching polygon, bringing the unique directory total to 185. Their office addresses are included. Public, separate/Catholic and francophone boundaries and pins start enabled; overlapping layers can be toggled individually. Clicking a polygon opens its district brief. If its account was removed, it can prefill a replacement public reference record for review.
 
-`directory-data.js` is generated public reference data; `data/directory-coverage.json` records its counts and exceptions. `data/directory-overrides.json` retains the original 27 public IDs and approximate pins. After reviewing updated boundaries and crosswalks, run `python3 scripts/build-directory.py` with Shapely installed, then run the tests. New pins use an interior point of the largest source polygon component and are explicitly labelled as office-unconfirmed references. Confirm and update office coordinates before planning travel.
+`directory-data.js` is generated public reference data; `data/directory-coverage.json` records its counts and exceptions. `data/directory-overrides.json` retains the original 27 public IDs and approximate pins. After reviewing updated boundaries and crosswalks, run `python3 scripts/build-directory.py` with Shapely installed, then run the tests. Office data overrides geographic fallback pins only when its coordinate match has been reviewed. A fallback uses an interior point of the largest source polygon component or an original city-centre reference and stays explicitly labelled as approximate. Confirm entrance/parking details before travel.

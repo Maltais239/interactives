@@ -4,6 +4,9 @@ export const CHANNELS=['Call','Online meeting','Visit','Email'];
 export function accountProvinces(account){return account?[...new Set([account.province,...(Array.isArray(account.provinces)?account.provinces:[])])].filter(p=>PROVINCES[p]):[];}
 export function inProvince(account,province){return !!account&&(province==='all'||accountProvinces(account).includes(province));}
 export function provinceLabel(account){return accountProvinces(account).join(' / ');}
+export function officeAddress(account){const o=account?.office;return o?.address?[o.address,o.city,o.province,o.postalCode].filter(Boolean).join(', '):'';}
+export function officeMapURL(account){const address=officeAddress(account);return address?'https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:(account.office?.name||account.name)+', '+address+', Canada'}):'';}
+function samePoint(a,b){return !!a&&!!b&&Number.isFinite(a.lat)&&Number.isFinite(a.lng)&&Math.abs(a.lat-b.lat)<1e-7&&Math.abs(a.lng-b.lng)<1e-7;}
 export function mergeDirectory(workspace,catalogue,version){
  const state=structuredClone(workspace),excluded=new Set(Array.isArray(state.directoryExclusions)?state.directoryExclusions:[]);
  let added=0,linked=0,changed=false;
@@ -19,6 +22,23 @@ export function mergeDirectory(workspace,catalogue,version){
    for(const key of ['catalogueId','boundaryIds','officialName','hasBoundary'])if((account[key]===undefined||account[key]===null||account[key]==='')&&entry[key]!==undefined&&!Object.is(account[key],entry[key])){account[key]=entry[key];enriched=true;}
    const provinces=[...new Set([...accountProvinces(account),...accountProvinces(entry)])];
    if(JSON.stringify(account.provinces)!==JSON.stringify(provinces)){account.provinces=provinces;enriched=true;}
+   if(entry.office){
+    // Enrich office references independently of private notes and technology evidence.
+    // An edited address or map point stays under the user's control.
+    if((!account.office&&account.officeOrigin!=='user')||account.officeOrigin==='directory'){
+     if(JSON.stringify(account.office)!==JSON.stringify(entry.office)){account.office=structuredClone(entry.office);enriched=true;}
+     if(account.officeOrigin!=='directory'){account.officeOrigin='directory';enriched=true;}
+    }
+    const managed=account.locationOrigin==='directory'&&samePoint(account,account.directoryLocation);
+    const untouched=!account.locationEdited&&samePoint(account,entry.referenceLocation);
+    if(account.officeOrigin==='directory'&&!account.locationEdited&&(managed||untouched)){
+     for(const key of ['lat','lng','locationBasis'])if(account[key]!==entry[key]){account[key]=entry[key];enriched=true;}
+     if(account.city===entry.referenceLocation?.city||account.city===account.directoryCity){if(account.city!==entry.city){account.city=entry.city;enriched=true;}}
+     if(account.directoryCity!==entry.city){account.directoryCity=entry.city;enriched=true;}
+     const point={lat:entry.lat,lng:entry.lng};
+     if(account.locationOrigin!=='directory'||!samePoint(account.directoryLocation,point)){account.locationOrigin='directory';account.directoryLocation=point;enriched=true;}
+    }
+   }
    if(enriched){linked++;changed=true;}
   }else{
    const record=structuredClone(entry);state.accounts.push(record);added++;changed=true;
@@ -38,7 +58,7 @@ export function km(a,b){const r=x=>x*Math.PI/180,dlat=r(b.lat-a.lat),dlon=r(b.ln
 export const HOME={lat:53.541,lng:-113.295};
 export function tripPoints(t,s){return [HOME,...t.accountIds.map(id=>s.accounts.find(a=>a.id===id)).filter(Boolean)];}
 export function routeKm(t,s){const p=tripPoints(t,s);return Math.round(p.slice(1).reduce((n,a,i)=>n+km(p[i],a),0));}
-export function routeURL(t,s){const p=tripPoints(t,s).slice(1);if(!p.length)return '';const q=new URLSearchParams({api:'1',origin:'Sherwood Park, Alberta',destination:`${p.at(-1).lat},${p.at(-1).lng}`,travelmode:'driving'});if(p.length>1)q.set('waypoints',p.slice(0,-1).map(a=>`${a.lat},${a.lng}`).join('|'));return 'https://www.google.com/maps/dir/?'+q;}
+export function routeURL(t,s){const p=tripPoints(t,s).slice(1);if(!p.length)return '';const destination=a=>!a.locationEdited&&officeAddress(a)?(a.office?.name||a.name)+', '+officeAddress(a)+', Canada':`${a.lat},${a.lng}`;const q=new URLSearchParams({api:'1',origin:'Sherwood Park, Alberta',destination:destination(p.at(-1)),travelmode:'driving'});if(p.length>1)q.set('waypoints',p.slice(0,-1).map(destination).join('|'));return 'https://www.google.com/maps/dir/?'+q;}
 export function safeURL(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
 export function clearDemo(s){const n=structuredClone(s);n.mode='live';for(const k of ['contacts','actions','trips','opportunities'])n[k]=n[k].filter(x=>!x.isDemo);n.accounts=n.accounts.map(a=>({...a,assigned:a.demoAssigned?false:a.assigned,demoAssigned:false}));return n;}
 export function validate(s){
@@ -49,6 +69,10 @@ export function validate(s){
  const ids=new Set(s.accounts.map(a=>a.id));
  if(s.directoryExclusions!==undefined&&(!Array.isArray(s.directoryExclusions)||!s.directoryExclusions.every(id=>str(id,100))))throw Error('Invalid directory exclusions.');
  if(!s.accounts.every(a=>(a.provinces===undefined||(Array.isArray(a.provinces)&&a.provinces.length>0&&a.provinces.every(p=>PROVINCES[p])))&&(a.catalogueId===undefined||str(a.catalogueId,100))&&(a.boundaryIds===undefined||str(a.boundaryIds,2000))))throw Error('Invalid directory identity or province details.');
+ if(!s.accounts.every(a=>{
+  const o=a.office;if(o===undefined)return true;
+  return !!o&&str(o.address,500)&&str(o.city,200)&&!!PROVINCES[o.province]&&str(o.postalCode??'',20)&&(!o.sourceUrl||!!safeURL(o.sourceUrl))&&(!o.website||!!safeURL(o.website))&&((o.lat===undefined&&o.lng===undefined)||(Number.isFinite(o.lat)&&Math.abs(o.lat)<=90&&Number.isFinite(o.lng)&&Math.abs(o.lng)<=180));
+ }))throw Error('Invalid central-office reference.');
  if(!s.accounts.every(a=>str(a.name,200)&&a.name.trim()&&PROVINCES[a.province]&&str(a.city,200)&&Number.isFinite(a.lat)&&Math.abs(a.lat)<=90&&Number.isFinite(a.lng)&&Math.abs(a.lng)<=180&&Number.isFinite(a.cadence)&&a.cadence>0&&Array.isArray(a.stakeholders)&&a.stakeholders.every(x=>str(x.id,100)&&str(x.name,200)&&str(x.role,300)&&(!x.email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.email)))))throw Error('Invalid district or stakeholder details.');
  if(!s.actions.every(a=>ids.has(a.accountId)&&str(a.title,500)&&a.title.trim()&&date(a.due)&&CHANNELS.includes(a.channel)&&typeof a.done==='boolean'))throw Error('Invalid next-step details.');
  if(!s.contacts.every(c=>ids.has(c.accountId)&&date(c.date)&&CHANNELS.includes(c.channel)&&str(c.notes??'')&&str(c.person??'',200)))throw Error('Invalid contact details.');
