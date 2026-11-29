@@ -1,6 +1,7 @@
 export const KEY='westward.workspace.v1';
 export const PROVINCES={BC:'British Columbia',AB:'Alberta',SK:'Saskatchewan',MB:'Manitoba'};
 export const CHANNELS=['Call','Online meeting','Visit','Email'];
+export const LEAD_STATUSES=['New','Following up','Qualified','On hold','Closed'];
 export function accountProvinces(account){return account?[...new Set([account.province,...(Array.isArray(account.provinces)?account.provinces:[])])].filter(p=>PROVINCES[p]):[];}
 export function inProvince(account,province){return !!account&&(province==='all'||accountProvinces(account).includes(province));}
 export function provinceLabel(account){return accountProvinces(account).join(' / ');}
@@ -60,12 +61,13 @@ export function tripPoints(t,s){return [HOME,...t.accountIds.map(id=>s.accounts.
 export function routeKm(t,s){const p=tripPoints(t,s);return Math.round(p.slice(1).reduce((n,a,i)=>n+km(p[i],a),0));}
 export function routeURL(t,s){const p=tripPoints(t,s).slice(1);if(!p.length)return '';const destination=a=>!a.locationEdited&&officeAddress(a)?(a.office?.name||a.name)+', '+officeAddress(a)+', Canada':`${a.lat},${a.lng}`;const q=new URLSearchParams({api:'1',origin:'Sherwood Park, Alberta',destination:destination(p.at(-1)),travelmode:'driving'});if(p.length>1)q.set('waypoints',p.slice(0,-1).map(destination).join('|'));return 'https://www.google.com/maps/dir/?'+q;}
 export function safeURL(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
-export function clearDemo(s){const n=structuredClone(s);n.mode='live';for(const k of ['contacts','actions','trips','opportunities'])n[k]=n[k].filter(x=>!x.isDemo);n.accounts=n.accounts.map(a=>({...a,assigned:a.demoAssigned?false:a.assigned,demoAssigned:false}));return n;}
+export function clearDemo(s){const n=structuredClone(s);n.mode='live';for(const k of ['contacts','actions','trips','opportunities','leads'])n[k]=(n[k]??[]).filter(x=>!x.isDemo);n.accounts=n.accounts.map(a=>({...a,assigned:a.demoAssigned?false:a.assigned,demoAssigned:false}));return n;}
 export function validate(s){
  if(!s||s.schema!==1)throw Error('Not a supported Westward backup.');
+ s={...s,leads:s.leads===undefined?[]:s.leads};
  const str=(v,max=20000)=>typeof v==='string'&&v.length<=max;
  const date=v=>str(v,10)&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v+'T12:00:00Z'))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
- for(const k of ['accounts','contacts','actions','trips','opportunities','resources']){if(!Array.isArray(s[k])||s[k].length>20000||!s[k].every(x=>x&&str(x.id,100)&&x.id)||new Set(s[k].map(x=>x.id)).size!==s[k].length)throw Error('Invalid or duplicate '+k+' records.');}
+ for(const k of ['accounts','contacts','actions','trips','opportunities','resources','leads']){if(!Array.isArray(s[k])||s[k].length>20000||!s[k].every(x=>x&&str(x.id,100)&&x.id)||new Set(s[k].map(x=>x.id)).size!==s[k].length)throw Error('Invalid or duplicate '+k+' records.');}
  const ids=new Set(s.accounts.map(a=>a.id));
  if(s.directoryExclusions!==undefined&&(!Array.isArray(s.directoryExclusions)||!s.directoryExclusions.every(id=>str(id,100))))throw Error('Invalid directory exclusions.');
  if(!s.accounts.every(a=>(a.provinces===undefined||(Array.isArray(a.provinces)&&a.provinces.length>0&&a.provinces.every(p=>PROVINCES[p])))&&(a.catalogueId===undefined||str(a.catalogueId,100))&&(a.boundaryIds===undefined||str(a.boundaryIds,2000))))throw Error('Invalid directory identity or province details.');
@@ -74,7 +76,10 @@ export function validate(s){
   return !!o&&str(o.address,500)&&str(o.city,200)&&!!PROVINCES[o.province]&&str(o.postalCode??'',20)&&(!o.sourceUrl||!!safeURL(o.sourceUrl))&&(!o.website||!!safeURL(o.website))&&((o.lat===undefined&&o.lng===undefined)||(Number.isFinite(o.lat)&&Math.abs(o.lat)<=90&&Number.isFinite(o.lng)&&Math.abs(o.lng)<=180));
  }))throw Error('Invalid central-office reference.');
  if(!s.accounts.every(a=>str(a.name,200)&&a.name.trim()&&PROVINCES[a.province]&&str(a.city,200)&&Number.isFinite(a.lat)&&Math.abs(a.lat)<=90&&Number.isFinite(a.lng)&&Math.abs(a.lng)<=180&&Number.isFinite(a.cadence)&&a.cadence>0&&Array.isArray(a.stakeholders)&&a.stakeholders.every(x=>str(x.id,100)&&str(x.name,200)&&str(x.role,300)&&(!x.email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.email)))))throw Error('Invalid district or stakeholder details.');
+ if(!s.accounts.every(a=>new Set(a.stakeholders.map(x=>x.id)).size===a.stakeholders.length&&a.stakeholders.every(x=>str(x.phone??'',100)&&str(x.notes??''))))throw Error('Invalid contact-person details.');
+ if(!s.leads.every(l=>ids.has(l.accountId)&&str(l.title,500)&&l.title.trim()&&LEAD_STATUSES.includes(l.status)&&str(l.contactName??'',200)&&str(l.source??'',500)&&str(l.notes??'')))throw Error('Invalid district lead.');
  if(!s.actions.every(a=>ids.has(a.accountId)&&str(a.title,500)&&a.title.trim()&&date(a.due)&&CHANNELS.includes(a.channel)&&typeof a.done==='boolean'))throw Error('Invalid next-step details.');
+ if(!s.actions.every(a=>a.leadId===undefined||s.leads.some(l=>l.id===a.leadId&&l.accountId===a.accountId)))throw Error('A lead follow-up must belong to its lead’s district.');
  if(!s.contacts.every(c=>ids.has(c.accountId)&&date(c.date)&&CHANNELS.includes(c.channel)&&str(c.notes??'')&&str(c.person??'',200)))throw Error('Invalid contact details.');
  if(!s.trips.every(t=>str(t.name,200)&&date(t.date)&&Array.isArray(t.accountIds)&&t.accountIds.length<=9&&new Set(t.accountIds).size===t.accountIds.length&&t.accountIds.every(id=>ids.has(id))))throw Error('Invalid itinerary.');
  if(!s.opportunities.every(o=>ids.has(o.accountId)&&str(o.title,500)&&['Discovery','In progress','Proven value'].includes(o.stage)&&(!o.reviewDate||date(o.reviewDate))))throw Error('Invalid opportunity.');

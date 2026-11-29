@@ -13,3 +13,11 @@ test('route preserves chosen order with sourced office addresses',()=>{const s=i
 test('calendar export stays tentative and uses an exclusive all-day end date',()=>{const s=initial(NOW),text=calendar({...s.trips[0],date:'2026-12-31'},s);assert.match(text,/DTSTART;VALUE=DATE:20261231/);assert.match(text,/DTEND;VALUE=DATE:20270101/);assert.match(text,/STATUS:TENTATIVE/);assert.match(text,/Not booked/);assert.ok(text.endsWith('\r\n'));});
 test('only ordinary web resource URLs are accepted',()=>{assert.equal(safeURL('data:text/html,hi'),'');assert.equal(safeURL('javascript:alert(1)'),'');assert.equal(safeURL('https://edu.google.com/'),'https://edu.google.com/');});
 test('calendar lines fold by UTF-8 byte length for French authority names',()=>{const s=initial(NOW),t={...s.trips[0],name:'Écoles francophones · '.repeat(12)};const text=calendar(t,s);for(const line of text.split('\r\n'))assert.ok(Buffer.byteLength(line,'utf8')<=75);assert.ok(text.includes('\r\n '));});
+
+test('older backups gain an empty leads list without losing people, conversations or notes',()=>{
+ const s=initial(NOW);delete s.leads;s.accounts[0].stakeholders=[{id:'person',name:'Contact',role:'IT',email:'contact@example.com',phone:'555-0100',notes:'An existing relationship.'}];s.accounts[0].notes='Keep these notes';const result=validate(s);assert.deepEqual(result.leads,[]);assert.equal(s.leads,undefined);assert.deepEqual(result.accounts,s.accounts);assert.deepEqual(result.contacts,s.contacts);assert.deepEqual(validate(JSON.parse(JSON.stringify(result))),result);
+});
+test('lead backups reject broken relationships and cross-district follow-ups',()=>{
+ const fresh=()=>{const s=initial(NOW);s.leads.push({id:'lead',accountId:'surrey',title:'Explore a need',status:'New',contactName:'Contact',source:'Referral',notes:'For discovery.'});s.actions.push({id:'lead-task',accountId:'surrey',leadId:'lead',title:'Follow up',due:'2026-12-01',channel:'Call',done:false});return s;};
+ assert.doesNotThrow(()=>validate(fresh()));for(const mutate of [s=>s.leads[0].accountId='missing',s=>s.leads.push({...s.leads[0]}),s=>s.leads[0].status='Made up',s=>s.actions.at(-1).leadId='missing',s=>s.actions.at(-1).accountId='greater-victoria']){const s=fresh();mutate(s);assert.throws(()=>validate(s));}
+});

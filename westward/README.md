@@ -7,6 +7,8 @@ A first working version of Darren’s Western Canada K–12 territory workspace.
 - Interactive map with province and relationship filters, government school-board boundary overlays, district selection, proposed routes and home base.
 - A directory of **185 unique public, separate/Catholic and francophone district accounts** across BC, Alberta, Saskatchewan and Manitoba. Province filters include 60 in BC, 63 in Alberta, 27 in Saskatchewan and 37 in Manitoba; the two Lloydminster boards appear in both AB and SK but have one account each. This is a reviewed geographic reference set, **not an assigned book or a complete list of all K–12 institutions**. Every account has a sourced central-office address. Pins have explicit precision labels; unmatched locations retain approximate geographic references.
 - District briefs: technology footprint, priorities, evidence/source date, renewal timing, contact cadence, assigned-book flag and stakeholders.
+- **People & contacts** near the top of each district brief: add and edit names, roles, email addresses, phone numbers and relationship notes. Email/phone links are actionable, and **Log conversation** starts a contact-history entry with the person's name filled in. Existing stakeholder entries appear here automatically.
+- **Leads** in each district brief: record a potential need, contact person/team, referral source, notes and status (New, Following up, Qualified, On hold or Closed). **Plan follow-up** creates a dated next step in Actions, linked back to the lead. **Edit follow-up** edits that same open task. Removing a lead keeps its existing tasks and conversation history; removing a district removes its leads too.
 - Contact history with separate last-contact and last-visit dates. A contact can create a follow-up and complete its linked task in one save.
 - Next steps with date, contact channel, priority, owner, completion/reopening and editing.
 - Itineraries with ordered stops, approximate straight-line distance, Google Maps driving directions to sourced office addresses and tentative all-day ICS export.
@@ -34,6 +36,8 @@ Start with **Demo workspace** to explore. Use **Start my workspace** to remove i
 
 **Saved in this browser → Export backup** creates a portable JSON file. Import validates its structure and references before asking to replace the current workspace. A stale browser tab will not silently overwrite newer saved records.
 
+People, leads and linked follow-ups are included in JSON backups. Older backups without a leads collection open with an empty list and preserve existing people and notes. District search also matches saved contact names/email addresses and lead titles/contact names. Closing or qualifying a lead does not automatically complete a promised follow-up; complete the action when the work is done.
+
 Existing 27-account workspaces automatically receive the 158 missing directory records on opening the updated app. The upgrade keeps existing IDs, names, coordinates, notes, assignments, contacts and plans. It reuses custom records with matching boundary IDs, or a unique exact name qualified by province and authority type. Deliberately deleted directory accounts stay excluded. Older JSON backups receive the same upgrade when restored.
 
 ## Checks
@@ -43,6 +47,8 @@ Run `npm test` (Node built-in test runner; no install required). Tests cover dir
 The map observes container resizing without replacing stored records or resetting the current map position. Primary touch targets are at least 44 CSS pixels high. Layouts include short-screen and narrow-phone adaptations. Use `check-layout.html` for rendered checks at 1024×540, 1366×650, 768×900, 390×667, 320×568 and 640×360. Changing the screen selector resizes the same app without reloading it, so in-progress edits and map position can be checked.
 
 Phone update reviewed in Chromium at all six sizes on November 29, 2026: no page-wide horizontal overflow in the dashboard. District cards, action cards, trip planning, opportunities, resources, navigation and entry forms were also exercised at phone widths. An unsaved form survived live resizing between 320 and 1366 pixels. Native iOS/Android safe-area and software-keyboard behavior still need device testing.
+
+District relationship update reviewed in Chromium at all six sizes on November 29, 2026: no horizontal overflow in populated contact/lead cards or the district brief. Creating/editing a person, creating a lead, adding its follow-up to Actions, reloading, searching by contact name and resizing an unsaved edit from phone to desktop were exercised. Automated checks also cover legacy backups, linked follow-up integrity, removal behavior and HTML escaping.
 
 ## Public research references
 

@@ -28,3 +28,29 @@ test('editing district notes preserves office evidence and manual location edits
  const b=submit({lat:String(a.lat+.01)});assert.equal(b.locationEdited,true);const reloaded=environment(env.storage);assert.equal(reloaded.run('d.accounts[0].lat'),b.lat);
  const c=submit({officeAddress:'My corrected central-office address'});assert.equal(c.officeOrigin,'user');assert.equal(c.office.address,'My corrected central-office address');environment(env.storage);assert.equal(JSON.parse(env.storage.get(model.KEY)).accounts[0].office.address,c.office.address);
 });
+
+test('district people can be edited in place without affecting another district',()=>{
+ const env=environment(),account='greater-victoria';
+ const submit=values=>env.handlers.submit[0]({preventDefault(){},target:{id:'entry-form',dataset:{kind:'stakeholder'},values}});
+ env.run(`form('stakeholder','','${account}')`);submit({name:'Test Contact',role:'Learning lead',email:'contact@example.com',phone:'555-0100',notes:'Met at a workshop.'});
+ const first=JSON.parse(env.storage.get(model.KEY)).accounts[0].stakeholders[0];
+ env.run(`form('stakeholder',${JSON.stringify(first.id)},'${account}')`);submit({name:'Test Contact',role:'Curriculum director',email:'new@example.com',phone:'555-0101',notes:'Introduced by another district.'});
+ const saved=JSON.parse(env.storage.get(model.KEY));assert.equal(saved.accounts[0].stakeholders.length,1);assert.equal(saved.accounts[0].stakeholders[0].id,first.id);assert.equal(saved.accounts[0].stakeholders[0].role,'Curriculum director');assert.equal(saved.accounts[1].stakeholders.length,0);
+ const reloaded=environment(env.storage);assert.equal(reloaded.run('d.accounts[0].stakeholders[0].email'),'new@example.com');reloaded.run(`u.brief='${account}';renderBrief()`);assert.match(reloaded.nodes['#brief'].innerHTML,/People &amp; contacts|People & contacts/);assert.match(reloaded.nodes['#brief'].innerHTML,/mailto:new%40example.com/);
+});
+test('a district lead saves a linked follow-up, survives reload and can be removed without losing the task',()=>{
+ const env=environment(),account='surrey';
+ const submit=(kind,values)=>env.handlers.submit[0]({preventDefault(){},target:{id:'entry-form',dataset:{kind},values}});
+ const click=(action,id)=>env.handlers.click[0]({target:{closest:()=>({dataset:{do:action,id}})}});
+ env.run(`form('lead','','${account}')`);submit('lead',{title:'Accessibility discussion',status:'New',contactName:'Test Contact',source:'Introduction from a peer district',notes:'Explore an assistive technology workshop.'});
+ let saved=JSON.parse(env.storage.get(model.KEY)),lead=saved.leads[0];assert.equal(lead.accountId,account);assert.equal(lead.isDemo,false);
+ click('lead-followup',lead.id);assert.equal(env.run('u.form.context'),account);assert.equal(env.run('u.form.leadId'),lead.id);
+ submit('action',{accountId:account,title:'Arrange a discovery call',due:'2026-12-08',channel:'Call',priority:'Normal',owner:'Darren',notes:'Discuss district priorities.'});
+ saved=JSON.parse(env.storage.get(model.KEY));const task=saved.actions.find(a=>a.leadId===lead.id);assert.equal(task.accountId,account);assert.equal(task.due,'2026-12-08');
+ click('lead-followup',lead.id);assert.equal(env.run('u.form.id'),task.id);
+ const reloaded=environment(env.storage);reloaded.run(`u.brief='${account}';renderBrief()`);assert.match(reloaded.nodes['#brief'].innerHTML,/Accessibility discussion/);assert.match(reloaded.nodes['#brief'].innerHTML,/Arrange a discovery call/);assert.equal(reloaded.run('d.accounts.find(a=>a.id==="greater-victoria").stakeholders.length'),0);
+ click('delete-lead',lead.id);submit('confirm',{});saved=JSON.parse(env.storage.get(model.KEY));assert.equal(saved.leads.length,0);assert.ok(saved.actions.find(a=>a.id===task.id));assert.equal(saved.actions.find(a=>a.id===task.id).leadId,undefined);assert.doesNotThrow(()=>model.validate(saved));
+});
+test('district relationship notes are escaped in the brief',()=>{
+ const env=environment();env.run('d.accounts[0].stakeholders.push({id:"p",name:"<img src=x onerror=alert(1)>",role:"IT",email:"",phone:"",notes:"<script>bad</script>"});d.leads.push({id:"l",accountId:d.accounts[0].id,title:"<svg onload=alert(1)>",status:"New",source:"<b>referral</b>",contactName:"",notes:"<script>bad</script>"});u.brief=d.accounts[0].id;renderBrief()');const html=env.nodes['#brief'].innerHTML;assert.ok(html.includes('&lt;script&gt;bad'));assert.ok(!html.includes('<script>bad'));assert.ok(!html.includes('<img src=x'));assert.ok(!html.includes('<svg onload'));
+});
