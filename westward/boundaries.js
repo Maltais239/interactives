@@ -3,6 +3,7 @@ const cache=new Map();
 const dataURL=name=>new URL('./data/boundaries/'+name,import.meta.url).href;
 async function json(name){if(!cache.has(name))cache.set(name,fetch(dataURL(name)).then(r=>{if(!r.ok)throw Error('Boundary reference unavailable: '+name);return r.json();}).catch(err=>{cache.delete(name);throw err;}));return cache.get(name);}
 export const readBoundaryManifest=()=>json('manifest.json');
+export function availableBoundaryProvinces(manifest,province='all',regions){return Object.keys(manifest.files).filter(p=>(province==='all'||province===p)&&(!regions||regions.includes(p)));}
 export function resolveBoundaryAccount(accounts,boardId,crosswalk){
  const equivalent=new Set([boardId,...(crosswalk.equivalents??[]).filter(group=>group.includes(boardId)).flat()]);
  const explicit=accounts.find(a=>String(a.boundaryIds??'').split(',').map(v=>v.trim()).some(id=>equivalent.has(id)));
@@ -26,7 +27,8 @@ export async function addBoundaryLayers(map,options){
  try{
   const [manifest,crosswalk]=await Promise.all([readBoundaryManifest(),json('account-links.json')]);
   if(!options.isCurrent())return;
-  const provinces=options.province==='all'?Object.keys(manifest.files):[options.province];
+  const provinces=availableBoundaryProvinces(manifest,options.province,options.regions);
+  if(!provinces.length){options.onStatus('District pins only here. Bundled school-board boundaries cover BC, Alberta, Saskatchewan and Manitoba.');return;}
   const results=await Promise.allSettled(provinces.map(p=>json(manifest.files[p].path)));
   if(!options.isCurrent())return;
   let loaded=0,failed=0;

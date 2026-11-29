@@ -18,6 +18,11 @@ A first working version of Darren’s Western Canada K–12 territory workspace.
 - Opportunities with customer outcome, baseline, progress evidence and review date.
 - Editable resource collection, full JSON backup/restore and a safe demo-to-personal-workspace transition.
 - Phone layout with bottom navigation, district search, district and next-step cards, touch-sized controls and full-width briefs. Follow-ups come first on the phone dashboard; the Map tab opens the territory directly. The existing desktop and tablet views remain available automatically on wider screens.
+- **Next 90 days** combines open commitments, product expiry/notice dates, device refresh months, conference/sponsorship dates, buying decisions and opportunity reviews. Its dashboard tile opens the same view. Filter by category, then open the source record directly. Overdue items remain visible until their source is updated; a month-only record never becomes an invented exact date.
+- **Buying process** is an optional expandable section in each district: internal champion, decision-maker, budget owner, purchasing partner, next decision date and procurement notes.
+- **Seats, usage & cost** is an optional expandable group in product licensing: purchased seats, reported active users, annual total/currency and date checked. Blank values remain unknown, including when the true value could be zero. No currency conversion or assumed savings is performed.
+- **Visit / meeting details** is an optional expandable group in Actions: requested/tentative/confirmed status, local start/end times and time zone, travel buffer and an existing calendar/meeting link. These are planning records; saving them does not create a calendar appointment or confirm attendance with anyone.
+- **Results & follow-through** in each event has a short results form for people met, reported lead total and outcomes. **Add district lead** chooses a district and creates a real lead linked to the event. Leads tracked here are shown separately from a manually reported total; the app does not double-count them or infer revenue. Removing an event preserves its district leads and their source text.
 
 ## Visibility and data
 
@@ -36,6 +41,12 @@ There are no CRM, Calendar, email, licensing-console or Google internal-system c
 Serve this folder as a static website (for example, from a GitHub Pages subdirectory). To run locally with Python: `python3 -m http.server 8000`, then open `http://localhost:8000`. Opening `index.html` directly from the filesystem will not reliably load ES modules.
 
 Start with **Demo workspace** to explore. Use **Start my workspace** to remove illustrative contacts, actions, opportunities, trips and sample account assignments while preserving your own additions and the district directory. Add your actual assigned accounts and verify sources as you go.
+
+For day-to-day use, log a conversation, agree on the next step and check **Next 90 days**. Fill optional buying, cost, meeting and results details as you learn them; they are not required to save routine work.
+
+**Saved in this browser → Workspace profile → Edit profile** changes the owner's name, territory label, selected provinces/territories, travel base and time zone. A colleague can set up their own workspace without editing code. City-reference bases are provided, or use a custom label and coordinates. Route origins, the home pin, greeting, default task owner and local date/time calculations follow this profile.
+
+Changing regions filters the visible district book, district tasks and planning dates; it does not delete saved records. Events remain available across regions for travel planning. The bundled 185-account directory and government boundary files still cover Western Canada. Other Canadian provinces/territories support manually added district records and pins; this update does not invent an eastern directory or polygon coverage. On a new colleague's workspace, remove the illustrative activity with **Start my workspace**, set their profile and add their own districts. Profiles are included in JSON backup/restore and do not create shared storage or synchronisation.
 
 **Saved in this browser → Export backup** creates a portable JSON file. Import validates its structure and references before asking to replace the current workspace. A stale browser tab will not silently overwrite newer saved records.
 
@@ -56,6 +67,8 @@ Phone update reviewed in Chromium at all six sizes on November 29, 2026: no page
 District relationship update reviewed in Chromium at all six sizes on November 29, 2026: no horizontal overflow in populated contact/lead cards or the district brief. Creating/editing a person, creating a lead, adding its follow-up to Actions, reloading, searching by contact name and resizing an unsaved edit from phone to desktop were exercised. Automated checks also cover legacy backups, linked follow-up integrity, removal behavior and HTML escaping.
 
 Licensing/event update reviewed in Chromium at all six sizes on November 29, 2026: no horizontal page overflow in the events view. Separate Google/Microsoft dates, evergreening edits, a month-only event, sponsorship stage, event editing, linked Actions tasks, completion and reload persistence were exercised. A populated event brief and district planning section were checked at phone widths. An unsaved event note survived resizing from desktop to a 320-pixel phone. Automated checks cover product dates, legacy backups, month-only scheduling, invalid date ranges and event-task ownership/removal.
+
+Workflow/profile update reviewed in Chromium on November 29, 2026: the 90-day view had no horizontal overflow at all six required screen sizes. Phone checks exercised buying details, expandable licensing figures, visit confirmation/times/buffer, event results and creation of a district lead from an event. An eastern-only profile kept the existing records, used the Toronto reference base, and showed a pin-only coverage message rather than requesting missing boundary files. The profile survived reload; an unsaved profile label survived resizing to 320 pixels. Native mobile keyboard/safe-area behavior remains a device-testing item. Automated checks cover these data flows, planning horizons/month precision, validation and configured route origins.
 
 ## Public research references
 
