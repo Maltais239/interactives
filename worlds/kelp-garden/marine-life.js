@@ -65,8 +65,8 @@ fn motionAt(z: f32, time: f32, phase: f32, wave: vec3f) -> vec2f {
   let bob = a*1.3+phase;
   let aspect = select(.65,1.55,profile.shape.w>1.5);
   let center = route.xyz+vec3f(cos(a)*route.w,.65*sin(bob),sin(a)*route.w*aspect);
-  let forward = normalize(vec3f(-sin(a)*route.w,.845*cos(bob),cos(a)*route.w*aspect))*sign(motion.y);
-  let right = normalize(cross(vec3f(0.,1.,0.),forward));
+  let forward = safeUnit(vec3f(-sin(a)*route.w,.845*cos(bob),cos(a)*route.w*aspect))*sign(motion.y);
+  let right = safeUnit(cross(vec3f(0.,1.,0.),forward));
   let up = cross(forward,right);
   let bodyLength = profile.shape.x*motion.z;
   let meanSpeed = abs(motion.y)*route.w*.835/bodyLength;
@@ -77,7 +77,7 @@ fn motionAt(z: f32, time: f32, phase: f32, wave: vec3f) -> vec2f {
   // cadence continuously, including after a long dive.
   let swimTime = time*individual-.055*sin(2.*a)/motion.y;
   let stroke = motionAt(p.z,swimTime,phase,wave);
-  let tangent = normalize(vec2f(stroke.y,1.));
+  let tangent = safeUnit2(vec2f(stroke.y,1.));
   // Rotate each cross-section into the local spine frame. This makes the
   // caudal fin change its angle of attack instead of sliding broadside.
   var finPos=p;
@@ -105,7 +105,7 @@ fn motionAt(z: f32, time: f32, phase: f32, wave: vec3f) -> vec2f {
   let sn = sin(bank);
   let px = cs*bendX-sn*p.y;
   let py = sn*bendX+cs*p.y;
-  let normal = normalize(right*(cs*bentNormal.x-sn*bentNormal.y)
+  let normal = safeUnit(right*(cs*bentNormal.x-sn*bentNormal.y)
     +up*(sn*bentNormal.x+cs*bentNormal.y)+forward*bentNormal.z);
   var result: MarineVertex;
   result.world = center+(right*px+up*py+forward*bendZ)*motion.z;
@@ -118,8 +118,8 @@ fn motionAt(z: f32, time: f32, phase: f32, wave: vec3f) -> vec2f {
 }
 
 @fragment fn fsMarine(i: MarineVertex) -> @location(0) vec4f {
-  let N = normalize(i.normal);
-  let V = normalize(g.cam.xyz-i.world);
+  let N = safeUnit(i.normal);
+  let V = safeUnit(g.cam.xyz-i.world);
   let L = g.sun.xyz;
   let dist = length(g.cam.xyz-i.world);
   let z = zone(i.world);
@@ -133,10 +133,10 @@ fn motionAt(z: f32, time: f32, phase: f32, wave: vec3f) -> vec2f {
   let rim = pow(1.-sat(dot(N,V)),3.);
   let sharkSkin = i.species > .5 && i.color.a < .8;
   let fillY = select(.20+.65*abs(N.y), .20+.65*N.y, sharkSkin);
-  let fillNormal = normalize(vec3f(N.x,fillY,N.z));
+  let fillNormal = safeUnit(vec3f(N.x,fillY,N.z));
   var c = alb*(E*lit*(.44+ca*.63)+amb(i.world,fillNormal,sky,z)*1.28
     +side(i.world,N,1.,z)*.55);
-  let spec = pow(sat(dot(N,normalize(V+L))),mix(21.,90.,i.color.a));
+  let spec = pow(sat(dot(N,safeUnit(V+L))),mix(21.,90.,i.color.a));
   c += E*spec*lit*mix(.11,.47,i.color.a)*(.32+ca*.54);
   let edge = select(.19,.12,sharkSkin);
   c += up*rim*select(edge,.09,i.color.a>.8);

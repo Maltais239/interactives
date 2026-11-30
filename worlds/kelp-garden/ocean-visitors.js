@@ -116,8 +116,8 @@ struct Visitor {
  var right=vec3f(1.,0.,0.);var up=vec3f(0.,1.,0.);var forward=vec3f(0.,0.,1.);
  if(animal.x<2.5){
    center+=vec3f(cos(a)*route.w,.65*sin(a*1.3+phase),sin(a)*route.w*.65);
-   forward=normalize(vec3f(-sin(a)*route.w,.845*cos(a*1.3+phase),cos(a)*route.w*.65))*sign(motion.y);
-   right=normalize(cross(vec3f(0.,1.,0.),forward));up=cross(forward,right);
+   forward=safeUnit(vec3f(-sin(a)*route.w,.845*cos(a*1.3+phase),cos(a)*route.w*.65))*sign(motion.y);
+   right=safeUnit(cross(vec3f(0.,1.,0.),forward));up=cross(forward,right);
    if(animal.x<1.5){
      let u=clamp(.5-pos.z/animal.y,0.,1.);
      let cadence=select(.78,.25,animal.x>.5);
@@ -137,11 +137,11 @@ struct Visitor {
    }
  }
  var out:Visitor;out.world=center+(right*p.x+up*p.y+forward*p.z)*motion.z;
- out.clip=g.vp*vec4f(out.world,1.);out.normal=normalize(right*n.x+up*n.y+forward*n.z);
+ out.clip=g.vp*vec4f(out.world,1.);out.normal=safeUnit(right*n.x+up*n.y+forward*n.z);
  out.color=color.rgb;out.local=pos;return out;
 }
 @fragment fn fsVisitor(i:Visitor,@builtin(front_facing) front:bool)->@location(0)vec4f {
- let N=normalize(i.normal)*select(-1.,1.,front);let V=normalize(g.cam.xyz-i.world);
+ let N=safeUnit(i.normal)*select(-1.,1.,front);let V=safeUnit(g.cam.xyz-i.world);
  let dist=distance(g.cam.xyz,i.world);let z=zone(i.world);let ca=caus(i.world,dist);
  let detail=textureSample(tD,sR,i.local.xz*.65+i.local.y*.17);
  var alb=i.color*mix(.88,1.08,detail.g);
@@ -152,7 +152,7 @@ struct Visitor {
  }
  let sun=sunE(i.world.y,z)*shadow4(i.world+N*.08)*(1.-.98*caveDark(i.world));
  var c=alb*(sun*sat(dot(N,g.sun.xyz))*(.45+ca*.7)+amb(i.world,N,vol(i.world).g,z)*1.45+side(i.world,N,1.,z)*.5+headlamp(i.world,N));
- c+=sun*pow(sat(dot(N,normalize(V+g.sun.xyz))),32.)*.085;
+ c+=sun*pow(sat(dot(N,safeUnit(V+g.sun.xyz))),32.)*.085;
  return vec4f(fin(fog(c,i.world,z)).rgb,select(1.-animalScatter(dist,z),1.,animal.x>2.5));
 }`;
 
