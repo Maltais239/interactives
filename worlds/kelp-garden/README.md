@@ -32,3 +32,9 @@ The bundled worker is generated from `marine-worker-entry.js` and the upstream p
 Copyright (c) 2026 Maksymilian Dendura. See [LICENSE](LICENSE).
 
 Open the [GitHub Pages build](https://maltais239.github.io/interactives/worlds/kelp-garden/) in a browser with WebGPU support. For local development, serve this folder over HTTP.
+
+## Western Sandy Basin
+
+[Start in the Sandy Basin](https://maltais239.github.io/interactives/worlds/kelp-garden/?site=sandy-basin&turtle=green). A rippled sandy floor and sparse vegetation form a western habitat pocket. A narrow passage extends the original circular dive area 24 metres west, to x = -174 m, within the existing terrain grid. Two smaller manta rays circle nearer the inner basin. The tracker includes the new destination and the HUD names the current habitat.
+
+The extension uses analytic floor collision only in the fully carved western passage, outside the original collision chart. Geometry is generated before vegetation and shadowing. Run `node --test worlds/kelp-garden/tests/*.test.mjs` for the exploration and basin checks.
