@@ -1,6 +1,6 @@
 // Bin the actual surfaces so holes in spokes and breaches in planking remain
 // navigable. The diver is a sphere, just as in the terrain collision pass.
-function hullCollision(meshes, origin) {
+export function hullCollision(meshes, origin) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   const bins = new Map(),
     step = 2;

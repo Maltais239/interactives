@@ -63,8 +63,9 @@ fn motionAt(z: f32, time: f32, phase: f32, wave: vec3f) -> vec2f {
   let phase = fract(motion.w)*TAU;
   let a = time*motion.y+motion.x;
   let bob = a*1.3+phase;
-  let center = route.xyz+vec3f(cos(a)*route.w,.65*sin(bob),sin(a)*route.w*.65);
-  let forward = normalize(vec3f(-sin(a)*route.w,.845*cos(bob),cos(a)*route.w*.65))*sign(motion.y);
+  let aspect = select(.65,1.55,profile.shape.w>1.5);
+  let center = route.xyz+vec3f(cos(a)*route.w,.65*sin(bob),sin(a)*route.w*aspect);
+  let forward = normalize(vec3f(-sin(a)*route.w,.845*cos(bob),cos(a)*route.w*aspect))*sign(motion.y);
   let right = normalize(cross(vec3f(0.,1.,0.),forward));
   let up = cross(forward,right);
   let bodyLength = profile.shape.x*motion.z;
@@ -124,7 +125,7 @@ fn motionAt(z: f32, time: f32, phase: f32, wave: vec3f) -> vec2f {
   let z = zone(i.world);
   let ca = caus(i.world,dist);
   let sky = vol(i.world).g;
-  let E = sunE(i.world.y,z)*shadow4(i.world+N*.075);
+  let E = sunE(i.world.y,z)*shadow4(i.world+N*.075)*(1.-.98*caveDark(i.world));
   let up = amb(i.world,vec3f(0.,1.,0.),sky,z);
   let texture = textureSample(tD,sR,i.local.xz*vec2f(23.,15.)+i.local.y*9.);
   let alb = i.color.rgb*mix(.92,1.08,texture.g);
@@ -139,10 +140,28 @@ fn motionAt(z: f32, time: f32, phase: f32, wave: vec3f) -> vec2f {
   c += E*spec*lit*mix(.11,.47,i.color.a)*(.32+ca*.54);
   let edge = select(.19,.12,sharkSkin);
   c += up*rim*select(edge,.09,i.color.a>.8);
+  c += alb*headlamp(i.world,N);
   let scatter = smoothstep(0.,.45,sg(z).g*max(0.,dist-2.5));
   return vec4f(fin(fog(c,i.world,z)).rgb,select(1.,1.-scatter,i.species<0.));
 }
 `;
+
+// An imaginative living reconstruction, derived from the existing shark mesh.
+// A longer body and distinct proportions keep this separate from the adult white.
+export function buildMegalodon(white) {
+  const vertices = white.vertices.slice(), motion = white.motion.slice();
+  const factor = 16 / motion[0], sx = factor * .91, sy = factor * .96;
+  for (let i = 0; i < vertices.length; i += 10) {
+    vertices[i] *= sx; vertices[i + 1] *= sy; vertices[i + 2] *= factor;
+    const x = vertices[i + 3] / sx, y = vertices[i + 4] / sy, z = vertices[i + 5] / factor;
+    const length = Math.hypot(x, y, z) || 1;
+    vertices[i + 3] = x / length; vertices[i + 4] = y / length; vertices[i + 5] = z / length;
+    for (let k = 6; k < 9; k++) vertices[i + k] *= .83;
+  }
+  motion[0] = 16; motion[3] = 2;
+  for (let row = 0; row < 6; row++) { motion[5 + row * 4] *= .55; motion[6 + row * 4] *= .82; }
+  return { vertices, indices: white.indices, motion };
+}
 
 function buildInWorker(detailed) {
   return new Promise((resolve, reject) => {
@@ -166,7 +185,8 @@ export async function loadMarineLife({
   device, sharedShader, sceneLayout, instanceLayout, makeBuffer, colorFormat, depthFormat,
   samples, detailed, build = buildInWorker,
 }) {
-  const meshes = [...await build(detailed), ...buildKelpFish(detailed)];
+  const original = await build(detailed);
+  const meshes = [...original, ...buildKelpFish(detailed), buildMegalodon(original[2])];
   const layout = device.createBindGroupLayout({
     entries: [{ binding: 0, visibility: GPUShaderStage.VERTEX, buffer: {} }],
   });

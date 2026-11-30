@@ -2,9 +2,16 @@
 
 Created by **Maksymilian Dendura (Noniv)**.
 
+
+The exploration update adds a second, larger great white, a 16-metre Megalodon reconstruction patrolling a canyon about 125 metres deep, three bottlenose dolphins, a fin whale and a detailed reef manta. A fictional Spanish-style galleon lies on the northeast shelf. A tunnel in the canyon wall leads into a larger cave chamber. The headlamp fades on automatically in deep water and inside the cave. Select an animal or destination in the tracker and press **Visit selected** to begin nearby.
+
+[Dive at the canyon](https://maltais239.github.io/interactives/worlds/kelp-garden/?site=canyon&turtle=green) · [Cave entrance](https://maltais239.github.io/interactives/worlds/kelp-garden/?site=cave&turtle=green) · [Spanish galleon](https://maltais239.github.io/interactives/worlds/kelp-garden/?site=galleon&turtle=green) · [Megalodon](https://maltais239.github.io/interactives/worlds/kelp-garden/?site=megalodon&turtle=green)
+
+Model sources, licences and preparation changes are documented in [ASSETS.md](ASSETS.md). Run the terrain, collision and model checks with `node --test worlds/kelp-garden/tests/exploration.test.mjs` from the repository root.
+
 Original source and project documentation are at [Noniv/abyssal-garden](https://github.com/Noniv/abyssal-garden).
 
-This version extends the underwater world with four loggerhead turtles, three blacktip reef sharks, one great white shark, nine goldfish, six jellyfish, four garibaldi, five kelp bass, and a school of 24 Pacific sardines. The turtle meshes use curved cross-sections in `wildlife.js`. A Web Worker generates the shark and goldfish meshes and colors on the device using [Procedural Animals](https://github.com/majidmanzarpour/threejs-procedural-animals) by Majid Manzarpour and contributors. `marine-life.js` adapts their swim tables to the kelp routes and shades the animals in WebGPU. The default dive generates its wildlife on the device. The three kelp-forest fish have species-specific body profiles, fins, colouring, and tail beats in `kelp-fish.js`.
+This version extends the underwater world with four loggerhead turtles, three blacktip reef sharks, two great white sharks, nine goldfish, six jellyfish, four garibaldi, five kelp bass, and a school of 24 Pacific sardines. The turtle meshes use curved cross-sections in `wildlife.js`. A Web Worker generates the shark and goldfish meshes and colors on the device using [Procedural Animals](https://github.com/majidmanzarpour/threejs-procedural-animals) by Majid Manzarpour and contributors. `marine-life.js` adapts their swim tables to the kelp routes and shades the animals in WebGPU. The default dive generates its wildlife on the device. The three kelp-forest fish have species-specific body profiles, fins, colouring, and tail beats in `kelp-fish.js`.
 
 The Alder is a fictional sidewheel steamer grounded on the southwest shelf. The dive tracker can guide you to all four wrecks. The Alder waypoint leads through the broken hull beneath its stern deck. [Dive beside the Alder](https://maltais239.github.io/interactives/worlds/kelp-garden/?site=alder&turtle=green).
 
