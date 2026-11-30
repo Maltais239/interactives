@@ -16,3 +16,9 @@ The ocean-giants source files are static posed studies. Their swimming movement 
 The 16-metre Megalodon is an imaginative living reconstruction derived from the existing MIT-licensed Procedural Animals great white, with changed proportions, colour and swim cadence. It is not presented as a downloaded Megalodon model or a scientifically definitive reconstruction. The existing upstream notice is preserved in `marine-worker.js`.
 
 The deep canyon, connecting tunnel and cave chamber are original procedural geometry. The original reef and this extension share their surface lattice at 56 metres; the canyon floor is approximately 125 metres deep. The same signed density function drives the extension's geometry and diver collision. The headlamp fades on below 49 metres and off above 45 metres; it also stays on inside the cave. Light is shaded on terrain, wrecks and the new wildlife, with distance falloff and underwater scattering.
+
+## Terrain refinement
+
+The canyon now follows a winding centreline approximately 140 m long on the eastern reef, with tapered ends, layered ledges, fractured walls and a varying bed. A protected support bank keeps its cut away from the Kestrel's hull. The cave has a narrow entrance leading to a tall main hall and a lower side chamber, with solid pillars and floor formations. The Megalodon route and direct entry view follow the relocated canyon.
+
+Headlamp shading returns immediately while switched off and uses a length-clamped normalization when active. Imported wildlife and wreck shading use the same safe normalization. Zero-area extension triangles are removed before upload.
