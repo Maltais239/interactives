@@ -17,7 +17,7 @@ function bounds(mesh) {
   return { half, radius };
 }
 
-export function chartReef(terrain, scene, meshes) {
+export function chartReef(terrain, scene, meshes, extraObstacles = []) {
   const floor = new Float32Array(width * width).fill(-56);
   function mark(x0, x1, z0, z1, top) {
     const left = limit(cell(x0)),
@@ -45,6 +45,11 @@ export function chartReef(terrain, scene, meshes) {
     }
   }
   triangles(new Float32Array(terrain.vb), terrain.ib, 4);
+  for (const {mesh, origin} of extraObstacles) {
+    const v = new Float32Array(mesh.vb), placed = new Float32Array(mesh.nv * 3);
+    for (let i = 0; i < mesh.nv; i++) for (let k = 0; k < 3; k++) placed[i * 3 + k] = v[i * 4 + k] + origin[k];
+    triangles(placed, mesh.ib, 3);
+  }
   const shapes = meshes.map(bounds);
   function objects(meshIndex, instances, first = 0, count = instances.length / 12) {
     const mesh = meshes[meshIndex],
