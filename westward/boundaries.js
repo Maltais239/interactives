@@ -38,7 +38,8 @@ export async function addBoundaryLayers(map,options){
    for(const feature of result.value.features){
     const p=feature.properties,group=groups[p.authorityType];if(!group)continue;
     const getAccount=()=>resolveBoundaryAccount(options.accounts(),p.boardId,crosswalk);
-    const status=options.status(getAccount());
+    const accountForFilter=getAccount();if(options.includeAccount&&!options.includeAccount(accountForFilter))continue;
+    const status=options.status(accountForFilter);
     if(options.filter!=='all'&&status!==options.filter)continue;
     const style=()=>{const account=getAccount(),selected=account?.id===options.selected();const color=options.colors[options.status(account)]??options.colors.unknown;return {color,weight:selected?2.3:1.1,opacity:.85,fillColor:color,fillOpacity:selected?0.19:0.065};};
     const layer=L.geoJSON(feature,{style,onEachFeature:(f,shape)=>{
