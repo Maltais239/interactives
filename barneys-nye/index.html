@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barney’s New Year’s Eve — Massey Sound</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;600;700;800&family=Roboto+Mono:wght@400;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#211812;--surface:#2b2019;--raised:#34271f;--line:#5a4030;--cream:#fff2df;--muted:#c9ac8f;--faint:#947a65;--amber:#f2a33a;--green:#77a866}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--cream);font-family:"Outfit",system-ui,sans-serif} body{min-height:100vh} button{font:inherit}
+.wrap{max-width:1500px;margin:0 auto;padding:18px 18px 40px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.brand h1{font-family:"Fraunces",Georgia,serif;font-size:44px;line-height:1;margin:0;letter-spacing:-.5px}.brand h1 span{color:var(--amber)}
+.brand .sub{color:var(--muted);font-size:13px;letter-spacing:.13em;text-transform:uppercase;margin-top:7px}
+.rule{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--amber),transparent 70%);margin:0 0 16px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:transparent;color:var(--cream);font-weight:700;padding:9px 13px;border-radius:10px;cursor:pointer}.btn:hover{filter:brightness(1.12)}
+.summary{color:var(--muted);font-size:13px}.local-note{font-size:11.5px;color:var(--faint)}.btn.offline-ready{background:var(--green);border-color:var(--green);color:#142010}.btn.offline-working{opacity:.75;cursor:wait}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start}.col{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.colhead{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,var(--surface) 85%,rgba(43,32,25,.94));padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.coltitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.coltitle h2{font-family:"Fraunces",Georgia,serif;margin:0;font-size:25px}
+.count{font-weight:800;color:var(--amber);font-size:13px;white-space:nowrap}.note{font-size:12px;color:var(--faint);margin-top:4px}
+.list{padding:4px 10px 10px;min-height:90px}.song{display:grid;grid-template-columns:32px 30px minmax(0,1fr) 34px;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid rgba(90,64,48,.55);border-radius:9px}
+.song:hover{background:rgba(255,255,255,.025)}.song.done{opacity:.5}.song.done .title{text-decoration:line-through}
+.play-toggle,.lyrics-btn,.drag-handle{border:0;background:transparent;color:var(--muted);display:grid;place-items:center;border-radius:8px;min-width:28px;min-height:34px}
+.play-toggle{cursor:pointer}.check{width:23px;height:23px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;color:#2a1c0b;font-weight:900}.song.done .check{background:var(--amber);border-color:var(--amber)}.song.done .check:after{content:"✓"}
+.drag-handle{cursor:grab;font-size:18px;letter-spacing:-3px;user-select:none;touch-action:none}.drag-handle:active{cursor:grabbing}
+.song-main{border:0;background:transparent;color:inherit;text-align:left;padding:5px 2px;min-width:0;cursor:pointer;border-radius:8px}.song-main:hover .title{color:var(--amber)}
+.title{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11.8px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lyrics-btn{cursor:pointer;font-size:17px}.lyrics-btn:hover,.drag-handle:hover,.play-toggle:hover{background:var(--raised);color:var(--cream)}
+.alt .colhead{border-top:3px solid var(--amber)}.set1 .colhead,.set2 .colhead,.set3 .colhead{border-top:3px solid rgba(242,163,58,.55)}
+.sortable-ghost{opacity:.18!important}.sortable-chosen{background:var(--raised)!important}.sortable-drag{box-shadow:0 12px 30px rgba(0,0,0,.45);border:1px solid var(--amber)}
+.footer{margin-top:14px;color:var(--faint);font-size:12px;text-align:center}
+.qr-modal{position:fixed;inset:0;background:rgba(12,8,6,.86);z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.qr-modal.open{display:flex}
+.qr-card{width:min(430px,100%);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.55)}
+.qr-card h2{font-family:"Fraunces",Georgia,serif;font-size:28px;margin:0 0 6px}.qr-card p{color:var(--muted);font-size:13px;margin:0 0 16px}
+#qr-code{display:flex;justify-content:center;background:white;padding:14px;border-radius:14px;width:max-content;margin:0 auto 16px}
+#qr-code img,#qr-code canvas{display:block}
+.qr-url{font-size:11px;color:var(--faint);overflow-wrap:anywhere;margin-bottom:14px}
+.audience-only{max-width:1500px;margin:0 auto;padding:20px}
+.audience-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.audience-col{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.audience-col h2{font-family:"Fraunces",Georgia,serif;font-size:25px;margin:0 0 10px;color:var(--amber)}
+.audience-song{font-size:17px;font-weight:700;padding:9px 4px;border-bottom:1px solid rgba(90,64,48,.5)}
+.audience-song:last-child{border-bottom:0}
+@media(max-width:900px){.audience-grid{grid-template-columns:1fr}.audience-only{padding:12px}.audience-col{padding:14px}.audience-song{font-size:16px;padding:8px 2px}}
+.modal{position:fixed;inset:0;background:rgba(12,8,6,.84);z-index:100;display:none;padding:18px}.modal.open{display:flex}
+.sheet{width:min(1180px,100%);height:100%;margin:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.sheet-head{padding:14px 16px 11px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}.sheet-title-wrap{flex:1;min-width:0}
+.sheet-title{font-family:"Fraunces",Georgia,serif;font-size:26px;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sheet-meta{font-size:12.5px;color:var(--muted);margin-top:5px}.sheet-source{font-size:10.5px;color:var(--faint);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.close-btn{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:10px;width:42px;height:42px;font-size:22px;cursor:pointer;flex:none}
+.sheet-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.08)}
+.tool-btn{border:1px solid var(--line);background:var(--raised);color:var(--cream);border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer}.tool-btn.active{background:var(--amber);color:#2a1c0b;border-color:var(--amber)}.tool-btn:disabled{opacity:.35;cursor:not-allowed}
+.chart-links{display:flex;gap:6px;flex-wrap:wrap}.chart-links[hidden]{display:none}.chart-links a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;text-decoration:none}
+.sheet-position{margin-left:auto;color:var(--faint);font-size:12px;font-weight:700}.sheet-body{flex:1;overflow:auto;padding:18px 20px 70px;background:#1d1510}
+.lyrics{margin:0;color:#fff6e8;font-family:"Roboto Mono","Courier New",monospace;font-size:16px;line-height:1.48;white-space:pre;min-width:max-content}.lyrics.loading,.lyrics.missing{font-family:"Outfit",system-ui,sans-serif;white-space:normal;min-width:0;color:var(--muted)}
+.sheet-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:var(--surface)}.sheet-nav .next{text-align:right}
+.nav-btn{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}.nav-btn:disabled{opacity:.3;cursor:not-allowed}.nav-label{font-size:12px;color:var(--faint);white-space:nowrap}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.colhead{position:static}.modal{padding:0}.sheet{height:100%;border-radius:0;border:0}}
+@media(min-width:901px){
+  .wrap{padding:12px 12px 20px}
+  header{margin-bottom:8px}
+  .brand h1{font-size:38px}
+  .brand .sub{font-size:12px;margin-top:4px}
+  .rule{margin-bottom:10px}
+  .grid{gap:12px}
+  .colhead{padding:10px 14px 8px}
+  .coltitle h2{font-size:22px}
+  .count{font-size:12px}
+  .note{font-size:11px;margin-top:1px}
+  .list{padding:2px 8px 6px;max-height:calc(100vh - 155px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .song{grid-template-columns:25px 23px minmax(0,1fr) 26px;gap:5px;padding:2px 2px;border-radius:6px}
+  .play-toggle,.lyrics-btn,.drag-handle{min-width:23px;min-height:26px;border-radius:6px}
+  .check{width:19px;height:19px;border-radius:6px}
+  .drag-handle{font-size:15px}
+  .song-main{display:flex;align-items:baseline;gap:7px;padding:3px 2px}
+  .title{font-size:13.5px;flex:0 1 auto}
+  .meta{font-size:10.5px;margin-top:0;flex:1 1 auto}
+  .lyrics-btn{font-size:15px}
+  .footer{margin-top:8px;font-size:11px}
+}
+@media(max-width:520px){.wrap{padding:14px 10px 30px}.brand h1{font-size:38px}.song{grid-template-columns:30px 28px minmax(0,1fr) 32px;gap:5px}.title{font-size:14.5px}.sheet-head{padding:12px}.sheet-title{font-size:22px}.sheet-tools{padding:8px;gap:5px}.tool-btn{padding:8px 9px;font-size:12px}.sheet-body{padding:14px 10px 70px}.sheet-position{width:100%;margin-left:0}}
+
+/* Three performance sets and one reserve bank, using the Laurier visual system. */
+.brand h1{font-size:clamp(1.9rem,3.3vw,2.75rem);line-height:1.08;overflow-wrap:anywhere}
+.brand .sub{font-size:.8125rem}
+.btn,.tool-btn,.nav-btn,.close-btn{min-height:44px}
+.btn,.tool-btn,.nav-btn{font-size:.875rem}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.coltitle{flex-wrap:wrap;gap:4px 10px}
+.coltitle h2{font-size:1.375rem}
+.count{font-size:.8125rem}
+.note,.local-note,.footer{font-size:.75rem}
+.song{grid-template-columns:32px 30px minmax(0,1fr) 32px;gap:3px;padding:1px 2px}
+.play-toggle,.lyrics-btn,.drag-handle,.song-main{min-height:44px}
+.song-main{display:block;padding:4px 2px}
+.title{font-size:1rem}
+.meta{font-size:.78125rem;margin-top:2px}
+.check{width:21px;height:21px}
+.summary{font-size:.875rem}
+.sheet-meta,.sheet-position,.nav-label{font-size:.8125rem}
+.sheet-source{font-size:.75rem}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media(min-width:1201px){
+  .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px}
+  header,.rule,.footer{flex:none}
+  .grid{flex:1;min-height:0;align-items:stretch}
+  .col{display:flex;flex-direction:column;min-height:0}
+  .colhead{flex:none}
+  .list{flex:1;min-height:90px;max-height:none;overflow:auto}
+}
+@media(min-width:701px) and (max-width:1200px){
+  .wrap{padding:8px 8px 16px}
+  header{gap:8px;margin-bottom:6px;align-items:center}
+  .brand{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+  .brand h1{font-size:1.75rem}
+  .brand .sub{margin-top:0;font-size:.75rem;letter-spacing:.07em}
+  .toolbar{width:100%;gap:6px}
+  .toolbar>div{flex:1 1 260px}
+  .toolbar .btn{padding:7px 9px}
+  .rule{margin-bottom:8px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .col{border-radius:12px}
+  .colhead{position:static;padding:8px 10px 6px}
+  .coltitle{gap:4px 6px}
+  .coltitle h2{font-size:1.25rem}
+  .note{margin-top:2px}
+  .list{padding:2px 4px 4px;max-height:var(--tablet-list-height,calc(100vh - 220px));max-height:var(--tablet-list-height,calc(100dvh - 220px));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .song{grid-template-columns:26px 24px minmax(0,1fr) 26px;gap:2px;padding:0 1px}
+  .song-main{padding:2px 0}
+  .play-toggle,.drag-handle,.lyrics-btn{min-width:0}
+  .alt{grid-column:1/-1}
+  .alt .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;max-height:320px;max-height:min(320px,45dvh)}
+  .footer{margin-top:8px}
+}
+@media(min-width:701px) and (max-width:880px){
+  .toolbar>div{flex-basis:100%}
+}
+@media(max-width:700px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .list{max-height:none;overflow:visible}
+  .toolbar{width:100%;gap:7px}
+  .toolbar>div{width:100%}
+  .btn{flex:1 1 auto;padding:8px 10px}
+  .brand .sub{letter-spacing:.08em}
+  .sheet-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;padding:8px}
+  .nav-btn{padding:8px;font-size:.8125rem}
+  .sheet-title{white-space:normal;font-size:1.375rem}
+  .sheet-head{padding:10px}
+  .sheet-tools{padding:7px;gap:5px}
+}
+@media(max-height:420px){
+  .modal{padding:0}.sheet{border-radius:0}
+  .sheet-head{padding:6px 10px}.sheet-title{font-size:1.25rem}
+  .sheet-meta{margin-top:2px}.sheet-source{display:none}
+  .sheet-tools{padding:4px 8px;gap:4px}
+  .sheet-position{width:auto;margin-left:auto}
+  .sheet-nav{padding:4px 8px}.sheet-body{padding:10px 12px 40px}
+}
+
+/* Separate sharing links for the audience and the band. */
+.btn.qr-trigger{border-color:var(--amber);color:var(--amber)}
+.qr-modal{padding:12px}
+.qr-card{padding:18px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
+.qr-card p{font-size:.875rem;line-height:1.4;margin-bottom:12px}
+#qr-code{padding:12px;max-width:100%;margin-bottom:12px;color:var(--bg)}
+#qr-code img,#qr-code canvas{max-width:100%;height:auto}
+.qr-url{display:block;width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--cream);border-radius:8px;padding:8px;font:inherit;font-size:.8125rem;text-overflow:ellipsis;margin-bottom:10px}
+.qr-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.qr-actions .btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.qr-status{font-size:.8125rem;color:var(--muted);line-height:1.4;min-height:1.4em;margin-top:8px}
+.qr-url:focus-visible,.qr-actions a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* Four visible playing sets; the reserve bank opens below them. */
+.wrap{max-width:1800px;height:auto!important;min-height:100vh;display:block!important}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start!important;gap:10px}
+.col{display:block!important;min-height:0}
+.colhead{position:static;padding:9px 10px 8px;border-top:3px solid var(--amber)}
+.coltitle h2{font-size:1.3rem}
+.set-time{font-family:"Roboto Mono",monospace;font-size:.82rem;color:var(--cream);font-weight:700;margin-top:3px}
+.note{color:var(--muted);font-size:.75rem}
+.list{max-height:none!important;overflow:visible!important;padding:2px 5px 5px;min-height:0}
+.song{grid-template-columns:26px 20px minmax(0,1fr) 25px;gap:2px;padding:1px 0;min-height:44px}
+.song-main{min-height:44px;display:block}
+.play-toggle,.lyrics-btn,.drag-handle,.fixed-handle{min-width:0;min-height:44px}
+.title{white-space:normal;overflow:visible;line-height:1.12;font-size:.96rem;overflow-wrap:anywhere}
+.meta{display:flex;align-items:center;gap:4px;line-height:1.2;white-space:nowrap;font-size:.73rem;color:var(--muted);margin-top:3px}
+.song-detail{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.singer{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:18px;border-radius:5px;padding:0 4px;font-size:.67rem;font-weight:800;flex:none;letter-spacing:0}
+.singer.darren{background:#264b35;color:#c7f4cf}
+.singer.jeff{background:#21496b;color:#cae7ff}
+.singer.melissa{background:#63354e;color:#ffd1e9}
+.singer.duet{background:linear-gradient(110deg,#264b35,#63354e);color:#fff}
+.singer.all{background:#f2a33a;color:#211812}
+.midnight-row{background:#3c2a15!important;border:1px solid var(--amber);margin-top:4px;padding:2px 0}
+.midnight-row .title{color:var(--amber)}
+.fixed-handle{background:none;color:var(--amber);border:0;font-size:15px;padding:0}
+.alt{grid-column:1/-1}
+.alt .colhead{position:static;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.alt .coltitle{flex:1 1 auto}
+.alt .list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;max-height:none!important}
+.list[hidden]{display:none!important}
+.reserve-toggle{min-height:38px;padding:6px 10px}
+.gig-cues{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;margin-bottom:8px}
+.clock-cue,.soundcheck{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
+.midnight-button{border:1px solid var(--amber);color:var(--cream);background:#3c2a15;padding:8px;text-align:left;border-radius:8px;cursor:pointer;min-height:44px;flex:none;display:grid;gap:2px}
+.midnight-button span{font-size:.7rem;color:var(--amber);font-weight:800;letter-spacing:.05em}
+.midnight-button strong{font-size:.95rem}
+.cue-text{font-size:.74rem;color:var(--muted);line-height:1.55}
+.cue-text b{color:var(--cream)}
+.soundcheck{display:block;font-size:.76rem}
+.soundcheck-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:5px}
+.soundcheck-items button{border:1px solid var(--line);border-radius:7px;padding:6px;background:var(--raised);color:var(--cream);font-size:.78rem;text-align:left;cursor:pointer;min-height:44px;font-weight:700}
+.soundcheck-items small{display:block;color:var(--muted);font-size:.68rem;font-weight:400;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--muted);font-size:.75rem;margin:6px 0 8px}
+.legend>span{display:flex;align-items:center;gap:4px}
+.est-note{margin-left:auto}
+.audience-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1023px){.grid,.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.alt .list{grid-template-columns:repeat(2,minmax(0,1fr))}.gig-cues{grid-template-columns:1fr}.est-note{margin-left:0}}
+@media(max-width:700px){.grid,.audience-grid,.alt .list{grid-template-columns:minmax(0,1fr)}.clock-cue{align-items:flex-start;flex-wrap:wrap}.song{grid-template-columns:32px 28px minmax(0,1fr) 32px}.title{font-size:1rem}.meta{font-size:.78rem}.soundcheck-items button{font-size:.75rem}.legend{gap:6px 10px}}
+@media print{.wrap{max-width:none;color:#111;background:white;padding:0}.toolbar,.soundcheck,.legend,.footer,.modal,.qr-modal,.alt,.play-toggle,.drag-handle,.lyrics-btn,.fixed-handle{display:none!important}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.col{border-color:#888;background:white;break-inside:avoid}.colhead{background:white;color:#111;border-color:#999}.set-time,.note,.count,.title,.meta{color:#111!important}.song{display:block;border-color:#ddd;min-height:0}.song-main{min-height:0;padding:3px}.midnight-row{background:#eee!important}.midnight-row .title{color:#111}.gig-cues{display:block}.clock-cue{background:white;color:#111;border-color:#888}.cue-text,.cue-text b,.midnight-button{color:#111;background:white}.brand h1 span{color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><h1><span>Barney’s New Year’s Eve</span></h1><div class="sub">Massey Sound · Leduc · Dec 31, 2026 · 9 PM–1 AM</div></div>
+<div class="toolbar"><div><div class="summary" id="summary"></div><div class="local-note">drag order + played checks save only on this device · <span id="offline-status">offline not prepared</span></div></div><button class="btn" id="offline-btn" type="button">Prepare Offline</button><button class="btn qr-trigger" id="audience-qr" type="button" title="View-only song list for the audience">Audience QR</button><button class="btn qr-trigger" id="band-qr" type="button" title="Full setlist app for the band">Band QR</button><button class="btn" id="reset-order" type="button">Reset set order</button><button class="btn" id="reset-played" type="button">Reset played</button></div></header>
+<div class="rule"></div>
+<section class="gig-cues" aria-label="Gig timing and soundcheck">
+  <div class="clock-cue"><button type="button" class="midnight-button" id="midnight-shortcut"><span>12:00 AM · MIDNIGHT</span><strong>Auld Lang Syne · F</strong></button><div class="cue-text"><b>Breaks</b> 9:50–10:05 · 10:55–11:10 · 12:05–12:20<br><b>11:58</b> wrap up / countdown · <b>12:00</b> start Auld Lang Syne</div></div>
+  <div class="soundcheck"><b>Soundcheck · 20–30 sec each</b><div class="soundcheck-items"><button type="button" data-soundcheck="Pride and Joy"><span class="singer darren">D</span> Pride and Joy <small>groove + first vocal line</small></button><button type="button" data-soundcheck="You Wreck Me"><span class="singer jeff">J</span> You Wreck Me <small>verse into chorus</small></button><button type="button" data-soundcheck="Dreams"><span class="singer melissa">M</span> Dreams <small>verse / harmony</small></button></div></div>
+</section>
+<div class="legend" aria-label="Singer colours"><span><span class="singer darren">D</span> Darren</span><span><span class="singer jeff">J</span> Jeff</span><span><span class="singer melissa">M</span> Melissa</span><span><span class="singer duet">D/M</span> Duet</span><span><span class="singer all">ALL</span> Everyone</span><span class="est-note">Song times are estimates; leave space for banter and countdown.</span></div>
+<main class="grid" id="grid"></main><div class="footer">☰ drag to reorder · tap a title or ♪ for charts · tap the box when played · midnight stays fixed</div>
+</div>
+<div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+  <div class="qr-card">
+    <h2 id="qr-title">Audience Setlist</h2>
+    <p id="qr-description">Scan to see the current four sets. View-only song titles.</p>
+    <div id="qr-code" role="img" aria-label="Setlist QR code"></div>
+    <input class="qr-url" id="qr-url" type="text" readonly aria-label="Setlist link">
+    <div class="qr-actions"><a class="btn" id="open-qr-link" href="?audience=1" target="_blank" rel="noopener">Open link</a><button class="btn" id="copy-qr-link" type="button">Copy link</button><button class="btn" id="close-qr" type="button">Close</button></div>
+    <div class="qr-status" id="qr-status" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div class="modal" id="lyrics-modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+<div class="sheet"><div class="sheet-head"><div class="sheet-title-wrap"><div class="sheet-title" id="sheet-title">Song</div><div class="sheet-meta" id="sheet-meta"></div><div class="sheet-source" id="sheet-source"></div></div><button class="close-btn" id="close-sheet" type="button" aria-label="Close chord sheet">×</button></div>
+<div class="sheet-tools"><button class="tool-btn" id="font-down" type="button">A−</button><button class="tool-btn" id="font-up" type="button">A+</button><button class="tool-btn" id="scroll-slower" type="button">Slower</button><button class="tool-btn" id="auto-scroll" type="button">▶ Auto</button><button class="tool-btn" id="scroll-faster" type="button">Faster</button><span class="chart-links" id="chart-links" hidden></span><div class="sheet-position" id="sheet-position"></div></div>
+<div class="sheet-body" id="sheet-body"><pre class="lyrics" id="lyrics-text"></pre></div>
+<div class="sheet-nav"><div><button class="nav-btn" id="prev-song" type="button">← Previous</button></div><div class="nav-label" id="nav-label"></div><div class="next"><button class="nav-btn" id="next-song" type="button">Next →</button></div></div></div>
+</div>
+<script>
+const DEFAULT_SETS=[
+  {
+    "title": "Set 1",
+    "id": "set1",
+    "cls": "set1",
+    "note": "9:00–9:50 PM",
+    "target": 50,
+    "songs": [
+      [
+        "Get Back",
+        "The Beatles",
+        "A",
+        "Darren",
+        4
+      ],
+      [
+        "You Wreck Me",
+        "Tom Petty",
+        "D",
+        "Jeff",
+        4
+      ],
+      [
+        "Dreams",
+        "Fleetwood Mac",
+        "Fm",
+        "Melissa",
+        4
+      ],
+      [
+        "Pride and Joy",
+        "Stevie Ray Vaughan",
+        "E",
+        "Darren",
+        4
+      ],
+      [
+        "Ahead by a Century",
+        "The Tragically Hip",
+        "D",
+        "Jeff",
+        4
+      ],
+      [
+        "Real Love Baby",
+        "Father John Misty",
+        "D",
+        "Darren",
+        3
+      ],
+      [
+        "A Little Something",
+        "Melissa Majeau",
+        "C",
+        "Melissa",
+        4
+      ],
+      [
+        "Folsom Prison Blues",
+        "Johnny Cash",
+        "E",
+        "Darren",
+        3
+      ],
+      [
+        "All Apologies",
+        "Nirvana",
+        "D · capo 2",
+        "Jeff",
+        4
+      ],
+      [
+        "Flowers",
+        "Miley Cyrus",
+        "C",
+        "Melissa",
+        3
+      ],
+      [
+        "Dancing in the Dark",
+        "Bruce Springsteen",
+        "G",
+        "Darren",
+        4
+      ],
+      [
+        "Layla",
+        "Derek and the Dominos",
+        "",
+        "Jeff",
+        4
+      ],
+      [
+        "Steal My Kisses",
+        "Ben Harper",
+        "G",
+        "Darren",
+        4
+      ]
+    ]
+  },
+  {
+    "title": "Set 2",
+    "id": "set2",
+    "cls": "set2",
+    "note": "10:05–10:55 PM",
+    "target": 50,
+    "songs": [
+      [
+        "American Girl",
+        "Tom Petty",
+        "D",
+        "Darren",
+        4
+      ],
+      [
+        "Blister in the Sun",
+        "Violent Femmes",
+        "G",
+        "Jeff",
+        3
+      ],
+      [
+        "Heart of Glass",
+        "Blondie",
+        "E",
+        "Melissa",
+        4
+      ],
+      [
+        "Five Dollar Bill",
+        "Corb Lund",
+        "A",
+        "Darren",
+        4
+      ],
+      [
+        "Tonight in Black and White",
+        "Jeff McLellan",
+        "D",
+        "Jeff",
+        4
+      ],
+      [
+        "Can't Let Go",
+        "Lucinda Williams",
+        "G",
+        "Melissa",
+        3
+      ],
+      [
+        "Day Tripper",
+        "The Beatles",
+        "E",
+        "Darren",
+        3
+      ],
+      [
+        "Brown Eyed Girl",
+        "Van Morrison",
+        "",
+        "Jeff",
+        3
+      ],
+      [
+        "I'm on Fire",
+        "Whitehorse",
+        "E",
+        "D/M",
+        3
+      ],
+      [
+        "Colors",
+        "Black Pumas",
+        "F#m",
+        "Darren",
+        4
+      ],
+      [
+        "Jolene",
+        "Dolly Parton",
+        "Am",
+        "Melissa",
+        3
+      ],
+      [
+        "Bottom Feeders",
+        "Melissa Majeau",
+        "C",
+        "Melissa",
+        4
+      ],
+      [
+        "I Need Never Get Old",
+        "Nathaniel Rateliff",
+        "G",
+        "Darren",
+        4
+      ]
+    ]
+  },
+  {
+    "title": "Set 3",
+    "id": "set3",
+    "cls": "set3",
+    "note": "11:10 PM–midnight",
+    "target": 50,
+    "songs": [
+      [
+        "Hungry Like the Wolf",
+        "Duran Duran",
+        "E",
+        "Darren",
+        4
+      ],
+      [
+        "Rhiannon",
+        "Fleetwood Mac",
+        "Am",
+        "Melissa",
+        4
+      ],
+      [
+        "I Shot the Sheriff",
+        "Bob Marley",
+        "F#m",
+        "Jeff",
+        4
+      ],
+      [
+        "No Diggity",
+        "Blackstreet",
+        "Gm",
+        "Darren",
+        4
+      ],
+      [
+        "Fishin' in the Dark",
+        "Nitty Gritty Dirt Band",
+        "D",
+        "Darren",
+        3
+      ],
+      [
+        "Blindman River",
+        "Melissa Majeau",
+        "C",
+        "Melissa",
+        4
+      ],
+      [
+        "Norwegian Wood",
+        "The Beatles",
+        "D",
+        "Jeff",
+        3
+      ],
+      [
+        "Runaround Sue",
+        "Dion",
+        "D · capo 2",
+        "Darren",
+        3
+      ],
+      [
+        "Zombie",
+        "The Cranberries",
+        "Em",
+        "Melissa",
+        4
+      ],
+      [
+        "Johnny B. Goode",
+        "Chuck Berry",
+        "A",
+        "Jeff",
+        3
+      ],
+      [
+        "Copperhead Road",
+        "Steve Earle",
+        "D",
+        "Darren",
+        4
+      ],
+      [
+        "Blow at High Dough",
+        "The Tragically Hip",
+        "B",
+        "Jeff",
+        4
+      ],
+      [
+        "Sob",
+        "Nathaniel Rateliff & the Night Sweats",
+        "F",
+        "Darren",
+        3
+      ],
+      [
+        "Auld Lang Syne",
+        "Traditional / Robert Burns",
+        "F",
+        "All",
+        5
+      ]
+    ]
+  },
+  {
+    "title": "Set 4",
+    "id": "set4",
+    "cls": "set4",
+    "note": "12:20–1:00 AM",
+    "target": 40,
+    "songs": [
+      [
+        "Keep Your Hands to Yourself",
+        "The Georgia Satellites",
+        "A",
+        "Darren",
+        4
+      ],
+      [
+        "Another Road Home",
+        "Jeff McLellan",
+        "",
+        "Jeff",
+        4
+      ],
+      [
+        "Long Ride",
+        "Melissa Majeau",
+        "F#m",
+        "Melissa",
+        4
+      ],
+      [
+        "That's All Right Mama",
+        "Elvis / Beatles",
+        "A",
+        "Darren",
+        3
+      ],
+      [
+        "Still Falling",
+        "Jeff McLellan",
+        "C",
+        "Jeff",
+        4
+      ],
+      [
+        "No Denial",
+        "Melissa Majeau",
+        "",
+        "Melissa",
+        4
+      ],
+      [
+        "Don't Walk Away Eileen",
+        "Sam Roberts",
+        "C",
+        "Darren",
+        4
+      ],
+      [
+        "Cadillac Ranch",
+        "Nitty Gritty Dirt Band",
+        "E",
+        "Jeff",
+        4
+      ],
+      [
+        "Wagon Wheel",
+        "Old Crow Medicine Show",
+        "G",
+        "Darren",
+        4
+      ],
+      [
+        "Twist and Shout",
+        "The Beatles",
+        "",
+        "Darren",
+        3
+      ]
+    ]
+  },
+  {
+    "title": "Reserve Bank",
+    "id": "alt",
+    "cls": "alt",
+    "note": "Optional swaps & requests",
+    "songs": [
+      [
+        "Friends in Low Places",
+        "Garth Brooks",
+        "",
+        "Darren",
+        4
+      ],
+      [
+        "Bobcaygeon",
+        "The Tragically Hip",
+        "G",
+        "Darren",
+        4
+      ],
+      [
+        "Tennessee Whiskey",
+        "Chris Stapleton",
+        "E",
+        "Darren",
+        4
+      ],
+      [
+        "Dirty Old Town",
+        "The Pogues",
+        "D",
+        "Darren",
+        4
+      ],
+      [
+        "Ophelia",
+        "The Band",
+        "C",
+        "Darren",
+        4
+      ],
+      [
+        "Beautiful Things",
+        "Darren Maltais",
+        "E",
+        "Darren",
+        4
+      ],
+      [
+        "Green River",
+        "Creedence Clearwater Revival",
+        "E",
+        "Darren",
+        4
+      ],
+      [
+        "Life of Sin",
+        "Sturgill Simpson",
+        "E",
+        "Darren",
+        4
+      ],
+      [
+        "Before Our Graves",
+        "Jeff McLellan",
+        "G",
+        "Jeff",
+        4
+      ],
+      [
+        "Sugar Daddy",
+        "Melissa Majeau",
+        "C",
+        "Melissa",
+        4
+      ],
+      [
+        "Rocket Man",
+        "Elton John",
+        "Em",
+        "Darren",
+        4
+      ],
+      [
+        "Wanted Dead or Alive",
+        "Bon Jovi",
+        "C",
+        "Darren",
+        4
+      ],
+      [
+        "Big River",
+        "Johnny Cash",
+        "F",
+        "Darren",
+        4
+      ],
+      [
+        "What'd I Say",
+        "Ray Charles",
+        "E",
+        "Darren",
+        4
+      ],
+      [
+        "Squeezebox",
+        "The Who",
+        "",
+        "Darren",
+        4
+      ],
+      [
+        "Island in the Sun",
+        "Weezer",
+        "Em",
+        "Darren",
+        4
+      ],
+      [
+        "Harvest Moon",
+        "Neil Young",
+        "G",
+        "Darren",
+        4
+      ],
+      [
+        "Creep",
+        "Radiohead",
+        "G",
+        "Darren",
+        4
+      ],
+      [
+        "Back to Black",
+        "Amy Winehouse",
+        "Dm",
+        "Darren",
+        4
+      ],
+      [
+        "You Can't Judge a Book by the Cover",
+        "Bo Diddley",
+        "A",
+        "Darren",
+        3
+      ],
+      [
+        "Blitzkrieg Bop",
+        "The Ramones",
+        "",
+        "Darren",
+        3
+      ]
+    ]
+  }
+];
+const LYRIC_FILES={
+  "Get Back": "Get Back.txt",
+  "You Wreck Me": "You Wreck Me.txt",
+  "Dreams": "Dreams.txt",
+  "Pride and Joy": "Pride And Joy.txt",
+  "Ahead by a Century": "Ahead By A Century.txt",
+  "Real Love Baby": "REAL LOVE BABY.txt",
+  "A Little Something": "A Little Something.txt",
+  "Folsom Prison Blues": "Folsom Prison Blues.txt",
+  "All Apologies": "ALL APOLOGIES.txt",
+  "Flowers": "Flowers.txt",
+  "Dancing in the Dark": "Dancing In The Dark.txt",
+  "Layla": "LAYLA ACOUSTIC LIVE.txt",
+  "Steal My Kisses": "Steal My Kisses.txt",
+  "American Girl": "American Girl.txt",
+  "Blister in the Sun": "Blister In The Sun.txt",
+  "Heart of Glass": "Heart of Glass.txt",
+  "Five Dollar Bill": "Five Dollar Bill.txt",
+  "Tonight in Black and White": "Tonight in Black and White.txt",
+  "Can't Let Go": "Cant Let Go.txt",
+  "Day Tripper": "Day Tripper.txt",
+  "Brown Eyed Girl": "Brown Eyed Girl.txt",
+  "I'm on Fire": "I'm On Fire.txt",
+  "Colors": "Colors.txt",
+  "Jolene": "Jolene.txt",
+  "Bottom Feeders": "Bottom Feeders.txt",
+  "I Need Never Get Old": "I Need Never Get Old.txt",
+  "Hungry Like the Wolf": "Hungry Like The Wolf.txt",
+  "Rhiannon": "Rhiannon.txt",
+  "I Shot the Sheriff": "I Shot The Sheriff.txt",
+  "No Diggity": "No Diggity.txt",
+  "Fishin' in the Dark": "Fishin In The Dark.txt",
+  "Blindman River": "Blindman River.txt",
+  "Norwegian Wood": "Norwegian Wood (This Bird Has Flown).txt",
+  "Runaround Sue": "Runaround Sue.txt",
+  "Zombie": "Zombie.txt",
+  "Johnny B. Goode": "Johnny B Goode.txt",
+  "Copperhead Road": "Copperhead Road.txt",
+  "Blow at High Dough": "Blow At High Dough.txt",
+  "Sob": "Sob.txt",
+  "Auld Lang Syne": "Auld Lang Syne - F (Full).txt",
+  "Keep Your Hands to Yourself": "Keep Your Hands To Yourself.txt",
+  "Another Road Home": "Another Road Home.txt",
+  "Long Ride": "Long Ride.txt",
+  "That's All Right Mama": "Thats All Right Mama.txt",
+  "Still Falling": "Still Falling.txt",
+  "No Denial": "No Denial.txt",
+  "Don't Walk Away Eileen": "Dont Walk Away Eileen.txt",
+  "Cadillac Ranch": "CADILLAC RANCH.txt",
+  "Wagon Wheel": "Wagon Wheel.txt",
+  "Twist and Shout": "TWIST AND SHOUT CHORDS (ver 2) by The Beatles @ Ultimate-Guitar.Com.txt",
+  "Friends in Low Places": "Friends In Low Places.txt",
+  "Bobcaygeon": "Bobcaygeon.txt",
+  "Tennessee Whiskey": "Tennessee Whiskey.txt",
+  "Dirty Old Town": "Dirty Old Town.txt",
+  "Ophelia": "Ophelia.txt",
+  "Beautiful Things": "Beautiful things.txt",
+  "Green River": "Green River.txt",
+  "Life of Sin": "Life Of Sin.txt",
+  "Before Our Graves": "Before Our Graves.txt",
+  "Sugar Daddy": "SUGAR DADDY.txt",
+  "Rocket Man": "Rocket Man.txt",
+  "Wanted Dead or Alive": "Wanted Dead Or Alive.txt",
+  "Big River": "Big River.txt",
+  "What'd I Say": "What’d I Say.txt",
+  "Squeezebox": "Squeezebox.txt",
+  "Island in the Sun": "Island In The Sun.txt",
+  "Harvest Moon": "Harvest Moon.txt",
+  "Creep": "Creep.txt",
+  "Back to Black": "Back To Black.txt",
+  "You Can't Judge a Book by the Cover": "You Cant Judge A Book By The Cover.txt",
+  "Blitzkrieg Bop": "Blitzkrieg Bop.txt"
+};
+const TAB_LINKS={
+  "Where Is My Mind?": [
+    ["Full TXT tab", "https://www.frankblack.net/tabs/pix/sr-whereismymind.txt"],
+    ["Play-along tab", "https://www.songsterr.com/a/wsa/pixies-where-is-my-mind-tab-s14912"]
+  ]
+};
+const AUDIENCE_MODE=new URLSearchParams(window.location.search).get("audience")==="1";
+const ORDER_KEY="barneys-nye-2026:gig:order:v3",PLAYED_KEY="barneys-nye-2026:gig:played:v1",OLD_PLAYED_KEY="barneys-nye-2026:gig:played:v0",FONT_KEY="barneys-nye-2026:gig:lyrics-font",SPEED_KEY="barneys-nye-2026:gig:scroll-delay",OFFLINE_KEY="barneys-nye-2026:gig:offline-ready:v1";
+const deepClone=x=>JSON.parse(JSON.stringify(x));
+const SHARE_ADDITIONS=[];
+const MIDNIGHT='Auld Lang Syne';
+let reserveOpen=false;
+const times={set1:'9:00–9:50 PM',set2:'10:05–10:55 PM',set3:'11:10 PM–midnight',set4:'12:20–1:00 AM'};
+const singerClass=s=>({Darren:'darren',Jeff:'jeff',Melissa:'melissa','D/M':'duet',All:'all'}[s]||'darren');
+const singerShort=s=>({Darren:'D',Jeff:'J',Melissa:'M','D/M':'D/M',All:'ALL'}[s]||'D');
+const allPublishedTitles=()=>{
+  const titles=DEFAULT_SETS.flatMap(s=>s.songs.map(x=>x[0]));
+  return titles.filter(title=>!SHARE_ADDITIONS.includes(title)).concat(SHARE_ADDITIONS.filter(title=>titles.includes(title)));
+};
+function loadOrder(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"null");
+    if(!Array.isArray(saved)||saved.length!==DEFAULT_SETS.length)return deepClone(DEFAULT_SETS);
+    const byId=new Map(saved.map(set=>[set.id,set]));
+    if(byId.size!==DEFAULT_SETS.length||DEFAULT_SETS.some(set=>!byId.has(set.id)))return deepClone(DEFAULT_SETS);
+    const canonical=new Map(DEFAULT_SETS.flatMap(set=>set.songs).map(song=>[song[0],song]));
+    const seen=new Set();
+    const merged=DEFAULT_SETS.map(published=>{
+      const previous=byId.get(published.id);
+      if(!Array.isArray(previous.songs))throw new Error("Invalid saved set");
+      const songs=[];
+      for(const song of previous.songs){
+        if(!Array.isArray(song)||typeof song[0]!=="string"||seen.has(song[0]))throw new Error("Invalid saved song");
+        seen.add(song[0]);
+        if(canonical.has(song[0]))songs.push([...canonical.get(song[0])]);
+      }
+      return {...published,songs};
+    });
+    // Insert new songs near their published neighbours without losing band edits.
+    DEFAULT_SETS.forEach((published,index)=>published.songs.forEach((song,songIndex)=>{
+      if(seen.has(song[0]))return;
+      const target=merged[index].songs;
+      const next=published.songs.slice(songIndex+1).find(candidate=>target.some(existing=>existing[0]===candidate[0]));
+      const position=next?target.findIndex(existing=>existing[0]===next[0]):target.length;
+      target.splice(position,0,[...song]);seen.add(song[0]);
+    }));
+    return merged;
+  }catch(e){return deepClone(DEFAULT_SETS)}
+}
+let sets=loadOrder(),played={};normalizeMidnight();try{played=JSON.parse(localStorage.getItem(PLAYED_KEY)||"{}")||{};if(!Object.keys(played).length){const old=JSON.parse(localStorage.getItem(OLD_PLAYED_KEY)||"{}")||{};Object.keys(old).forEach(k=>{if(old[k]){const p=k.split(":");if(p.length>=3)played[p.slice(2).join(":")]=true}});if(Object.keys(played).length)localStorage.setItem(PLAYED_KEY,JSON.stringify(played))}}catch(e){played={}}
+let sortables=[],currentSongTitle=null,scrollTimer=null,lyricsFont=Math.max(12,Math.min(28,parseInt(localStorage.getItem(FONT_KEY)||"16",10)||16)),scrollDelay=Math.max(12,Math.min(140,parseInt(localStorage.getItem(SPEED_KEY)||"50",10)||50));
+function saveOrder(){try{localStorage.setItem(ORDER_KEY,JSON.stringify(sets))}catch(e){}} function savePlayed(){try{localStorage.setItem(PLAYED_KEY,JSON.stringify(played))}catch(e){}}
+function findSong(title){for(let si=0;si<sets.length;si++){const i=sets[si].songs.findIndex(s=>s[0]===title);if(i>=0)return{setIndex:si,index:i,song:sets[si].songs[i]}}return null}
+function normalizeMidnight(){
+  const canonical=DEFAULT_SETS.find(set=>set.id==='set3').songs.find(song=>song[0]===MIDNIGHT);
+  sets.forEach(set=>set.songs=set.songs.filter(song=>song[0]!==MIDNIGHT));
+  sets.find(set=>set.id==='set3').songs.push(canonical);
+}
+function setNote(set){
+  const regular=set.songs.filter(song=>song[0]!==MIDNIGHT),minutes=regular.reduce((sum,song)=>sum+(song[4]||0),0);
+  if(set.id==="alt")return regular.length+" songs · drag into any set";
+  return regular.length+" songs · ~"+minutes+" min"+(set.id==="set3"?" + midnight":"");
+}
+function updateStats(){
+  let md=0,mt=0;
+  sets.forEach(set=>{
+    const d=set.songs.filter(s=>played[s[0]]).length,c=document.querySelector('[data-count-for="'+set.id+'"]');
+    if(c){c.textContent=d+"/"+set.songs.length+" played";const note=c.closest(".colhead").querySelector(".note");if(note)note.textContent=setNote(set)}
+    if(set.id!=="alt"){md+=d;mt+=set.songs.length}
+  });
+  document.getElementById("summary").textContent=md+"/"+mt+" songs played";
+}
+function render(){sortables.forEach(s=>{try{s.destroy()}catch(e){}});sortables=[];const grid=document.getElementById("grid");grid.innerHTML="";sets.forEach(set=>{const col=document.createElement("section");col.className="col "+set.cls;const head=document.createElement("div");head.className="colhead";const tr=document.createElement("div");tr.className="coltitle";const h=document.createElement("h2");h.textContent=set.title;const count=document.createElement("div");count.className="count";count.dataset.countFor=set.id;tr.append(h,count);const note=document.createElement("div");note.className="note";note.textContent=setNote(set);
+const timing=document.createElement("div");timing.className="set-time";timing.textContent=times[set.id]||"Optional swaps & requests";
+head.append(tr,timing,note);
+if(set.id==="alt"){
+  const toggle=document.createElement("button");toggle.className="btn reserve-toggle";toggle.type="button";toggle.textContent=reserveOpen?"Hide reserve bank":"Show reserve bank";toggle.setAttribute("aria-expanded",String(reserveOpen));
+  toggle.addEventListener("click",()=>{reserveOpen=!reserveOpen;const list=document.getElementById("list-alt");list.hidden=!reserveOpen;toggle.textContent=reserveOpen?"Hide reserve bank":"Show reserve bank";toggle.setAttribute("aria-expanded",String(reserveOpen))});head.appendChild(toggle);
+}const list=document.createElement("div");list.className="list";list.id="list-"+set.id;list.dataset.setId=set.id;if(set.id==="alt")list.hidden=!reserveOpen;
+set.songs.forEach(song=>{const titleText=song[0],artist=song[1],key=song[2],singer=song[3],minutes=song[4],fixed=titleText===MIDNIGHT,row=document.createElement("div");row.className="song"+(played[titleText]?" done":"")+(fixed?" midnight-row":"");row.dataset.title=titleText;const pb=document.createElement("button");pb.className="play-toggle";pb.type="button";pb.setAttribute("aria-label","Mark "+titleText+" played");pb.setAttribute("aria-pressed",played[titleText]?"true":"false");const check=document.createElement("span");check.className="check";pb.appendChild(check);pb.addEventListener("click",e=>{e.stopPropagation();if(played[titleText])delete played[titleText];else played[titleText]=true;savePlayed();row.classList.toggle("done",!!played[titleText]);pb.setAttribute("aria-pressed",played[titleText]?"true":"false");updateStats()});const handle=document.createElement("button");handle.className="drag-handle";handle.type="button";handle.setAttribute("aria-label","Drag "+titleText);handle.title="Drag to move · use arrow keys to reorder or move between sets";handle.textContent=fixed?"★":"☰";if(fixed){handle.classList.remove("drag-handle");handle.classList.add("fixed-handle");handle.disabled=true;handle.title="Fixed at midnight";handle.setAttribute("aria-label","Fixed midnight song")}handle.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();moveSongWithKeys(titleText,e.key)}});const main=document.createElement("button");main.className="song-main";main.type="button";const title=document.createElement("div");title.className="title";title.textContent=titleText;const meta=document.createElement("div");meta.className="meta";const badge=document.createElement("span");badge.className="singer "+singerClass(singer);badge.textContent=singerShort(singer);badge.title=singer;
+const track=document.createElement("span");track.className="song-detail";track.textContent=(fixed?"12:00 AM · ":"") + [key,artist].filter(Boolean).join(" · ") + (fixed?"":" · ~"+minutes+"m");
+meta.append(badge,track);main.append(title,meta);main.addEventListener("click",()=>openSong(titleText));const lb=document.createElement("button");lb.className="lyrics-btn";lb.type="button";lb.title="Chords / lyrics";lb.setAttribute("aria-label","Open chords and lyrics for "+titleText);lb.textContent="♪";lb.addEventListener("click",()=>openSong(titleText));row.append(pb,handle,main,lb);list.appendChild(row)});col.append(head,list);grid.appendChild(col)});if(window.Sortable){sets.forEach(set=>{const el=document.getElementById("list-"+set.id);if(!el)return;sortables.push(new Sortable(el,{group:"barneys-nye-songs",animation:180,handle:".drag-handle",delay:120,delayOnTouchOnly:true,touchStartThreshold:4,forceFallback:true,fallbackOnBody:true,ghostClass:"sortable-ghost",chosenClass:"sortable-chosen",dragClass:"sortable-drag",scroll:true,scrollSensitivity:60,scrollSpeed:16,onMove:evt=>!evt.related?.classList.contains("midnight-row")||evt.willInsertAfter===false,onEnd:()=>{syncSetsFromDom();render();if(navigator.vibrate){try{navigator.vibrate(35)}catch(e){}}}}))})}updateStats()}
+function moveSongWithKeys(title,key){
+  const found=findSong(title);if(!found||title===MIDNIGHT)return;
+  const source=sets[found.setIndex].songs;
+  if(key==="ArrowUp"||key==="ArrowDown"){
+    const next=found.index+(key==="ArrowUp"?-1:1);
+    if(next<0||next>=source.length)return;
+    [source[found.index],source[next]]=[source[next],source[found.index]];
+  }else{
+    const next=found.setIndex+(key==="ArrowLeft"?-1:1);
+    if(next<0||next>=sets.length)return;
+    sets[next].songs.push(source.splice(found.index,1)[0]);
+  }
+  normalizeMidnight();saveOrder();render();
+  const row=[...document.querySelectorAll('.song')].find(el=>el.dataset.title===title);
+  row?.querySelector('.drag-handle')?.focus();
+}
+function syncSetsFromDom(){const m=new Map(DEFAULT_SETS.flatMap(s=>s.songs).map(s=>[s[0],s]));sets=sets.map(set=>{const el=document.getElementById("list-"+set.id),titles=el?Array.from(el.children).map(r=>r.dataset.title):[];return{...set,songs:titles.map(t=>m.get(t)).filter(Boolean)}});normalizeMidnight();saveOrder();updateStats()}
+function stopAutoScroll(){if(scrollTimer)clearInterval(scrollTimer);scrollTimer=null;const b=document.getElementById("auto-scroll");b.textContent="▶ Auto";b.classList.remove("active")} function startAutoScroll(){stopAutoScroll();const body=document.getElementById("sheet-body"),b=document.getElementById("auto-scroll");b.textContent="⏸ Auto";b.classList.add("active");scrollTimer=setInterval(()=>{body.scrollTop+=1;if(body.scrollTop+body.clientHeight>=body.scrollHeight-3)stopAutoScroll()},scrollDelay)} function restartAutoIfNeeded(){if(scrollTimer)startAutoScroll()} function applyFont(){document.getElementById("lyrics-text").style.fontSize=lyricsFont+"px";try{localStorage.setItem(FONT_KEY,String(lyricsFont))}catch(e){}}
+
+let swRegistration=null;
+function chartUrl(file){return new URL("../songfiles/"+encodeURIComponent(file),window.location.href).href}
+function offlineCoreUrls(){
+  const urls=[new URL("./index.html",window.location.href).href];
+  Object.values(LYRIC_FILES).forEach(file=>urls.push(chartUrl(file)));
+  return [...new Set(urls)];
+}
+function offlineExtraUrls(){
+  return [
+    "https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+  ];
+}
+async function swRequest(type,urls){
+  if(!("serviceWorker" in navigator)) throw new Error("Service workers are not supported on this device.");
+  if(!swRegistration) swRegistration=await navigator.serviceWorker.ready;
+  const worker=swRegistration.active||swRegistration.waiting||swRegistration.installing||navigator.serviceWorker.controller;
+  if(!worker) throw new Error("Offline worker is not ready yet.");
+  return new Promise((resolve,reject)=>{
+    const channel=new MessageChannel();
+    const timer=setTimeout(()=>reject(new Error("Offline setup timed out.")),120000);
+    channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data||{})};
+    worker.postMessage({type,urls},[channel.port2]);
+  });
+}
+function setOfflineUi(state,detail){
+  const btn=document.getElementById("offline-btn"),status=document.getElementById("offline-status");
+  if(!btn||!status)return;
+  btn.classList.remove("offline-ready","offline-working");
+  if(state==="ready"){
+    btn.textContent="✓ Offline Ready";
+    btn.classList.add("offline-ready");
+    status.textContent=detail||("all "+Object.keys(LYRIC_FILES).length+" charts saved");
+  }else if(state==="working"){
+    btn.textContent="Saving…";
+    btn.classList.add("offline-working");
+    status.textContent=detail||"downloading charts";
+  }else if(state==="partial"){
+    btn.textContent="Refresh Offline";
+    status.textContent=detail||"offline copy needs refresh";
+  }else{
+    btn.textContent="Prepare Offline";
+    status.textContent=detail||"offline not prepared";
+  }
+}
+async function refreshOfflineStatus(){
+  try{
+    const result=await swRequest("CHECK_URLS",offlineCoreUrls());
+    const chartCount=Object.keys(LYRIC_FILES).length;
+    if(result.ok)setOfflineUi("ready","all "+chartCount+" charts saved");
+    else if(result.cached>1)setOfflineUi("partial",Math.max(0,result.cached-1)+"/"+chartCount+" charts saved");
+    else setOfflineUi("idle","offline not prepared");
+  }catch(e){
+    setOfflineUi("idle","offline setup unavailable");
+  }
+}
+async function prepareOffline(){
+  const btn=document.getElementById("offline-btn");
+  if(btn)btn.disabled=true;
+  const chartCount=Object.keys(LYRIC_FILES).length;
+  setOfflineUi("working","saving "+chartCount+" chord charts…");
+  try{
+    if(navigator.storage&&navigator.storage.persist){try{await navigator.storage.persist()}catch(e){}}
+    const core=await swRequest("CACHE_URLS",offlineCoreUrls());
+    // Dragging, QR and DOCX support are useful but not required for the core
+    // offline gig experience. Cache them best-effort without failing readiness.
+    try{await swRequest("CACHE_URLS",offlineExtraUrls())}catch(e){}
+    if(core.ok){
+      try{localStorage.setItem(OFFLINE_KEY,new Date().toISOString())}catch(e){}
+      setOfflineUi("ready","all "+chartCount+" charts saved");
+    }else{
+      const saved=Math.max(0,(core.cached||0)-1);
+      setOfflineUi("partial",saved+"/"+chartCount+" charts saved");
+      alert("A few chord charts could not be saved yet. Tap Refresh Offline while connected to Wi-Fi to retry.");
+    }
+  }catch(e){
+    setOfflineUi("partial","offline setup needs an internet connection");
+    alert("Offline setup could not finish. Connect to the internet and tap Prepare Offline again.");
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+}
+async function initOffline(){
+  if(!("serviceWorker" in navigator)){setOfflineUi("idle","offline mode unsupported");return}
+  try{
+    swRegistration=await navigator.serviceWorker.register("./sw.js");
+    await navigator.serviceWorker.ready;
+    await refreshOfflineStatus();
+  }catch(e){setOfflineUi("idle","offline setup unavailable")}
+}
+
+const pendingCharts = new Map();
+async function fetchChart(file) {
+  try {
+    const response = await fetch(chartUrl(file), {cache: "no-store"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    if (/\.txt$/i.test(file)) return {ok: true, text: await response.text(), file};
+    if (!window.mammoth) throw new Error("DOCX reader unavailable");
+    const output = await window.mammoth.extractRawText({arrayBuffer: await response.arrayBuffer()});
+    return {ok: true, text: output.value, file};
+  } catch {
+    return {ok: false, text: "Couldn't load this chord sheet. Try again with a connection.", file};
+  }
+}
+async function loadLyrics(title) {
+  const file = LYRIC_FILES[title];
+  if (!file) {
+    return {ok: false, text: "No chord sheet is currently linked for this song. The song remains in the reserve bank so it is not forgotten.", file: null};
+  }
+  if (!/\.(txt|docx)$/i.test(file)) {
+    return {ok: false, text: "This chord sheet format cannot be displayed in Barney’s New Year’s Eve yet.", file};
+  }
+  // Share simultaneous requests, but recheck the file whenever the sheet is reopened.
+  if (!pendingCharts.has(file)) {
+    pendingCharts.set(file, fetchChart(file).finally(() => pendingCharts.delete(file)));
+  }
+  return pendingCharts.get(file);
+}
+function updateChartLinks(title){
+  const container=document.getElementById("chart-links");
+  container.replaceChildren();
+  for(const [label,url] of TAB_LINKS[title]||[]){
+    const link=document.createElement("a");link.className="tool-btn";
+    link.textContent=label;link.href=url;link.target="_blank";link.rel="noopener noreferrer";
+    container.appendChild(link);
+  }
+  container.hidden=!container.childElementCount;
+}
+async function openSong(title){stopAutoScroll();currentSongTitle=title;const f=findSong(title);if(!f)return;updateChartLinks(title);const s=f.song,modal=document.getElementById("lyrics-modal"),text=document.getElementById("lyrics-text");document.getElementById("sheet-title").textContent=s[0];document.getElementById("sheet-meta").textContent=[s[3],s[2],s[1],title===MIDNIGHT?"MIDNIGHT · 12:00 AM":""].filter(Boolean).join(" · ");document.getElementById("sheet-source").textContent="";document.getElementById("sheet-position").textContent=sets[f.setIndex].title+" · "+(f.index+1)+" of "+sets[f.setIndex].songs.length;document.getElementById("nav-label").textContent=sets[f.setIndex].title;document.getElementById("prev-song").disabled=f.index===0;document.getElementById("next-song").disabled=f.index===sets[f.setIndex].songs.length-1;text.className="lyrics loading";text.textContent="Loading chord sheet…";document.getElementById("sheet-body").scrollTop=0;modal.classList.add("open");applyFont();const r=await loadLyrics(title);if(currentSongTitle!==title)return;text.className=r.ok?"lyrics":"lyrics missing";text.textContent=r.text;document.getElementById("sheet-source").textContent=r.file?"GitHub · songfiles/"+r.file:"No linked file";document.getElementById("sheet-body").scrollTop=0}
+function moveModalSong(d){const f=findSong(currentSongTitle);if(!f)return;const n=f.index+d;if(n<0||n>=sets[f.setIndex].songs.length)return;openSong(sets[f.setIndex].songs[n][0])} function closeSong(){stopAutoScroll();currentSongTitle=null;document.getElementById("lyrics-modal").classList.remove("open")}
+document.getElementById("close-sheet").addEventListener("click",closeSong);document.getElementById("lyrics-modal").addEventListener("click",function(e){if(e.target===this)closeSong()});document.getElementById("prev-song").addEventListener("click",()=>moveModalSong(-1));document.getElementById("next-song").addEventListener("click",()=>moveModalSong(1));document.getElementById("font-down").addEventListener("click",()=>{lyricsFont=Math.max(12,lyricsFont-1);applyFont()});document.getElementById("font-up").addEventListener("click",()=>{lyricsFont=Math.min(28,lyricsFont+1);applyFont()});document.getElementById("auto-scroll").addEventListener("click",()=>{scrollTimer?stopAutoScroll():startAutoScroll()});document.getElementById("scroll-slower").addEventListener("click",()=>{scrollDelay=Math.min(140,scrollDelay+10);try{localStorage.setItem(SPEED_KEY,String(scrollDelay))}catch(e){}restartAutoIfNeeded()});document.getElementById("scroll-faster").addEventListener("click",()=>{scrollDelay=Math.max(12,scrollDelay-10);try{localStorage.setItem(SPEED_KEY,String(scrollDelay))}catch(e){}restartAutoIfNeeded()});
+function publicAppUrl(){
+  const url=new URL(window.location.href);url.search="";url.hash="";return url.href;
+}
+function audienceUrl(){
+  const titles=allPublishedTitles();
+  const order=sets.filter(set=>set.id!=="alt").map(set=>set.songs.map(song=>titles.indexOf(song[0]).toString(36)).join(".")).join("~");
+  return publicAppUrl()+"?audience=1#order="+order;
+}
+function bandUrl(){return publicAppUrl()}
+function audienceSets(){
+  const main=DEFAULT_SETS.filter(set=>set.id!=="alt");
+  try{
+    const params=new URLSearchParams(window.location.hash.slice(1));
+    const compact=params.get("order"),legacy=params.get("sets");
+    if(!compact&&!legacy)return main;
+    let order;
+    if(compact){
+      if(!/^[0-9a-z.~]+$/.test(compact))return main;
+      order=compact.split("~").map(list=>list?list.split(".").map(id=>parseInt(id,36)):[]);
+    }else order=JSON.parse(legacy);
+    const byTitle=new Map(DEFAULT_SETS.flatMap(set=>set.songs).map(song=>[song[0],song]));
+    const songs=allPublishedTitles().map(title=>byTitle.get(title));
+    if(!Array.isArray(order)||order.length!==main.length||order.some(list=>!Array.isArray(list)))return main;
+    const ids=order.flat();
+    if(new Set(ids).size!==ids.length||ids.some(i=>!Number.isInteger(i)||i<0||i>=songs.length))return main;
+    return main.map((set,i)=>({...set,songs:order[i].map(id=>songs[id])}));
+  }catch(e){return main}
+}
+let qrReturnFocus=null;
+function openShareQr(kind){
+  const isBand=kind==="band",modal=document.getElementById("qr-modal"),box=document.getElementById("qr-code"),url=isBand?bandUrl():audienceUrl();
+  qrReturnFocus=document.activeElement;
+  document.getElementById("qr-title").textContent=isBand?"Band Setlist":"Audience Setlist";
+  document.getElementById("qr-description").textContent=isBand
+    ?"Scan to open the full band app: sets, reserves, keys, chords and lyrics."
+    :"Scan to see these four sets in their current order. View-only song titles.";
+  document.getElementById("qr-url").value=url;
+  document.getElementById("open-qr-link").href=url;
+  document.getElementById("qr-status").textContent="";
+  box.innerHTML="";box.setAttribute("aria-label",isBand?"QR code for the full band app":"QR code for the view-only audience setlist");
+  modal.classList.add("open");
+  const size=Math.floor(Math.min(280,Math.max(140,window.innerWidth-120),Math.max(140,window.innerHeight-260)));
+  try{
+    if(!window.QRCode)throw new Error("QR library unavailable");
+    new QRCode(box,{text:url,width:size,height:size,colorDark:"#211812",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+  }catch(e){box.textContent="Use Open link or Copy link below.";document.getElementById("qr-status").textContent="The QR code could not load. The link is still available."}
+  document.getElementById("close-qr").focus();
+}
+function openAudienceQr(){openShareQr("audience")}
+function openBandQr(){openShareQr("band")}
+async function copyQrLink(){
+  const field=document.getElementById("qr-url"),status=document.getElementById("qr-status");
+  try{await navigator.clipboard.writeText(field.value);status.textContent="Link copied."}
+  catch(e){field.focus();field.select();status.textContent="Link selected. Use your device’s Copy command."}
+}
+function closeAudienceQr(){
+  const modal=document.getElementById("qr-modal");
+  if(!modal?.classList.contains("open"))return;
+  modal.classList.remove("open");qrReturnFocus?.focus();
+}
+function renderAudience(){
+  document.title="Barney’s New Year’s Eve — Tonight's Songs";
+  document.body.innerHTML='<main class="audience-only"><header class="brand"><h1><span>Barney’s New Year’s Eve</span></h1><div class="sub">Massey Sound · Leduc · Dec 31, 2026 · view-only setlist</div></header><div class="audience-grid" id="audience-grid"></div></main>';
+  const grid=document.getElementById("audience-grid");
+  audienceSets().forEach(set=>{
+    const col=document.createElement("section");col.className="audience-col";
+    const h=document.createElement("h2");h.textContent=set.title;col.appendChild(h);
+    set.songs.forEach(song=>{const row=document.createElement("div");row.className="audience-song";row.textContent=song[0];col.appendChild(row)});
+    grid.appendChild(col);
+  });
+}
+document.getElementById("midnight-shortcut").addEventListener("click",()=>openSong(MIDNIGHT));
+document.querySelectorAll("[data-soundcheck]").forEach(btn=>btn.addEventListener("click",()=>openSong(btn.dataset.soundcheck)));
+document.getElementById("offline-btn").addEventListener("click",prepareOffline);
+document.getElementById("audience-qr").addEventListener("click",openAudienceQr);
+document.getElementById("band-qr").addEventListener("click",openBandQr);
+document.getElementById("copy-qr-link").addEventListener("click",copyQrLink);
+document.getElementById("qr-modal").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const items=[...e.currentTarget.querySelectorAll("a[href],button,input")].filter(el=>!el.disabled),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+document.getElementById("close-qr").addEventListener("click",closeAudienceQr);
+document.getElementById("qr-modal").addEventListener("click",function(e){if(e.target===this)closeAudienceQr()});
+document.getElementById("reset-order").addEventListener("click",()=>{if(confirm("Restore the published Barney’s New Year’s Eve set order and move every song back to its original column?")){sets=deepClone(DEFAULT_SETS);try{localStorage.removeItem(ORDER_KEY)}catch(e){}render()}});document.getElementById("reset-played").addEventListener("click",()=>{if(confirm("Clear all played checkmarks?")){played={};savePlayed();render()}});
+document.addEventListener("keydown",e=>{const open=document.getElementById("lyrics-modal")?.classList.contains("open");if(e.key==="Escape")closeAudienceQr();if(e.key==="Escape"&&open)closeSong();if(!open)return;if(e.key==="ArrowLeft"&&!document.getElementById("prev-song").disabled)moveModalSong(-1);if(e.key==="ArrowRight"&&!document.getElementById("next-song").disabled)moveModalSong(1)});
+let wakeLock=null;async function keepAwake(){if(!("wakeLock" in navigator)||document.visibilityState!=="visible"||wakeLock)return;try{wakeLock=await navigator.wakeLock.request("screen");wakeLock.addEventListener("release",()=>{wakeLock=null})}catch(e){}}keepAwake();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")keepAwake()});document.addEventListener("pointerdown",keepAwake,{once:true});
+function fitTabletSets(){
+  const root=document.documentElement;
+  if(!window.matchMedia("(min-width:701px) and (max-width:1200px)").matches){
+    root.style.removeProperty("--tablet-list-height");return;
+  }
+  const list=document.querySelector(".grid > .col:not(.alt) .list");
+  if(!list)return;
+  const top=list.getBoundingClientRect().top+window.scrollY;
+  const height=Math.max(120,Math.floor(window.innerHeight-top-64))+"px";
+  if(root.style.getPropertyValue("--tablet-list-height")!==height)root.style.setProperty("--tablet-list-height",height);
+}
+function initTabletSizing(){
+  fitTabletSets();
+  window.addEventListener("resize",fitTabletSets);
+  if(window.visualViewport)window.visualViewport.addEventListener("resize",fitTabletSets);
+  if(window.ResizeObserver){const header=document.querySelector(".wrap > header");if(header)new ResizeObserver(fitTabletSets).observe(header)}
+  if(document.fonts)document.fonts.ready.then(fitTabletSets);
+}
+if(AUDIENCE_MODE){renderAudience()}else{render();applyFont();initOffline()}
+</script>
+</body>
+</html>
+
