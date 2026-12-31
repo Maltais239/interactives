@@ -605,11 +605,11 @@ const DEFAULT_SETS=[
         4
       ],
       [
-        "Jolene",
-        "Dolly Parton",
-        "Am",
-        "Melissa",
-        3
+        "Island in the Sun",
+        "Weezer",
+        "Em",
+        "Darren",
+        4
       ],
       [
         "Don't Walk Away Eileen",
@@ -669,11 +669,11 @@ const DEFAULT_SETS=[
         4
       ],
       [
-        "Island in the Sun",
-        "Weezer",
-        "Em",
-        "Darren",
-        4
+        "Jolene",
+        "Dolly Parton",
+        "Am",
+        "Melissa",
+        3
       ],
       [
         "Bobcaygeon",
@@ -901,7 +901,7 @@ const TAB_LINKS={
   ]
 };
 const AUDIENCE_MODE=new URLSearchParams(window.location.search).get("audience")==="1";
-const ORDER_KEY="barneys-nye-2026:gig:order:v5",PLAYED_KEY="barneys-nye-2026:gig:played:v1",OLD_PLAYED_KEY="barneys-nye-2026:gig:played:v0",FONT_KEY="barneys-nye-2026:gig:lyrics-font",SPEED_KEY="barneys-nye-2026:gig:scroll-delay",OFFLINE_KEY="barneys-nye-2026:gig:offline-ready:v1";
+const OLD_ORDER_KEY="barneys-nye-2026:gig:order:v5",ORDER_KEY="barneys-nye-2026:gig:order:v6",PLAYED_KEY="barneys-nye-2026:gig:played:v1",OLD_PLAYED_KEY="barneys-nye-2026:gig:played:v0",FONT_KEY="barneys-nye-2026:gig:lyrics-font",SPEED_KEY="barneys-nye-2026:gig:scroll-delay",OFFLINE_KEY="barneys-nye-2026:gig:offline-ready:v1";
 const deepClone=x=>JSON.parse(JSON.stringify(x));
 const SHARE_ADDITIONS=[];
 const MIDNIGHT='Auld Lang Syne';
@@ -915,10 +915,22 @@ const allPublishedTitles=()=>{
 };
 function loadOrder(){
   try{
-    const saved=JSON.parse(localStorage.getItem(ORDER_KEY)||"null");
+    const currentOrder=localStorage.getItem(ORDER_KEY);
+    const previousOrder=currentOrder?null:localStorage.getItem(OLD_ORDER_KEY);
+    const saved=JSON.parse(currentOrder||previousOrder||"null");
     if(!Array.isArray(saved)||saved.length!==DEFAULT_SETS.length)return deepClone(DEFAULT_SETS);
     const byId=new Map(saved.map(set=>[set.id,set]));
     if(byId.size!==DEFAULT_SETS.length||DEFAULT_SETS.some(set=>!byId.has(set.id)))return deepClone(DEFAULT_SETS);
+    // Migrate the previous order while preserving custom rearrangements.
+    if(previousOrder){
+      const reserve=byId.get("alt")?.songs;
+      const joleneSet=saved.find(set=>set.id!=="alt"&&Array.isArray(set.songs)&&set.songs.some(song=>song[0]==="Jolene"));
+      const islandIndex=Array.isArray(reserve)?reserve.findIndex(song=>song[0]==="Island in the Sun"):-1;
+      if(joleneSet&&islandIndex>=0){
+        const joleneIndex=joleneSet.songs.findIndex(song=>song[0]==="Jolene");
+        [joleneSet.songs[joleneIndex],reserve[islandIndex]]=[reserve[islandIndex],joleneSet.songs[joleneIndex]];
+      }
+    }
     const canonical=new Map(DEFAULT_SETS.flatMap(set=>set.songs).map(song=>[song[0],song]));
     const seen=new Set();
     const merged=DEFAULT_SETS.map(published=>{
