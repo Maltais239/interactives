@@ -526,17 +526,17 @@ const DEFAULT_SETS=[
         3
       ],
       [
+        "Keep Your Hands to Yourself",
+        "The Georgia Satellites",
+        "A",
+        "Jeff",
+        4
+      ],
+      [
         "Zombie",
         "The Cranberries",
         "Em",
         "Melissa",
-        4
-      ],
-      [
-        "Copperhead Road",
-        "Steve Earle",
-        "D",
-        "Darren",
         4
       ],
       [
@@ -655,9 +655,9 @@ const DEFAULT_SETS=[
         4
       ],
       [
-        "Keep Your Hands to Yourself",
-        "The Georgia Satellites",
-        "A",
+        "Copperhead Road",
+        "Steve Earle",
+        "D",
         "Darren",
         4
       ],
@@ -909,7 +909,7 @@ const TAB_LINKS={
   ]
 };
 const AUDIENCE_MODE=new URLSearchParams(window.location.search).get("audience")==="1";
-const OLDER_ORDER_KEY="barneys-nye-2026:gig:order:v5",OLD_ORDER_KEY="barneys-nye-2026:gig:order:v6",ORDER_KEY="barneys-nye-2026:gig:order:v7",PLAYED_KEY="barneys-nye-2026:gig:played:v1",OLD_PLAYED_KEY="barneys-nye-2026:gig:played:v0",FONT_KEY="barneys-nye-2026:gig:lyrics-font",SPEED_KEY="barneys-nye-2026:gig:scroll-delay",OFFLINE_KEY="barneys-nye-2026:gig:offline-ready:v1";
+const OLDER_ORDER_KEY="barneys-nye-2026:gig:order:v5",OLD_ORDER_KEY="barneys-nye-2026:gig:order:v6",LATEST_OLD_ORDER_KEY="barneys-nye-2026:gig:order:v7",ORDER_KEY="barneys-nye-2026:gig:order:v8",PLAYED_KEY="barneys-nye-2026:gig:played:v1",OLD_PLAYED_KEY="barneys-nye-2026:gig:played:v0",FONT_KEY="barneys-nye-2026:gig:lyrics-font",SPEED_KEY="barneys-nye-2026:gig:scroll-delay",OFFLINE_KEY="barneys-nye-2026:gig:offline-ready:v1";
 const deepClone=x=>JSON.parse(JSON.stringify(x));
 const SHARE_ADDITIONS=[];
 const MIDNIGHT='Auld Lang Syne';
@@ -924,9 +924,10 @@ const allPublishedTitles=()=>{
 function loadOrder(){
   try{
     const currentOrder=localStorage.getItem(ORDER_KEY);
-    const previousOrder=currentOrder?null:localStorage.getItem(OLD_ORDER_KEY);
-    const olderOrder=currentOrder||previousOrder?null:localStorage.getItem(OLDER_ORDER_KEY);
-    const saved=JSON.parse(currentOrder||previousOrder||olderOrder||"null");
+    const latestOrder=currentOrder?null:localStorage.getItem(LATEST_OLD_ORDER_KEY);
+    const previousOrder=currentOrder||latestOrder?null:localStorage.getItem(OLD_ORDER_KEY);
+    const olderOrder=currentOrder||latestOrder||previousOrder?null:localStorage.getItem(OLDER_ORDER_KEY);
+    const saved=JSON.parse(currentOrder||latestOrder||previousOrder||olderOrder||"null");
     if(!Array.isArray(saved)||saved.length!==DEFAULT_SETS.length)return deepClone(DEFAULT_SETS);
     const byId=new Map(saved.map(set=>[set.id,set]));
     if(byId.size!==DEFAULT_SETS.length||DEFAULT_SETS.some(set=>!byId.has(set.id)))return deepClone(DEFAULT_SETS);
@@ -945,6 +946,17 @@ function loadOrder(){
       const realIndex=Array.isArray(first)?first.findIndex(song=>song[0]==="Real Love Baby"):-1;
       const dayIndex=Array.isArray(second)?second.findIndex(song=>song[0]==="Day Tripper"):-1;
       if(realIndex>=0&&dayIndex>=0)[first[realIndex],second[dayIndex]]=[second[dayIndex],first[realIndex]];
+    }
+    if(latestOrder||previousOrder||olderOrder){
+      const third=byId.get("set3")?.songs,reserve=byId.get("alt")?.songs;
+      const copperIndex=Array.isArray(third)?third.findIndex(song=>song[0]==="Copperhead Road"):-1;
+      const handsIndex=Array.isArray(reserve)?reserve.findIndex(song=>song[0]==="Keep Your Hands to Yourself"):-1;
+      if(copperIndex>=0&&handsIndex>=0){
+        const newSong=reserve[handsIndex];
+        reserve[handsIndex]=third[copperIndex];third.splice(copperIndex,1);
+        const zombieIndex=third.findIndex(song=>song[0]==="Zombie");
+        third.splice(zombieIndex>=0?zombieIndex:Math.min(copperIndex,third.length),0,newSong);
+      }
     }
     const canonical=new Map(DEFAULT_SETS.flatMap(set=>set.songs).map(song=>[song[0],song]));
     const seen=new Set();
