@@ -189,7 +189,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .play-toggle,.lyrics-btn,.drag-handle,.fixed-handle{min-width:0;min-height:44px}
 .title{white-space:normal;overflow:visible;line-height:1.12;font-size:.96rem;overflow-wrap:anywhere}
 .meta{display:flex;align-items:center;gap:4px;line-height:1.2;white-space:nowrap;font-size:.73rem;color:var(--muted);margin-top:3px}
-.song-detail{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.jam-cue{font-weight:800;color:var(--amber);flex-shrink:0}.song-detail{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .singer{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:18px;border-radius:5px;padding:0 4px;font-size:.67rem;font-weight:800;flex:none;letter-spacing:0}
 .singer.darren{background:#264b35;color:#c7f4cf}
 .singer.jeff{background:#21496b;color:#cae7ff}
@@ -526,6 +526,13 @@ const DEFAULT_SETS=[
         4
       ],
       [
+        "No Diggity",
+        "Blackstreet",
+        "Gm",
+        "Darren",
+        4
+      ],
+      [
         "I Shot the Sheriff",
         "Bob Marley",
         "F#m",
@@ -721,13 +728,6 @@ const DEFAULT_SETS=[
         "I Need Never Get Old",
         "Nathaniel Rateliff",
         "G",
-        "Darren",
-        4
-      ],
-      [
-        "No Diggity",
-        "Blackstreet",
-        "Gm",
         "Darren",
         4
       ],
@@ -1116,7 +1116,7 @@ const TAB_LINKS={
   ]
 };
 const AUDIENCE_MODE=new URLSearchParams(window.location.search).get("audience")==="1";
-const OLDER_ORDER_KEY="barneys-nye-2026:gig:order:v5",OLD_ORDER_KEY="barneys-nye-2026:gig:order:v6",LATEST_OLD_ORDER_KEY="barneys-nye-2026:gig:order:v7",PREVIOUS_PUBLISHED_ORDER_KEY="barneys-nye-2026:gig:order:v8",LAST_ORDER_KEY="barneys-nye-2026:gig:order:v9",MOST_RECENT_ORDER_KEY="barneys-nye-2026:gig:order:v10",SAVED_V11_KEY="barneys-nye-2026:gig:order:v11",ORDER_KEY="barneys-nye-2026:gig:order:v12",PLAYED_KEY="barneys-nye-2026:gig:played:v1",OLD_PLAYED_KEY="barneys-nye-2026:gig:played:v0",FONT_KEY="barneys-nye-2026:gig:lyrics-font",SPEED_KEY="barneys-nye-2026:gig:scroll-delay",OFFLINE_KEY="barneys-nye-2026:gig:offline-ready:v1";
+const OLDER_ORDER_KEY="barneys-nye-2026:gig:order:v5",OLD_ORDER_KEY="barneys-nye-2026:gig:order:v6",LATEST_OLD_ORDER_KEY="barneys-nye-2026:gig:order:v7",PREVIOUS_PUBLISHED_ORDER_KEY="barneys-nye-2026:gig:order:v8",LAST_ORDER_KEY="barneys-nye-2026:gig:order:v9",MOST_RECENT_ORDER_KEY="barneys-nye-2026:gig:order:v10",SAVED_V11_KEY="barneys-nye-2026:gig:order:v11",SAVED_V12_KEY="barneys-nye-2026:gig:order:v12",ORDER_KEY="barneys-nye-2026:gig:order:v13",PLAYED_KEY="barneys-nye-2026:gig:played:v1",OLD_PLAYED_KEY="barneys-nye-2026:gig:played:v0",FONT_KEY="barneys-nye-2026:gig:lyrics-font",SPEED_KEY="barneys-nye-2026:gig:scroll-delay",OFFLINE_KEY="barneys-nye-2026:gig:offline-ready:v1";
 const deepClone=x=>JSON.parse(JSON.stringify(x));
 const SHARE_ORDER=["Cleopatra","You Wreck Me","Dreams","Green River","Ahead by a Century","Day Tripper","A Little Something","Pride and Joy","All Apologies","Steal My Kisses","Flowers","Johnny B. Goode","Dancing in the Dark","American Girl","Blister in the Sun","Heart of Glass","Five Dollar Bill","Tonight in Black and White","Tennessee Whiskey","Can't Let Go","Real Love Baby","Brown Eyed Girl","Colors","I'm on Fire","Bottom Feeders","I Need Never Get Old","Hungry Like the Wolf","Rhiannon","No Diggity","I Shot the Sheriff","Fishin' in the Dark","Blindman River","Folsom Prison Blues","Norwegian Wood","Runaround Sue","Keep Your Hands to Yourself","Zombie","Blow at High Dough","Sob","Auld Lang Syne","Get Back","Another Road Home","Long Ride","That's All Right Mama","Still Falling","Island in the Sun","Don't Walk Away Eileen","Cadillac Ranch","What'd I Say","Wagon Wheel","Where Is My Mind?","Copperhead Road","Twist and Shout","Seven Nation Army","Jolene","Bobcaygeon","Life of Sin","Faith","Harvest Moon","Rocket Man","Beautiful Things","Don't Want to Wait","Dirty Old Town","Ophelia","Back to Black","Blitzkrieg Bop","Cold Shot","Friends in Low Places","Paper Planes","Paranoid","Driving My Life Away","Wanted Dead or Alive","Big River","Creep","You Can't Judge a Book by the Cover","A Simple Thing","Blank Space","Corinna","Cry Me a River","Do I Ever Cross Your Mind","Flowers in Your Hair","Guitar Town","Hand It Over","Hasn't Hit Me Yet","Havens to Hendrix","I Walk The Line","I Wonder","Is Your Heart a Map","It Takes a Lot to Laugh, It Takes a Train to Cry","Jambalaya","Just Another Number","King of the Road","Little Bones","Lonesome Grave","Me and Julio Down by the Schoolyard","Midnight Rider","My Babe","No Bright Light","Oh Boy","Something in the Orange","Spark","Squeezebox","Sunflower","The Thrill Is Gone","Those Days"];
 const MIDNIGHT='Auld Lang Syne';
@@ -1131,14 +1131,15 @@ const allPublishedTitles=()=>{
 function loadOrder(){
   try{
     const currentOrder=localStorage.getItem(ORDER_KEY);
-    const v11Order=currentOrder?null:localStorage.getItem(SAVED_V11_KEY);
-    const recentOrder=currentOrder||v11Order?null:localStorage.getItem(MOST_RECENT_ORDER_KEY);
-    const lastOrder=currentOrder||v11Order||recentOrder?null:localStorage.getItem(LAST_ORDER_KEY);
-    const publishedOrder=currentOrder||v11Order||recentOrder||lastOrder?null:localStorage.getItem(PREVIOUS_PUBLISHED_ORDER_KEY);
-    const latestOrder=currentOrder||v11Order||recentOrder||lastOrder||publishedOrder?null:localStorage.getItem(LATEST_OLD_ORDER_KEY);
-    const previousOrder=currentOrder||v11Order||recentOrder||lastOrder||publishedOrder||latestOrder?null:localStorage.getItem(OLD_ORDER_KEY);
-    const olderOrder=currentOrder||v11Order||recentOrder||lastOrder||publishedOrder||latestOrder||previousOrder?null:localStorage.getItem(OLDER_ORDER_KEY);
-    const saved=JSON.parse(currentOrder||v11Order||recentOrder||lastOrder||publishedOrder||latestOrder||previousOrder||olderOrder||"null");
+    const v12Order=currentOrder?null:localStorage.getItem(SAVED_V12_KEY);
+    const v11Order=currentOrder||v12Order?null:localStorage.getItem(SAVED_V11_KEY);
+    const recentOrder=currentOrder||v12Order||v11Order?null:localStorage.getItem(MOST_RECENT_ORDER_KEY);
+    const lastOrder=currentOrder||v12Order||v11Order||recentOrder?null:localStorage.getItem(LAST_ORDER_KEY);
+    const publishedOrder=currentOrder||v12Order||v11Order||recentOrder||lastOrder?null:localStorage.getItem(PREVIOUS_PUBLISHED_ORDER_KEY);
+    const latestOrder=currentOrder||v12Order||v11Order||recentOrder||lastOrder||publishedOrder?null:localStorage.getItem(LATEST_OLD_ORDER_KEY);
+    const previousOrder=currentOrder||v12Order||v11Order||recentOrder||lastOrder||publishedOrder||latestOrder?null:localStorage.getItem(OLD_ORDER_KEY);
+    const olderOrder=currentOrder||v12Order||v11Order||recentOrder||lastOrder||publishedOrder||latestOrder||previousOrder?null:localStorage.getItem(OLDER_ORDER_KEY);
+    const saved=JSON.parse(currentOrder||v12Order||v11Order||recentOrder||lastOrder||publishedOrder||latestOrder||previousOrder||olderOrder||"null");
     if(!Array.isArray(saved)||saved.length!==DEFAULT_SETS.length)return deepClone(DEFAULT_SETS);
     const byId=new Map(saved.map(set=>[set.id,set]));
     if(byId.size!==DEFAULT_SETS.length||DEFAULT_SETS.some(set=>!byId.has(set.id)))return deepClone(DEFAULT_SETS);
@@ -1235,6 +1236,19 @@ function loadOrder(){
         target.splice(insertAfter>=0?insertAfter+1:Math.min(2,target.length),0,song||DEFAULT_SETS.find(s=>s.id==="set1").songs.find(t=>t[0]===title));
       }
     }
+    if(v12Order||v11Order||recentOrder||lastOrder||publishedOrder||latestOrder||previousOrder||olderOrder){
+      const title="No Diggity";
+      let song;
+      for(const set of saved){
+        const i=set.songs.findIndex(t=>t[0]===title);
+        if(i>=0){song=set.songs.splice(i,1)[0];break}
+      }
+      const target=byId.get("set3")?.songs;
+      if(Array.isArray(target)){
+        const next=target.findIndex(t=>t[0]==="I Shot the Sheriff");
+        target.splice(next>=0?next:Math.min(3,target.length),0,song||DEFAULT_SETS.find(s=>s.id==="set3").songs.find(t=>t[0]===title));
+      }
+    }
     const canonical=new Map(DEFAULT_SETS.flatMap(set=>set.songs).map(song=>[song[0],song]));
     const seen=new Set();
     const merged=DEFAULT_SETS.map(published=>{
@@ -1289,9 +1303,9 @@ if(set.id==="alt"){
   const toggle=document.createElement("button");toggle.className="btn reserve-toggle";toggle.type="button";toggle.textContent=reserveOpen?"Hide reserve bank":"Show reserve bank";toggle.setAttribute("aria-expanded",String(reserveOpen));
   toggle.addEventListener("click",()=>{reserveOpen=!reserveOpen;const list=document.getElementById("list-alt");list.hidden=!reserveOpen;toggle.textContent=reserveOpen?"Hide reserve bank":"Show reserve bank";toggle.setAttribute("aria-expanded",String(reserveOpen))});head.appendChild(toggle);
 }const list=document.createElement("div");list.className="list";list.id="list-"+set.id;list.dataset.setId=set.id;if(set.id==="alt")list.hidden=!reserveOpen;
-set.songs.forEach(song=>{const titleText=song[0],artist=song[1],key=song[2],singer=song[3],minutes=song[4],fixed=titleText===MIDNIGHT,row=document.createElement("div");row.className="song"+(played[titleText]?" done":"")+(fixed?" midnight-row":"");row.dataset.title=titleText;const pb=document.createElement("button");pb.className="play-toggle";pb.type="button";pb.setAttribute("aria-label","Mark "+titleText+" played");pb.setAttribute("aria-pressed",played[titleText]?"true":"false");const check=document.createElement("span");check.className="check";pb.appendChild(check);pb.addEventListener("click",e=>{e.stopPropagation();if(played[titleText])delete played[titleText];else played[titleText]=true;savePlayed();row.classList.toggle("done",!!played[titleText]);pb.setAttribute("aria-pressed",played[titleText]?"true":"false");updateStats()});const handle=document.createElement("button");handle.className="drag-handle";handle.type="button";handle.setAttribute("aria-label","Drag "+titleText);handle.title="Drag to move · use arrow keys to reorder or move between sets";handle.textContent=fixed?"★":"☰";if(fixed){handle.classList.remove("drag-handle");handle.classList.add("fixed-handle");handle.disabled=true;handle.title="Fixed at midnight";handle.setAttribute("aria-label","Fixed midnight song")}handle.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();moveSongWithKeys(titleText,e.key)}});const main=document.createElement("button");main.className="song-main";main.type="button";const title=document.createElement("div");title.className="title";title.textContent=titleText;const meta=document.createElement("div");meta.className="meta";const badge=document.createElement("span");badge.className="singer "+singerClass(singer);badge.textContent=singerShort(singer);badge.title=singer;
+set.songs.forEach(song=>{const titleText=song[0],artist=song[1],key=song[2],singer=song[3],minutes=song[4],fixed=titleText===MIDNIGHT,row=document.createElement("div");row.className="song"+(played[titleText]?" done":"")+(fixed?" midnight-row":"");row.dataset.title=titleText;const pb=document.createElement("button");pb.className="play-toggle";pb.type="button";pb.setAttribute("aria-label","Mark "+titleText+" played");pb.setAttribute("aria-pressed",played[titleText]?"true":"false");const check=document.createElement("span");check.className="check";pb.appendChild(check);pb.addEventListener("click",e=>{e.stopPropagation();if(played[titleText])delete played[titleText];else played[titleText]=true;savePlayed();row.classList.toggle("done",!!played[titleText]);pb.setAttribute("aria-pressed",played[titleText]?"true":"false");updateStats()});const handle=document.createElement("button");handle.className="drag-handle";handle.type="button";handle.setAttribute("aria-label","Drag "+titleText);handle.title="Drag to move · use arrow keys to reorder or move between sets";handle.textContent=fixed?"★":"☰";if(fixed){handle.classList.remove("drag-handle");handle.classList.add("fixed-handle");handle.disabled=true;handle.title="Fixed at midnight";handle.setAttribute("aria-label","Fixed midnight song")}handle.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();moveSongWithKeys(titleText,e.key)}});const main=document.createElement("button");main.className="song-main";main.type="button";const title=document.createElement("div");title.className="title";const jamIndex=set.songs.indexOf(song);const jamCue=titleText==="No Diggity"&&set.songs[jamIndex+1]?.[0]==="I Shot the Sheriff"?"JAM 1/2":titleText==="I Shot the Sheriff"&&set.songs[jamIndex-1]?.[0]==="No Diggity"?"JAM 2/2":"";title.textContent=titleText;const meta=document.createElement("div");meta.className="meta";const badge=document.createElement("span");badge.className="singer "+singerClass(singer);badge.textContent=singerShort(singer);badge.title=singer;
 const track=document.createElement("span");track.className="song-detail";track.textContent=(fixed?"12:00 AM · ":"") + [key,artist].filter(Boolean).join(" · ") + (fixed?"":" · ~"+minutes+"m");
-meta.append(badge,track);main.append(title,meta);main.addEventListener("click",()=>openSong(titleText));const lb=document.createElement("button");lb.className="lyrics-btn";lb.type="button";lb.title="Chords / lyrics";lb.setAttribute("aria-label","Open chords and lyrics for "+titleText);lb.textContent="♪";lb.addEventListener("click",()=>openSong(titleText));row.append(pb,handle,main,lb);list.appendChild(row)});col.append(head,list);grid.appendChild(col)});if(window.Sortable){sets.forEach(set=>{const el=document.getElementById("list-"+set.id);if(!el)return;sortables.push(new Sortable(el,{group:"barneys-nye-songs",animation:180,handle:".drag-handle",delay:120,delayOnTouchOnly:true,touchStartThreshold:4,forceFallback:true,fallbackOnBody:true,ghostClass:"sortable-ghost",chosenClass:"sortable-chosen",dragClass:"sortable-drag",scroll:true,scrollSensitivity:60,scrollSpeed:16,onMove:evt=>!evt.related?.classList.contains("midnight-row")||evt.willInsertAfter===false,onEnd:()=>{syncSetsFromDom();render();if(navigator.vibrate){try{navigator.vibrate(35)}catch(e){}}}}))})}updateStats()}
+if(jamCue){const cue=document.createElement("span");cue.className="jam-cue";cue.textContent=jamCue;meta.append(badge,cue,track)}else meta.append(badge,track);main.append(title,meta);main.addEventListener("click",()=>openSong(titleText));const lb=document.createElement("button");lb.className="lyrics-btn";lb.type="button";lb.title="Chords / lyrics";lb.setAttribute("aria-label","Open chords and lyrics for "+titleText);lb.textContent="♪";lb.addEventListener("click",()=>openSong(titleText));row.append(pb,handle,main,lb);list.appendChild(row)});col.append(head,list);grid.appendChild(col)});if(window.Sortable){sets.forEach(set=>{const el=document.getElementById("list-"+set.id);if(!el)return;sortables.push(new Sortable(el,{group:"barneys-nye-songs",animation:180,handle:".drag-handle",delay:120,delayOnTouchOnly:true,touchStartThreshold:4,forceFallback:true,fallbackOnBody:true,ghostClass:"sortable-ghost",chosenClass:"sortable-chosen",dragClass:"sortable-drag",scroll:true,scrollSensitivity:60,scrollSpeed:16,onMove:evt=>!evt.related?.classList.contains("midnight-row")||evt.willInsertAfter===false,onEnd:()=>{syncSetsFromDom();render();if(navigator.vibrate){try{navigator.vibrate(35)}catch(e){}}}}))})}updateStats()}
 function moveSongWithKeys(title,key){
   const found=findSong(title);if(!found||title===MIDNIGHT)return;
   const source=sets[found.setIndex].songs;
